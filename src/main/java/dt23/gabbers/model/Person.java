@@ -3,8 +3,7 @@ package dt23.gabbers.model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
-@RequestMapping("/person")
+
 public class Person {
     private static int idPerson = 0;
     private String userName;
