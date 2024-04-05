@@ -1,9 +1,5 @@
 package dt23.gabbers.model;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-
 public class Person {
     private static int idPerson = 0;
     private String userName;
@@ -12,8 +8,9 @@ public class Person {
     private String prefix;
     private String surName;
     private String emailadres;
+    private String phoneNumber;
 
-    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String emailadres){
+    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String emailadres, String phoneNumber){
         this.idPerson = idPerson;
         this.userName = userName;
         this.password = password;
@@ -21,9 +18,10 @@ public class Person {
         this.prefix = prefix;
         this.surName = surName;
         this.emailadres = emailadres;
+        this.phoneNumber = phoneNumber;
     }
     public Person(){
-        this(0,null, null,null, null,null, null);
+        this(0,null, null,null, null,null, null, null);
     }
 
     public static int getIdPerson() {
@@ -48,6 +46,14 @@ public class Person {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getFirstName() {
