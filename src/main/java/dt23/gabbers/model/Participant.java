@@ -1,7 +1,11 @@
 package dt23.gabbers.model;
 
-import java.util.Date;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Date;
+@RestController
+@RequestMapping("/participant")
 public class Participant extends Person {
     private Date birthDate;
     private String zipCode;
