@@ -1,0 +1,174 @@
+-- MySQL Workbench Forward Engineering
+
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+-- -----------------------------------------------------
+-- Schema Gabbers
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Schema Gabbers
+-- -----------------------------------------------------
+CREATE SCHEMA IF NOT EXISTS `Gabbers` DEFAULT CHARACTER SET utf8 ;
+USE `Gabbers` ;
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Person`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Person` (
+  `idPerson` INT NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(15) NOT NULL,
+  `password` VARCHAR(15) NOT NULL,
+  `firstName` VARCHAR(45) NOT NULL,
+  `prefix` VARCHAR(10) NULL,
+  `surname` VARCHAR(45) NOT NULL,
+  `email` VARCHAR(45) NOT NULL,
+  `phoneNumber` VARCHAR(10) NOT NULL,
+  PRIMARY KEY (`idPerson`),
+  UNIQUE INDEX `Username_UNIQUE` (`username` ASC) VISIBLE,
+  UNIQUE INDEX `Email_UNIQUE` (`email` ASC) VISIBLE,
+  UNIQUE INDEX `idPerson_UNIQUE` (`idPerson` ASC) VISIBLE)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Driver`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Driver` (
+  `idPerson` INT NOT NULL,
+  `licence` TINYINT NOT NULL,
+  `availabilityMonday` TINYINT NOT NULL,
+  `availabilityTuesday` TINYINT NOT NULL,
+  `availabilityWednesday` TINYINT NOT NULL,
+  `availabilityThursday` TINYINT NOT NULL,
+  `availabilityFriday` TINYINT NOT NULL,
+  INDEX `verzinzelf1_idx` (`idPerson` ASC) VISIBLE,
+  PRIMARY KEY (`idPerson`),
+  CONSTRAINT `verzinzelf1`
+    FOREIGN KEY (`idPerson`)
+    REFERENCES `Gabbers`.`Person` (`idPerson`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Activity`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Activity` (
+  `idActivity` INT NOT NULL,
+  `activityName` VARCHAR(45) NOT NULL,
+  `minimumParticipants` INT NOT NULL,
+  `maximumParticipants` INT NOT NULL,
+  `location` VARCHAR(45) NOT NULL,
+  `price` DOUBLE NULL,
+  `startActivity` DATETIME NOT NULL,
+  `endActivity` DATETIME NOT NULL,
+  `ageCategory` SET("onderbouw", "bovenbouw", "senioren") NOT NULL,
+  PRIMARY KEY (`idActivity`))
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Participant`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Participant` (
+  `idPerson` INT NOT NULL,
+  `zipCode` VARCHAR(6) NOT NULL,
+  `ageCategory` SET("onderbouw", "bovenbouw", "senioren") NOT NULL,
+  INDEX `verzinzelf_idx` (`idPerson` ASC) VISIBLE,
+  PRIMARY KEY (`idPerson`),
+  CONSTRAINT `verzinzelf`
+    FOREIGN KEY (`idPerson`)
+    REFERENCES `Gabbers`.`Person` (`idPerson`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+COMMENT = '			';
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Bus`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Bus` (
+  `numberPlateBus` VARCHAR(10) NOT NULL,
+  `idPerson` INT NOT NULL,
+  `capacity` INT NOT NULL,
+  PRIMARY KEY (`numberPlateBus`),
+  INDEX `verzinzelf2_idx` (`idPerson` ASC) VISIBLE,
+  UNIQUE INDEX `numberPlateBus_UNIQUE` (`numberPlateBus` ASC) VISIBLE,
+  CONSTRAINT `verzinzelf2`
+    FOREIGN KEY (`idPerson`)
+    REFERENCES `Gabbers`.`Driver` (`idPerson`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+COMMENT = '			';
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Admin`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Admin` (
+  `idAdmin` INT NOT NULL,
+  `email` VARCHAR(45) NOT NULL,
+  `username` VARCHAR(45) NOT NULL,
+  `password` VARCHAR(45) NOT NULL,
+  PRIMARY KEY (`idAdmin`),
+  UNIQUE INDEX `username_UNIQUE` (`username` ASC) VISIBLE)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Conversation`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Conversation` (
+  `idConversation` INT NOT NULL,
+  `idPerson` INT NOT NULL,
+  `idAdmin` INT NOT NULL,
+  `timeStamp` TIMESTAMP(6) NOT NULL,
+  `message` VARCHAR(450) NOT NULL,
+  `response` VARCHAR(450) NOT NULL,
+  PRIMARY KEY (`idConversation`),
+  INDEX `verzinzelf5_idx` (`idPerson` ASC) VISIBLE,
+  INDEX `verzinzelf6_idx` (`idAdmin` ASC) VISIBLE,
+  CONSTRAINT `verzinzelf5`
+    FOREIGN KEY (`idPerson`)
+    REFERENCES `Gabbers`.`Admin` (`idAdmin`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `verzinzelf6`
+    FOREIGN KEY (`idAdmin`)
+    REFERENCES `Gabbers`.`Person` (`idPerson`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `Gabbers`.`Workshop`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `Gabbers`.`Workshop` (
+  `idPerson` INT NOT NULL,
+  `idActivity` INT NOT NULL,
+  PRIMARY KEY (`idPerson`, `idActivity`),
+  INDEX `verzinzelf4_idx` (`idActivity` ASC) VISIBLE,
+  INDEX `verzinzelf3_idx` (`idPerson` ASC) VISIBLE,
+  CONSTRAINT `verzinzelf3`
+    FOREIGN KEY (`idPerson`)
+    REFERENCES `Gabbers`.`Participant` (`idPerson`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `verzinzelf4`
+    FOREIGN KEY (`idActivity`)
+    REFERENCES `Gabbers`.`Activity` (`idActivity`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
