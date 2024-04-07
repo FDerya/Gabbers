@@ -1,7 +1,9 @@
 package dt23.gabbers.model;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 public class Driver {
-    private int idPerson;
+    private int idDriver;
     private boolean license;
     private boolean availabilityMonday;
     private boolean availabilityTuesday;
@@ -9,9 +11,9 @@ public class Driver {
     private boolean availabilityThursday;
     private boolean availabilityFriday;
 
-    public Driver(int idPerson, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
+    public Driver(int idDriver, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
                   boolean availabilityWednesday, boolean availabilityThursday, boolean availabilityFriday) {
-        this.idPerson = Person.getIdPerson();
+        this.idDriver = Person.getIdPerson();
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;
@@ -20,15 +22,15 @@ public class Driver {
         this.availabilityFriday = availabilityFriday;
     }
 
-    public int getIdPerson() {
-        return idPerson;
+    public int getIdDriver() {
+        return idDriver;
     }
 
-    public void setIdPerson(int idPerson) {
-        this.idPerson = idPerson;
+    public void setIdDriver(int idDriver) {
+        this.idDriver = idDriver;
     }
 
-    public boolean isLicense() {
+    public boolean hasLicense() {
         return license;
     }
 
@@ -36,7 +38,7 @@ public class Driver {
         this.license = license;
     }
 
-    public boolean isAvailabilityMonday() {
+    public boolean hasAvailabilityMonday() {
         return availabilityMonday;
     }
 
@@ -44,7 +46,7 @@ public class Driver {
         this.availabilityMonday = availabilityMonday;
     }
 
-    public boolean isAvailabilityTuesday() {
+    public boolean hasAvailabilityTuesday() {
         return availabilityTuesday;
     }
 
@@ -52,7 +54,7 @@ public class Driver {
         this.availabilityTuesday = availabilityTuesday;
     }
 
-    public boolean isAvailabilityWednesday() {
+    public boolean hasAvailabilityWednesday() {
         return availabilityWednesday;
     }
 
@@ -60,7 +62,7 @@ public class Driver {
         this.availabilityWednesday = availabilityWednesday;
     }
 
-    public boolean isAvailabilityThursday() {
+    public boolean hasAvailabilityThursday() {
         return availabilityThursday;
     }
 
@@ -68,7 +70,7 @@ public class Driver {
         this.availabilityThursday = availabilityThursday;
     }
 
-    public boolean isAvailabilityFriday() {
+    public boolean hasAvailabilityFriday() {
         return availabilityFriday;
     }
 

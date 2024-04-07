@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DriverService {
@@ -16,35 +17,24 @@ public class DriverService {
         this.driverDAO = driverDAO;
     }
 
-    // Method to add a new driver
-    public void addDriver(int idPerson, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
-                          boolean availabilityWednesday, boolean availabilityThursday, boolean availabilityFriday) {
-        Driver driver = new Driver(idPerson, license, availabilityMonday, availabilityTuesday,
-                availabilityWednesday, availabilityThursday, availabilityFriday);
-        driverDAO.addDriver(driver);
-    }
+    public void addDriver(Driver driver) { driverDAO.addDriver(driver); }
 
-    // Method to update an existing driver
-    public void updateDriver(int idPerson, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
-                             boolean availabilityWednesday, boolean availabilityThursday, boolean availabilityFriday) {
-        Driver driver = new Driver(idPerson, license, availabilityMonday, availabilityTuesday,
-                availabilityWednesday, availabilityThursday, availabilityFriday);
+    public void updateDriver(Driver driver) {
         driverDAO.updateDriver(driver);
     }
 
-    // Method to remove a driver
-    public void deleteDriver(int idPerson) {
-        driverDAO.deleteDriver(idPerson);
+    public Optional<Driver> getDriverById(int idDriver) {
+        return driverDAO.getDriverById(idDriver);
     }
 
-    // Method to pick up a driver based on ID
-    public Driver getDriverById(int idPerson) {
-        return driverDAO.getDriverById(idPerson);
-    }
-
-    // Method to retrieve all drivers
     public List<Driver> getAllDrivers() {
         return driverDAO.getAllDrivers();
     }
+
+    public List<Driver> getDriverByAvailability(boolean availability) {
+        return driverDAO.getDriverByAvailability(availability);
+    }
+
+    public void deleteDriver(Driver driver) { driverDAO.deleteDriver(driver.getIdDriver());}
 }
 
