@@ -29,8 +29,7 @@ public class JdbcBusDAO implements BusDAO {
     @Override
     public void save(Bus bus) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        simpleJdbcInsert.withTableName("Bus")
-                .usingGeneratedKeyColumns("idBus");
+        simpleJdbcInsert.withTableName("Bus");
         simpleJdbcInsert.execute(mapInsertParameters(bus));
     }
 
