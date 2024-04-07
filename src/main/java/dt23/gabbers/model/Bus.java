@@ -1,0 +1,46 @@
+package dt23.gabbers.model;
+
+public class Bus {
+    private String numberPlateBus;
+    private int idPerson;
+    private int capacity;
+//Constructors
+    public Bus(String numberPlateBus, int idPerson, int capacity) {
+        this.numberPlateBus = numberPlateBus;
+        this.idPerson = idPerson;
+        this.capacity = capacity;
+    }
+// getters en setters
+    public String getNumberPlateBus() {
+        return numberPlateBus;
+    }
+
+    public void setNumberPlateBus(String numberPlateBus) {
+        this.numberPlateBus = numberPlateBus;
+    }
+
+    public int getIdPerson() {
+        return idPerson;
+    }
+
+    public void setIdPerson(int idPerson) {
+        this.idPerson = idPerson;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return "Bus{" +
+                "numberPlateBus='" + numberPlateBus + '\'' +
+                ", idPerson=" + idPerson +
+                ", capacity=" + capacity +
+                '}';
+    }
+}
