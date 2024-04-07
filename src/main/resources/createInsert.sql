@@ -181,8 +181,8 @@ CREATE TABLE `Conversation` (
                                 PRIMARY KEY (`idConversation`),
                                 KEY `verzinzelf5_idx` (`idPerson`),
                                 KEY `verzinzelf6_idx` (`idAdmin`),
-                                CONSTRAINT `verzinzelf5` FOREIGN KEY (`idPerson`) REFERENCES `Admin` (`idAdmin`),
-                                CONSTRAINT `verzinzelf6` FOREIGN KEY (`idAdmin`) REFERENCES `Person` (`idPerson`)
+                                CONSTRAINT `verzinzelf5` FOREIGN KEY (`idAdmin`) REFERENCES `Admin` (`idAdmin`),
+                                CONSTRAINT `verzinzelf6` FOREIGN KEY (`idPerson`) REFERENCES `Person` (`idPerson`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
