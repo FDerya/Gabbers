@@ -1,5 +1,6 @@
 package dt23.gabbers.repository;
 
+import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,11 +79,13 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     }
     public void deleteParticipant(Participant participant){
         String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
-
         Map<String, Object> paramMap = Collections.singletonMap("idPerson", Person.getIdPerson());
         jdbcTemplate.update(sql, paramMap);
     }
-
+public List<Participant> getParticipantByActivityId(int activityId){
+        String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
+        return jdbcTemplate.query(sql, new ParticipantRowMapper(), activityId);
+}
     private Map<String, Object> mapInsertParameters(Participant participant) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("zipCode", participant.getZipCode());
@@ -96,7 +99,8 @@ private class ParticipantRowMapper implements RowMapper<Participant> {
             throws SQLException {
         return new Participant(resultSet.getInt("idPerson"),
                 resultSet.getString("zipCode"),
-                resultSet.getString("ageCategory"));
+                resultSet.getString("ageCategory"),
+                (List<Activity>) resultSet.getArray("activity"));
     }
 }
 }

@@ -9,18 +9,22 @@ public class Participant extends Person {
     private String ageCategory;
     private int idPerson;
 
-    public Participant(int idPerson, String zipCode, String ageCategory) {
+    public Participant(int idPerson, String zipCode, String ageCategory, List<Activity> activityList) {
         this.idPerson = Person.getIdPerson();
         this.zipCode = zipCode;
         this.ageCategory = ageCategory;
+        this.activityList = activityList;
     }
 
     public Participant() {
-        this(0, null, null);
+        this(0, null, null, null);
     }
 
     public List<Activity> activityList = new ArrayList<>();
 
+    public void addActivityToParticipant(Activity activity){
+        activityList.add(activity);
+    }
     public String getZipCode() {
         return zipCode;
     }
