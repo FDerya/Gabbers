@@ -172,7 +172,7 @@ DROP TABLE IF EXISTS `Conversation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Conversation` (
-                                `idConversation` int NOT NULL,
+                                `idConversation` int NOT NULL AUTO_INCREMENT,
                                 `idPerson` int NOT NULL,
                                 `idAdmin` int NOT NULL,
                                 `timeStamp` timestamp(6) NOT NULL,
@@ -181,8 +181,8 @@ CREATE TABLE `Conversation` (
                                 PRIMARY KEY (`idConversation`),
                                 KEY `verzinzelf5_idx` (`idPerson`),
                                 KEY `verzinzelf6_idx` (`idAdmin`),
-                                CONSTRAINT `verzinzelf5` FOREIGN KEY (`idPerson`) REFERENCES `Admin` (`idAdmin`),
-                                CONSTRAINT `verzinzelf6` FOREIGN KEY (`idAdmin`) REFERENCES `Person` (`idPerson`)
+                                CONSTRAINT `verzinzelf5` FOREIGN KEY (`idAdmin`) REFERENCES `Admin` (`idAdmin`),
+                                CONSTRAINT `verzinzelf6` FOREIGN KEY (`idPerson`) REFERENCES `Person` (`idPerson`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
