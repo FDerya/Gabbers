@@ -19,14 +19,14 @@ public class PersonController {
         this.personService = personService;
     }
 
-    @PostMapping("/toevoegen")
+    @PostMapping("/nieuw")
     public void addPerson(@RequestBody Person person) {
         personService.addPerson(person);
     }
 
     @PutMapping("/update/{id}")
     public void updatePerson(@PathVariable int id, @RequestBody Person person) {
-        personService.updatePerson(person);
+        personService.updatePerson(personService.getPersonById(id).get());
     }
 
     @GetMapping("/{id}")
@@ -39,12 +39,12 @@ public class PersonController {
         return personService.getAllPersons();
     }
 
-    @GetMapping("/achternaam")
-    public List<Person> getDriverBySurName(@PathVariable String surname) {
+    @GetMapping("/achternaam/{surname}")
+    public List<Person> getPersonBySurName(@PathVariable String surname) {
         return personService.getPersonBySurName(surname);
     }
     @GetMapping("/verwijder/{id}")
-    public void deletePerson(@PathVariable int id, @RequestBody int idPerson) {
-        personService.deletePerson(idPerson);
+    public void deletePerson(@PathVariable int id) {
+        personService.deletePerson(id);
     }
 }

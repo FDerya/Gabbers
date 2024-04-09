@@ -7,17 +7,17 @@ public class Person {
     private String firstName;
     private String prefix;
     private String surName;
-    private String emailadres;
+    private String email;
     private String phoneNumber;
 
-    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String emailadres, String phoneNumber){
+    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String email, String phoneNumber){
         this.idPerson = idPerson;
         this.userName = userName;
         this.password = password;
         this.firstName = firstName;
         this.prefix = prefix;
         this.surName = surName;
-        this.emailadres = emailadres;
+        this.email = email;
         this.phoneNumber = phoneNumber;
     }
     public Person(){
@@ -80,11 +80,11 @@ public class Person {
         this.surName = surName;
     }
 
-    public String getEmailadres() {
-        return emailadres;
+    public String getEmail() {
+        return email;
     }
 
-    public void setEmailadres(String emailadres) {
-        this.emailadres = emailadres;
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

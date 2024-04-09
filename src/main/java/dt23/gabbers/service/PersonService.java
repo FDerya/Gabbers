@@ -1,6 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Person;
+import dt23.gabbers.repository.JdbcPersonDAO;
 import dt23.gabbers.repository.PersonDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

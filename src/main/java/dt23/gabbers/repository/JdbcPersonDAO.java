@@ -1,6 +1,5 @@
 package dt23.gabbers.repository;
 
-import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -27,13 +26,13 @@ public class JdbcPersonDAO implements PersonDAO {
     @Override
     public void addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        simpleJdbcInsert.withTableName("person");
+        simpleJdbcInsert.withTableName("Person");
         simpleJdbcInsert.execute(mapInsertParameters(person));
     }
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
-        String sql = "Select * From person where idPerson = ?";
+        String sql = "Select * From Person where idPerson = ?";
         List<Person> person = jdbcTemplate.query(sql, new PersonRowMapper(), participantId);
         if (person.isEmpty()) {
             return Optional.empty();
@@ -44,28 +43,27 @@ public class JdbcPersonDAO implements PersonDAO {
 
     @Override
     public List<Person> findAllPersons() {
-        String sql = "Select * From person";
+        String sql = "Select * From Person";
         return jdbcTemplate.query(sql, new PersonRowMapper());
     }
 
     @Override
     public void updatePerson(Person person) {
-        String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmailadres(), person.getEmailadres());
+        String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = person.getIdPerson()";
+        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmail(), person.getEmail());
 
     }
 
     @Override
     public List<Person> findPersonBySurname(String surname) {
-        String sql = "Select * From person where surname = ?";
+        String sql = "Select * From Person where surname = ?";
         return jdbcTemplate.query(sql, new PersonRowMapper(), surname);
     }
 
     @Override
     public void deletePerson(int idPerson) {
-        String sql = "DELETE FROM person WHERE idPerson = :idPerson";
-        Map<String, Object> paramMap = Collections.singletonMap("idPerson", idPerson);
-        jdbcTemplate.update(sql, paramMap);
+        String sql = "DELETE FROM Person WHERE idPerson = ?";
+        jdbcTemplate.update(sql, idPerson);
     }
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
@@ -74,7 +72,7 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("firstName", person.getFirstName());
         insertParameters.put("prefix", person.getPrefix());
         insertParameters.put("surname", person.getSurName());
-        insertParameters.put("email", person.getEmailadres());
+        insertParameters.put("email", person.getEmail());
         insertParameters.put("phoneNumber", person.getPhoneNumber());
         return insertParameters;
     }
