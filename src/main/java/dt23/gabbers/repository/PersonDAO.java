@@ -9,7 +9,7 @@ public interface PersonDAO {
     public void addPerson(Person person);
     public Optional<Person> findPersonById(int personId);
     public List<Person> findAllPersons();
-    public void updatePerson(Person person);
+    public void updatePerson(int id, Person person);
     public List<Person> findPersonBySurname(String surname);
     public void deletePerson(int idPerson);
 }

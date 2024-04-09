@@ -26,7 +26,7 @@ public class PersonController {
 
     @PutMapping("/update/{id}")
     public void updatePerson(@PathVariable int id, @RequestBody Person person) {
-        personService.updatePerson(personService.getPersonById(id).get());
+        personService.updatePerson(id, person);
     }
 
     @GetMapping("/{id}")

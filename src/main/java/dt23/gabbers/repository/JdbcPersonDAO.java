@@ -48,9 +48,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public void updatePerson(Person person) {
-        String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = person.getIdPerson()";
-        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmail(), person.getEmail());
+    public void updatePerson(int id, Person person) {
+        String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmail(), person.getPhoneNumber(), id);
 
     }
 

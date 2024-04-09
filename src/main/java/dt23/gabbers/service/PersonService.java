@@ -20,8 +20,8 @@ public class PersonService {
 
     public void addPerson(Person person) { personDAO.addPerson(person); }
 
-    public void updatePerson(Person person) {
-        personDAO.updatePerson(person);
+    public void updatePerson(int id, Person person) {
+        personDAO.updatePerson(id, person);
     }
 
     public Optional<Person> getPersonById(int idPerson) {
