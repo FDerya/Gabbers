@@ -32,19 +32,12 @@ public class JdbcPersonDAO implements PersonDAO {
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
-        String sql = "Select * From Person where idPerson = ?";
-        List<Person> person = jdbcTemplate.query(sql, new PersonRowMapper(), participantId);
-        if (person.isEmpty()) {
-            return Optional.empty();
-        } else {
-            return Optional.of(person.get(0));
-        }
+            return null;
     }
 
     @Override
     public List<Person> findAllPersons() {
-        String sql = "Select * From Person";
-        return jdbcTemplate.query(sql, new PersonRowMapper());
+        return null;
     }
 
     @Override
@@ -56,8 +49,7 @@ public class JdbcPersonDAO implements PersonDAO {
 
     @Override
     public List<Person> findPersonBySurname(String surname) {
-        String sql = "Select * From Person where surname = ?";
-        return jdbcTemplate.query(sql, new PersonRowMapper(), surname);
+        return null;
     }
 
     @Override
@@ -75,20 +67,5 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("email", person.getEmail());
         insertParameters.put("phoneNumber", person.getPhoneNumber());
         return insertParameters;
-    }
-    private class PersonRowMapper implements RowMapper<Person> {
-        @Override
-        public Person mapRow(ResultSet resultSet, int rowNumber)
-                throws SQLException {
-            return new Person(resultSet.getInt("idPerson"),
-                    resultSet.getString("username"),
-                    resultSet.getString("password"),
-                    resultSet.getString("firstName"),
-                    resultSet.getString("prefix"),
-                    resultSet.getString("surname"),
-                    resultSet.getString("email"),
-                    resultSet.getString("phoneNumber"));
-
-        }
     }
 }

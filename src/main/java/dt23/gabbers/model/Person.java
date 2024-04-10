@@ -1,6 +1,6 @@
 package dt23.gabbers.model;
 
-public class Person {
+public abstract class Person {
     private static int idPerson = 0;
     private String userName;
     private String password;
