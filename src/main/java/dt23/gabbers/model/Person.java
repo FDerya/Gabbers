@@ -1,29 +1,27 @@
 package dt23.gabbers.model;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-
-public class Person {
+public abstract class Person {
     private static int idPerson = 0;
     private String userName;
     private String password;
     private String firstName;
     private String prefix;
     private String surName;
-    private String emailadres;
+    private String email;
+    private String phoneNumber;
 
-    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String emailadres){
+    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String email, String phoneNumber){
         this.idPerson = idPerson;
         this.userName = userName;
         this.password = password;
         this.firstName = firstName;
         this.prefix = prefix;
         this.surName = surName;
-        this.emailadres = emailadres;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
     }
     public Person(){
-        this(0,null, null,null, null,null, null);
+        this(0,null, null,null, null,null, null, null);
     }
 
     public static int getIdPerson() {
@@ -50,6 +48,14 @@ public class Person {
         this.password = password;
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
     public String getFirstName() {
         return firstName;
     }
@@ -74,11 +80,11 @@ public class Person {
         this.surName = surName;
     }
 
-    public String getEmailadres() {
-        return emailadres;
+    public String getEmail() {
+        return email;
     }
 
-    public void setEmailadres(String emailadres) {
-        this.emailadres = emailadres;
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
