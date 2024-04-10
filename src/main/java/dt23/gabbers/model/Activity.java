@@ -40,6 +40,9 @@ public class Activity {
                 startActivity, endActivity, ageCategory, null);
     }
 
+    public Activity() {
+    }
+
     // Methods
     @Override
     public String toString() {

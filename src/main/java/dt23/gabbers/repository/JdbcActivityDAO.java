@@ -70,8 +70,9 @@ public class JdbcActivityDAO implements ActivityDAO {
 
     @Override
     public List<Activity> findActivityByZipcode(String zipcode) {
-        String sql = "SELECT * FROM Activity WHERE zipCode = ?";
-        return jdbcTemplate.query(sql, new ActivityRowMapper(), zipcode);
+        String searchParam = "'%" + zipcode + "%'";
+        String sql = "SELECT * FROM Activity WHERE zipCode LIKE " + searchParam;
+        return jdbcTemplate.query(sql, new ActivityRowMapper());
     }
 
     private Map<String, Object> mapInsertParameters(Activity activity) {
@@ -91,7 +92,7 @@ public class JdbcActivityDAO implements ActivityDAO {
     private class ActivityRowMapper implements RowMapper<Activity> {
         @Override
         public Activity mapRow(ResultSet rs, int rowNum) throws SQLException {
-            return new Activity(rs.getString("activityName"),
+            Activity result = new Activity(rs.getString("activityName"),
                     rs.getInt("minimumParticipants"),
                     rs.getInt("maximumParticipants"),
                     rs.getString("zipCode"),
@@ -99,8 +100,9 @@ public class JdbcActivityDAO implements ActivityDAO {
                     rs.getDouble("price"),
                     rs.getObject("startActivity", LocalDateTime.class),
                     rs.getObject("endActivity", LocalDateTime.class),
-                    rs.getString("ageCategory")
-            );
+                    rs.getString("ageCategory"));
+            result.setIdActivity(rs.getInt("idActivity"));
+            return result;
         }
     }
 }

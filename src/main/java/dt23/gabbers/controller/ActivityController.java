@@ -46,10 +46,14 @@ public class ActivityController {
     // Read
     @GetMapping("/{code}")
     @ResponseBody Activity getActivityById(@PathVariable("code") int idActivity) {
-        if (activityService.findActivityById(idActivity).isEmpty()) {
+        Optional<Activity> result = activityService.findActivityById(idActivity);
+        if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Activiteit bestaat niet");
+        } else {
+            Activity activity = result.get();
+            activity.setIdActivity(idActivity);
+            return activity;
         }
-        return activityService.findActivityById(idActivity).get();
     }
 
     // Delete
@@ -66,7 +70,7 @@ public class ActivityController {
     }
 
     @GetMapping("/search")
-    public List<Activity> getAllByZipcode(@PathParam("zipcode") String zipcode) {
+    public List<Activity> getAllByZipcode(@RequestParam("pc") String zipcode) {
         List<Activity> result = activityService.findActivityByZipcode(zipcode);
         if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Geen activiteiten met deze postcode");
