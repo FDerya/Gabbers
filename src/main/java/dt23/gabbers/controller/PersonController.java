@@ -1,9 +1,50 @@
 package dt23.gabbers.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import dt23.gabbers.model.Person;
+import dt23.gabbers.service.PersonService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping("/person")
+@RequestMapping("/persoon")
 public class PersonController {
+    private final PersonService personService;
+
+    @Autowired
+    public PersonController(PersonService personService) {
+        this.personService = personService;
+    }
+
+    @PostMapping("/nieuw")
+    public void addPerson(@RequestBody Person person) {
+        personService.addPerson(person);
+    }
+
+    @PutMapping("/update/{id}")
+    public void updatePerson(@PathVariable int id, @RequestBody Person person) {
+        personService.updatePerson(id, person);
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Person> getPersonById(@PathVariable int id) {
+        return personService.getPersonById(id);
+    }
+
+    @GetMapping("/all")
+    public List<Person> getAllPersons() {
+        return personService.getAllPersons();
+    }
+
+    @GetMapping("/achternaam/{surname}")
+    public List<Person> getPersonBySurName(@PathVariable String surname) {
+        return personService.getPersonBySurName(surname);
+    }
+    @GetMapping("/verwijder/{id}")
+    public void deletePerson(@PathVariable int id) {
+        personService.deletePerson(id);
+    }
 }
