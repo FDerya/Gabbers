@@ -2,31 +2,29 @@ package dt23.gabbers.model;
 
 
 import java.util.Date;
+import java.util.List;
 
 public class Participant extends Person {
-    private Date birthDate;
     private String zipCode;
     private String ageCategory;
     private int idPerson;
 
-    public Participant (int idPerson, Date birthDate, String zipCode, String ageCategory){
+    public Participant(int idPerson, String zipCode, String ageCategory, List<Activity> activityList) {
         this.idPerson = Person.getIdPerson();
-        this.birthDate = birthDate;
         this.zipCode = zipCode;
         this.ageCategory = ageCategory;
-    }
-    public Participant(){
-        this(0, null,null,null);
+        this.activityList = activityList;
     }
 
-    public Date getBirthDate() {
-        return birthDate;
+    public Participant() {
+        this(0, null, null, null);
     }
 
-    public void setBirthDate(Date birthDate) {
-        this.birthDate = birthDate;
-    }
+    public List<Activity> activityList = new ArrayList<>();
 
+    public void addActivityToParticipant(Activity activity){
+        activityList.add(activity);
+    }
     public String getZipCode() {
         return zipCode;
     }
@@ -42,4 +40,6 @@ public class Participant extends Person {
     public void setAgeCategory(String ageCategory) {
         this.ageCategory = ageCategory;
     }
+
+    public int getIdPerson(int idPerson){ return this.idPerson;}
 }
