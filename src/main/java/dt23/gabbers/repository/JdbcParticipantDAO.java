@@ -57,21 +57,17 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     @Override
     public void updateParticipant(Participant participant) {
         String sql =
-                "Insert into participant(zipCode, houseNumber, ageCategory) values (?,?,?)";
+                "Insert into participant(zipCode, houseNumber, ageCategory) values (?,?,?) where idPerson = ?";
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcTemplate.update(new PreparedStatementCreator() {
-            @Override
-            public PreparedStatement createPreparedStatement(Connection connection)
-                    throws SQLException {
-                PreparedStatement ps =
-                        connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-                ps.setString(1, participant.getZipCode());
-                ps.setString(1, participant.getHouseNumber());
-                ps.setString(2, participant.getAgeCategory());
-                return ps;
-            }
+        jdbcTemplate.update(connection -> {
+            PreparedStatement ps =
+                    connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, participant.getZipCode());
+            ps.setString(1, participant.getHouseNumber());
+            ps.setString(2, participant.getAgeCategory());
+            return ps;
         }, keyHolder);
-        int id = keyHolder.getKey().intValue();
+        int idx = keyHolder.getKey().intValue();
     }
 
     @Override

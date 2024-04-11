@@ -3,8 +3,10 @@ package dt23.gabbers.controller;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ParticipantService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,10 +26,20 @@ public class ParticipantController {
     }
 
     @PutMapping("/update/{id}")
-    public void updateParticipant(@PathVariable int id, @RequestBody Participant participant) {
-        participantService.updateParticipant(participant);
+    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
+        Optional<Participant> part = getParticipantById(id);
+        if (part.isPresent()) {
+            participant.setIdPerson(id);
+            participantService.updateParticipant(participant);
+        }else{
+            participantService.addParticipant(participant);
+            URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
+                    id));
+            return ResponseEntity.created(uri)
+                    .body(participant);
+        }
+    return (ResponseEntity<?>) ResponseEntity.notFound();
     }
-
     @GetMapping("/{id}")
     public Optional<Participant> getParticipantById(@PathVariable int id) {
         return participantService.findParticipantById(id);

@@ -2,6 +2,7 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.repository.JdbcParticipantDAO;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,7 +32,7 @@ public class ParticipantService {
 
     public void updateParticipant(Participant participant) {
         if (checkParticipant(participant)) {
-            jdbcParticipantDAO.updateParticipant(participant);
+            jdbcParticipantDAO.updateParticipant(participant);;
         }
     }
 
