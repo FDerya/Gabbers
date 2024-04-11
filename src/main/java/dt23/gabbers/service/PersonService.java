@@ -24,7 +24,9 @@ public class PersonService {
     }
 
     public void updatePerson(int id, Person person) {
-        jdbcpersonDAO.updatePerson(id, person);
+        if (checkPerson(person)) {
+            jdbcpersonDAO.updatePerson(id, person);
+        }
     }
 
     public Optional<Person> getPersonById(int idPerson) {
