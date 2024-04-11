@@ -32,7 +32,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     public void addParticipant(Participant participant) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Participant").usingGeneratedKeyColumns("idPerson");
-        int newId = simpleJdbcInsert.execute(mapInsertParameters(participant));
+        simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson");
     }
 
     @Override
@@ -56,7 +56,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     @Override
     public void updateParticipant(Participant participant) {
         String sql =
-                "Insert into participant(zipCode, ageCategory) values (?,?)";
+                "Insert into participant(zipCode, houseNumber, ageCategory) values (?,?,?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(new PreparedStatementCreator() {
             @Override
@@ -65,6 +65,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
                 PreparedStatement ps =
                         connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
                 ps.setString(1, participant.getZipCode());
+                ps.setString(1, participant.getHouseNumber());
                 ps.setString(2, participant.getAgeCategory());
                 return ps;
             }
@@ -99,6 +100,7 @@ private class ParticipantRowMapper implements RowMapper<Participant> {
             throws SQLException {
         return new Participant(resultSet.getInt("idPerson"),
                 resultSet.getString("zipCode"),
+                resultSet.getString("houseNumber"),
                 resultSet.getString("ageCategory"),
                 (List<Activity>) resultSet.getArray("activity"));
     }

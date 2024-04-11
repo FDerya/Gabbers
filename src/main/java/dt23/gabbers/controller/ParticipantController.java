@@ -18,7 +18,7 @@ public class ParticipantController {
         this.participantService = participantService;
     }
 
-    @PostMapping("/toevoegen")
+    @PostMapping("/nieuw")
     public void addParticipant(@RequestBody Participant participant) {
         participantService.addParticipant(participant);
     }
