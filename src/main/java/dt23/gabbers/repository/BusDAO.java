@@ -6,9 +6,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BusDAO {
-    void save(Bus bus);
-    Optional<Bus> findBusById(int idBus);
+    void saveBus(Bus bus);
+    Optional<Bus> findBusById(String numberPlateBus);
     List<Bus> findAllBuses();
-    void update(Bus bus);
+    void updateBus(Bus bus);
+    void deleteBus(String numberPlateBus);
     List<Bus> findBusesByLocation(String location);
 }

@@ -27,16 +27,16 @@ public class JdbcBusDAO implements BusDAO {
     }
 
     @Override
-    public void save(Bus bus) {
+    public void saveBus(Bus bus) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Bus");
         simpleJdbcInsert.execute(mapInsertParameters(bus));
     }
 
     @Override
-    public Optional<Bus> findBusById(int idBus) {
-        String sql = "SELECT * FROM Bus WHERE idBus = ?";
-        List<Bus> buses = jdbcTemplate.query(sql, new Object[]{idBus}, new BusRowMapper());
+    public Optional<Bus> findBusById(String numberPlateBus) {
+        String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
+        List<Bus> buses = jdbcTemplate.query(sql, new Object[]{numberPlateBus}, new BusRowMapper());
         if (buses.isEmpty()) {
             return Optional.empty();
         } else {
@@ -51,10 +51,16 @@ public class JdbcBusDAO implements BusDAO {
     }
 
     @Override
-    public void update(Bus bus) {
+    public void updateBus(Bus bus) {
 
-        String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE idBus = ?";
+        String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getIdPerson(), bus.getCapacity());
+    }
+
+    @Override
+    public void deleteBus(String numberPlateBus) {
+        String sql = "DELETE FROM Bus WHERE numberPlateBus = ?";
+        jdbcTemplate.update(sql,numberPlateBus);
     }
 
     @Override
