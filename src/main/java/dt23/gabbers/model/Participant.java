@@ -7,17 +7,9 @@ public class Participant extends Person {
     private String zipCode;
     private String houseNumber;
     private String ageCategory;
-    private int idPerson;
 
-    public Participant(int idPerson, String zipCode,String houseNumber, String ageCategory, List<Activity> activityList) {
-        super.getUserName();
-        super.getPassword();
-        super.getFirstName();
-        super.getPrefix();
-        super.getSurName();
-        super.getEmail();
-        super.getPhoneNumber();
-        this.idPerson = Person.getIdPerson();
+    public Participant(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
+        super(idPerson, username, password, firstName, prefix, surname, email, phoneNumber);
         this.zipCode = zipCode;
         this.houseNumber = houseNumber;
         this.ageCategory = ageCategory;
@@ -25,14 +17,15 @@ public class Participant extends Person {
     }
 
     public Participant() {
-        this(0, null, null, null, null);
+        this(0, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     public List<Activity> activityList = new ArrayList<>();
 
-    public void addActivityToParticipant(Activity activity){
+    public void addActivityToParticipant(Activity activity) {
         activityList.add(activity);
     }
+
     public String getZipCode() {
         return zipCode;
     }
@@ -57,10 +50,6 @@ public class Participant extends Person {
         this.houseNumber = houseNumber;
     }
 
-    @Override
-    public void setIdPerson(int idPerson) {
-        this.idPerson = idPerson;
-    }
 
     public List<Activity> getActivityList() {
         return activityList;
@@ -70,5 +59,4 @@ public class Participant extends Person {
         this.activityList = activityList;
     }
 
-    public int getIdPerson(int idPerson){ return this.idPerson;}
 }

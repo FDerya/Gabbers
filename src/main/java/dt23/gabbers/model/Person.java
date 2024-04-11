@@ -1,22 +1,22 @@
 package dt23.gabbers.model;
 
 public abstract class Person {
-    private static int idPerson;
-    private String userName;
-    private String password;
-    private String firstName;
-    private String prefix;
-    private String surName;
-    private String email;
-    private String phoneNumber;
+    protected static int idPerson;
+    protected String userName;
+    protected String password;
+    protected String firstName;
+    protected String prefix;
+    protected String surName;
+    protected String email;
+    protected String phoneNumber;
 
-    public Person (int idPerson, String userName, String password, String firstName, String prefix, String surName, String email, String phoneNumber){
+    public Person (int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber){
         this.idPerson = ++idPerson;
-        this.userName = userName;
+        this.userName = username;
         this.password = password;
         this.firstName = firstName;
         this.prefix = prefix;
-        this.surName = surName;
+        this.surName = surname;
         this.email = email;
         this.phoneNumber = phoneNumber;
     }

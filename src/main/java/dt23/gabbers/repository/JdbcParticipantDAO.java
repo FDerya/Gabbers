@@ -21,6 +21,8 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     JdbcTemplate jdbcTemplate;
     DataSource dataSource;
 
+    JdbcPersonDAO jdbcPersonDAO;
+
 
     @Autowired
     public JdbcParticipantDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
@@ -32,7 +34,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     public void addParticipant(Participant participant) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Participant").usingGeneratedKeyColumns("idPerson");
-        simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson");
     }
 
     @Override
@@ -90,6 +91,7 @@ public List<Participant> getParticipantByActivityId(int activityId){
     private Map<String, Object> mapInsertParameters(Participant participant) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("zipCode", participant.getZipCode());
+        insertParameters.put("houseNumber", participant.getHouseNumber());
         insertParameters.put("ageCategory", participant.getAgeCategory());
     return insertParameters;
     }
@@ -99,6 +101,13 @@ private class ParticipantRowMapper implements RowMapper<Participant> {
     public Participant mapRow(ResultSet resultSet, int rowNumber)
             throws SQLException {
         return new Participant(resultSet.getInt("idPerson"),
+                resultSet.getString("username"),
+                resultSet.getString("password"),
+                resultSet.getString("firstName"),
+                resultSet.getString("prefix"),
+                resultSet.getString("surname"),
+                resultSet.getString("email"),
+                resultSet.getString("phoneNumber"),
                 resultSet.getString("zipCode"),
                 resultSet.getString("houseNumber"),
                 resultSet.getString("ageCategory"),
