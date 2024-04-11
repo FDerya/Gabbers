@@ -36,6 +36,7 @@ public class BusService {
         jdbcBusDAO.updateBus(bus);
 
     }
+    //delete
     public void deleteBus(String numberPlateBus){
         jdbcBusDAO.deleteBus(numberPlateBus);
     }

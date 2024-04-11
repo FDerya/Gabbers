@@ -34,7 +34,7 @@ public class Bus {
     public void setCapacity(int capacity) {
         this.capacity = capacity;
     }
-
+//method
     @Override
     public String toString() {
         return "Bus{" +

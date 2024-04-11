@@ -56,7 +56,7 @@ public class JdbcBusDAO implements BusDAO {
         String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getIdPerson(), bus.getCapacity());
     }
-
+//delete
     @Override
     public void deleteBus(String numberPlateBus) {
         String sql = "DELETE FROM Bus WHERE numberPlateBus = ?";
