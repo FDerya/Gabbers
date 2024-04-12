@@ -1,8 +1,7 @@
 package dt23.gabbers.model;
 
-import org.springframework.cglib.core.Local;
-
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class Activity {
     // Attributes
@@ -10,23 +9,32 @@ public class Activity {
     private String activityName;
     private int minimumParticipants;
     private int maximumParticipants;
-    private String location;
+    private String zipCode;
+    private String houseNumber;
     private double price;
     private LocalDateTime startActivity;
     private LocalDateTime endActivity;
     private String ageCategory;
+    private List<Participant> participantList;
 
     // Constructors
-    public Activity(int idActivity, String activityName, int minimumParticipants, int maximumParticipants, String location, double price, LocalDateTime startActivity, LocalDateTime endActivity, String ageCategory) {
+    public Activity(int idActivity, String activityName, int minimumParticipants, int maximumParticipants, String zipCode,
+                     String houseNumber, double price, LocalDateTime startActivity, LocalDateTime endActivity,
+                     String ageCategory, List<Participant> participantList) {
         this.idActivity = idActivity;
         this.activityName = activityName;
         this.minimumParticipants = minimumParticipants;
         this.maximumParticipants = maximumParticipants;
-        this.location = location;
+        this.zipCode = zipCode;
+        this.houseNumber = houseNumber;
         this.price = price;
         this.startActivity = startActivity;
         this.endActivity = endActivity;
         this.ageCategory = ageCategory;
+        this.participantList = participantList;
+    }
+
+    public Activity() {
     }
 
     // Methods
@@ -37,13 +45,15 @@ public class Activity {
                 ", activityName='" + activityName + '\'' +
                 ", minimumParticipants=" + minimumParticipants +
                 ", maximumParticipants=" + maximumParticipants +
-                ", location='" + location + '\'' +
+                ", zipCode='" + zipCode + '\'' +
+                ", houseNumber='" + houseNumber + '\'' +
                 ", price=" + price +
                 ", startActivity=" + startActivity +
                 ", endActivity=" + endActivity +
                 ", ageCategory='" + ageCategory + '\'' +
                 '}';
     }
+
 
     // Getters & setters
     public int getIdActivity() {
@@ -78,12 +88,20 @@ public class Activity {
         this.maximumParticipants = maximumParticipants;
     }
 
-    public String getLocation() {
-        return location;
+    public String getZipCode() {
+        return zipCode;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public void setZipCode(String zipCode) {
+        this.zipCode = zipCode;
+    }
+
+    public String getHouseNumber() {
+        return houseNumber;
+    }
+
+    public void setHouseNumber(String houseNumber) {
+        this.houseNumber = houseNumber;
     }
 
     public double getPrice() {
