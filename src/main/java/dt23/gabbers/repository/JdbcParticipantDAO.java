@@ -37,7 +37,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
     @Override
     public Optional<Participant> findParticipantById(int participantId) {
-        String sql = "Select * from participant where idPerson = ?;";
+        String sql = "Select * from Participant where idPerson = ?;";
         List<Participant> resultList =
                 jdbcTemplate.query(sql, new ParticipantRowMapper(), participantId);
         if (resultList.size() == 0) {
@@ -56,7 +56,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     @Override
     public void updateParticipant(Participant participant) {
         String sql =
-                "Insert into participant(zipCode, ageCategory) values (?,?)";
+                "Insert into Participant(zipCode, ageCategory) values (?,?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(new PreparedStatementCreator() {
             @Override
@@ -78,12 +78,12 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         return (List<Participant>) jdbcTemplate.query(sql, new ParticipantRowMapper()).stream().filter(participant -> Boolean.parseBoolean((surname)));
     }
     public void deleteParticipant(Participant participant){
-        String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
+        String sql = "DELETE FROM Participant WHERE idPerson = :idPerson";
         Map<String, Object> paramMap = Collections.singletonMap("idPerson", Person.getIdPerson());
         jdbcTemplate.update(sql, paramMap);
     }
 public List<Participant> getParticipantByActivityId(int activityId){
-        String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
+        String sql = "Select * from Participant Join Workshop on id = idPerson where idActivity = ?";
         return jdbcTemplate.query(sql, new ParticipantRowMapper(), activityId);
 }
     private Map<String, Object> mapInsertParameters(Participant participant) {
