@@ -2,7 +2,6 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Conversation;
 import dt23.gabbers.repository.ConversationDAO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

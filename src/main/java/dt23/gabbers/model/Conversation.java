@@ -4,20 +4,35 @@ import java.time.LocalDateTime;
 
 public class Conversation {
     private int idConversation;
-    private int idPerson;
-    private int idAdmin;
+    private Person person;
+    private Admin admin;
     private LocalDateTime timeStamp;
     private String message;
     private String response;
 
-    public Conversation(int idConversation, int idPerson, int idAdmin, LocalDateTime timeStamp,
-                        String message, String response) {
+    public Conversation(int idConversation, Person person, Admin admin, LocalDateTime timeStamp, String message, String response) {
         this.idConversation = idConversation;
-        this.idPerson = idPerson;
-        this.idAdmin = idAdmin;
+        this.person = person;
+        this.admin = admin;
         this.timeStamp = timeStamp;
         this.message = message;
         this.response = response;
+    }
+
+    public void assignNewId(int newId) {
+        this.idConversation = newId;
+    }
+
+    @Override
+    public String toString() {
+        return "Conversation{" +
+                "idConversation=" + idConversation +
+                ", person=" + person +
+                ", admin=" + admin +
+                ", timeStamp=" + timeStamp +
+                ", message='" + message + '\'' +
+                ", response='" + response + '\'' +
+                '}';
     }
 
     public int getIdConversation() {
@@ -28,20 +43,20 @@ public class Conversation {
         this.idConversation = idConversation;
     }
 
-    public int getIdPerson() {
-        return idPerson;
+    public Person getPerson() {
+        return person;
     }
 
-    public void setIdPerson(int idPerson) {
-        this.idPerson = idPerson;
+    public void setPerson(Person person) {
+        this.person = person;
     }
 
-    public int getIdAdmin() {
-        return idAdmin;
+    public Admin getAdmin() {
+        return admin;
     }
 
-    public void setIdAdmin(int idAdmin) {
-        this.idAdmin = idAdmin;
+    public void setAdmin(Admin admin) {
+        this.admin = admin;
     }
 
     public LocalDateTime getTimeStamp() {
