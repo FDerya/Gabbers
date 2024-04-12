@@ -31,10 +31,10 @@ public class JdbcBusDAO implements BusDAO {
     public void saveBus(Bus bus) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
                 .withTableName("Bus")
-                .usingGeneratedKeyColumns("id"); // Assuming you have an auto-generated id column named "id"
+                .usingGeneratedKeyColumns("id");
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("numberPlateBus", bus.getNumberPlateBus());
-        parameters.put("idPerson", bus.getDriver().getIdDriver()); // Assuming getIdDriver() returns the driver id
+        parameters.put("idPerson", bus.getDriver());
         parameters.put("capacity", bus.getCapacity());
         simpleJdbcInsert.execute(parameters);
     }
@@ -55,7 +55,7 @@ public class JdbcBusDAO implements BusDAO {
     @Override
     public void updateBus(Bus bus) {
         String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdDriver(), bus.getCapacity(), bus.getNumberPlateBus());
+        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver(), bus.getCapacity(), bus.getNumberPlateBus());
     }
 
     @Override
