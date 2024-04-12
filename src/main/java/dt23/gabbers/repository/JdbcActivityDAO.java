@@ -1,6 +1,7 @@
 package dt23.gabbers.repository;
 
 import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -75,9 +76,13 @@ public class JdbcActivityDAO implements ActivityDAO {
         return jdbcTemplate.query(sql, new ActivityRowMapper());
     }
 
+    public List<Activity> getActivityPerParticipant(int idPerson) {
+        String sql = "SELECT * FROM Activity a JOIN Workshop w on a.idActivity = w.idActivity WHERE idPerson = ?";
+        return jdbcTemplate.query(sql, new ActivityRowMapper(), idPerson);
+    }
+
     private Map<String, Object> mapInsertParameters(Activity activity) {
         Map<String, Object> insertParameters = new HashMap<>();
-       // insertParameters.put("idActivity", activity.getIdActivity());
         insertParameters.put("activityName", activity.getActivityName());
         insertParameters.put("minimumParticipants", activity.getMinimumParticipants());
         insertParameters.put("maximumParticipants", activity.getMaximumParticipants());
