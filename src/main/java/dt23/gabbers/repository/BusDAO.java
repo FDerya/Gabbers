@@ -16,5 +16,5 @@ public interface BusDAO {
 //delete
     void deleteBus(String numberPlateBus);
 
-    List<Bus> findBusesByLocation(String location);
+
 }

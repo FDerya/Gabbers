@@ -63,11 +63,6 @@ public class JdbcBusDAO implements BusDAO {
         jdbcTemplate.update(sql,numberPlateBus);
     }
 
-    @Override
-    public List<Bus> findBusesByLocation(String location) {
-        String sql = "SELECT * FROM Bus WHERE location = ?";
-        return jdbcTemplate.query(sql, new BusRowMapper(), location);
-    }
 
     private Map<String, Object> mapInsertParameters(Bus bus) {
         Map<String, Object> insertParameters = new HashMap<>();
