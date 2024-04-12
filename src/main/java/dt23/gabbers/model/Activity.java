@@ -18,7 +18,7 @@ public class Activity {
     private List<Participant> participantList;
 
     // Constructors
-    private Activity(int idActivity, String activityName, int minimumParticipants, int maximumParticipants, String zipCode,
+    public Activity(int idActivity, String activityName, int minimumParticipants, int maximumParticipants, String zipCode,
                      String houseNumber, double price, LocalDateTime startActivity, LocalDateTime endActivity,
                      String ageCategory, List<Participant> participantList) {
         this.idActivity = idActivity;
@@ -32,12 +32,6 @@ public class Activity {
         this.endActivity = endActivity;
         this.ageCategory = ageCategory;
         this.participantList = participantList;
-    }
-
-    public Activity(String activityName, int minimumParticipants, int maximumParticipants, String zipCode, String houseNumber,
-                    double price, LocalDateTime startActivity, LocalDateTime endActivity, String ageCategory) {
-        this(0, activityName, minimumParticipants, maximumParticipants, zipCode, houseNumber, price,
-                startActivity, endActivity, ageCategory, null);
     }
 
     public Activity() {
