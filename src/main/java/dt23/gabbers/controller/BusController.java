@@ -42,10 +42,7 @@ import java.util.List;
         busService.deleteBus(numberPlateBus);
     }
 
-    @GetMapping("/location/{location}")
-    public List<Bus> getBusesByLocation(@PathVariable String location) {
-        return busService.findBusesByLocation(location);
-    }
+
 }
 
 
