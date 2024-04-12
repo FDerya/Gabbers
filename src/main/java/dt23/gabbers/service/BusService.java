@@ -15,34 +15,33 @@ public class BusService {
 
 
     @Autowired
-    public BusService(JdbcBusDAO jdbcBusDAO){
+    public BusService(JdbcBusDAO jdbcBusDAO) {
         this.jdbcBusDAO = jdbcBusDAO;
 
     }
 
-    public void saveBus(Bus bus){
+    public void saveBus(Bus bus) {
         jdbcBusDAO.saveBus(bus);
     }
 
-    public Optional<Bus> findBusById(String numberPlateBus){
+    public Optional<Bus> findBusById(String numberPlateBus) {
         return jdbcBusDAO.findBusById(numberPlateBus);
     }
 
-    public  List<Bus>findAllBuses(){
+    public List<Bus> findAllBuses() {
         return jdbcBusDAO.findAllBuses();
     }
 
-    public void updateBus(Bus bus){
+    public void updateBus(Bus bus) {
         jdbcBusDAO.updateBus(bus);
 
     }
+
     //delete
-    public void deleteBus(String numberPlateBus){
+    public void deleteBus(String numberPlateBus) {
         jdbcBusDAO.deleteBus(numberPlateBus);
     }
-    public List<Bus> findBusesByLocation(String location){
-        return jdbcBusDAO.findBusesByLocation(location);
-    }
+
 }
 
 
