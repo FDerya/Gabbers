@@ -32,8 +32,7 @@ public class ActivityController {
         } else {
             activityService.save(activity);
             URI uri = URI.create(String.format("http://localhost:8080/activiteit/%d", activity.getIdActivity()));
-            String responseMessage = "Je hebt een nieuwe activiteit aangemaakt: " + activity.getActivityName();
-            return ResponseEntity.created(uri).body(responseMessage);
+            return ResponseEntity.created(uri).body(activity);
         }
     }
 

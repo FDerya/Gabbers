@@ -31,7 +31,7 @@ public class JdbcActivityDAO implements ActivityDAO {
     public void save(Activity activity) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Activity").usingGeneratedKeyColumns("idActivity");
-        int newId = simpleJdbcInsert.execute(mapInsertParameters(activity));
+        int newId = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(activity)).intValue();
         activity.setIdActivity(newId);
     }
 
@@ -77,6 +77,7 @@ public class JdbcActivityDAO implements ActivityDAO {
 
     private Map<String, Object> mapInsertParameters(Activity activity) {
         Map<String, Object> insertParameters = new HashMap<>();
+       // insertParameters.put("idActivity", activity.getIdActivity());
         insertParameters.put("activityName", activity.getActivityName());
         insertParameters.put("minimumParticipants", activity.getMinimumParticipants());
         insertParameters.put("maximumParticipants", activity.getMaximumParticipants());
@@ -92,7 +93,8 @@ public class JdbcActivityDAO implements ActivityDAO {
     private class ActivityRowMapper implements RowMapper<Activity> {
         @Override
         public Activity mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Activity result = new Activity(rs.getString("activityName"),
+            Activity result = new Activity(rs.getInt("idActivity"),
+                    rs.getString("activityName"),
                     rs.getInt("minimumParticipants"),
                     rs.getInt("maximumParticipants"),
                     rs.getString("zipCode"),
@@ -100,7 +102,7 @@ public class JdbcActivityDAO implements ActivityDAO {
                     rs.getDouble("price"),
                     rs.getObject("startActivity", LocalDateTime.class),
                     rs.getObject("endActivity", LocalDateTime.class),
-                    rs.getString("ageCategory"));
+                    rs.getString("ageCategory"), null);
             result.setIdActivity(rs.getInt("idActivity"));
             return result;
         }
