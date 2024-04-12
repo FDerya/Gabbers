@@ -30,9 +30,9 @@ public class JdbcActivityDAO implements ActivityDAO {
     @Override
     public void save(Activity activity) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        simpleJdbcInsert.withTableName("Activitity");
-        simpleJdbcInsert.execute(mapInsertParameters(activity));
-
+        simpleJdbcInsert.withTableName("Activity").usingGeneratedKeyColumns("idActivity");
+        int newId = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(activity)).intValue();
+        activity.setIdActivity(newId);
     }
 
     @Override
@@ -55,26 +55,34 @@ public class JdbcActivityDAO implements ActivityDAO {
     @Override
     public void update(Activity activity) {
         String sql = "UPDATE Activity SET activityName = ?, minimumParticipants = ?, maximumParticipants = ?, " +
-                "location = ?, price = ?, startActivity = ?, endActivity = ?, ageCategory = ? " +
+                "zipCode = ?, houseNumber = ?, price = ?, startActivity = ?, endActivity = ?, ageCategory = ? " +
                 "WHERE idActivity = ?";
         jdbcTemplate.update(sql, activity.getActivityName(), activity.getMinimumParticipants(), activity.getMaximumParticipants(),
-                activity.getLocation(), activity.getPrice(), activity.getStartActivity(), activity.getEndActivity(),
-                activity.getAgeCategory(), activity.getIdActivity());
+                activity.getZipCode(), activity.getHouseNumber(), activity.getPrice(), activity.getStartActivity(),
+                activity.getEndActivity(), activity.getAgeCategory(), activity.getIdActivity());
     }
 
     @Override
-    public List<Activity> findActivityByLocation(String location) {
-        String sql = "SELECT * FROM Activity WHERE location = ?";
-        return jdbcTemplate.query(sql, new ActivityRowMapper(), location);
+    public void delete(Activity activity) {
+        String sql = "DELETE FROM Activity WHERE idActivity = ?";
+        jdbcTemplate.update(sql, activity.getIdActivity());
+    }
+
+    @Override
+    public List<Activity> findActivityByZipcode(String zipcode) {
+        String searchParam = "'%" + zipcode + "%'";
+        String sql = "SELECT * FROM Activity WHERE zipCode LIKE " + searchParam;
+        return jdbcTemplate.query(sql, new ActivityRowMapper());
     }
 
     private Map<String, Object> mapInsertParameters(Activity activity) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("idActivity", activity.getIdActivity());
+       // insertParameters.put("idActivity", activity.getIdActivity());
         insertParameters.put("activityName", activity.getActivityName());
         insertParameters.put("minimumParticipants", activity.getMinimumParticipants());
         insertParameters.put("maximumParticipants", activity.getMaximumParticipants());
-        insertParameters.put("location", activity.getLocation());
+        insertParameters.put("zipCode", activity.getZipCode());
+        insertParameters.put("houseNumber", activity.getHouseNumber());
         insertParameters.put("price", activity.getPrice());
         insertParameters.put("startActivity", activity.getStartActivity());
         insertParameters.put("endActivity", activity.getEndActivity());
@@ -83,19 +91,20 @@ public class JdbcActivityDAO implements ActivityDAO {
     }
 
     private class ActivityRowMapper implements RowMapper<Activity> {
-
         @Override
         public Activity mapRow(ResultSet rs, int rowNum) throws SQLException {
-            return new Activity(rs.getInt("idActivity"),
+            Activity result = new Activity(rs.getInt("idActivity"),
                     rs.getString("activityName"),
                     rs.getInt("minimumParticipants"),
                     rs.getInt("maximumParticipants"),
-                    rs.getString("location"),
+                    rs.getString("zipCode"),
+                    rs.getString("houseNumber"),
                     rs.getDouble("price"),
                     rs.getObject("startActivity", LocalDateTime.class),
                     rs.getObject("endActivity", LocalDateTime.class),
-                    rs.getString("ageCategory")
-            );
+                    rs.getString("ageCategory"), null);
+            result.setIdActivity(rs.getInt("idActivity"));
+            return result;
         }
     }
 }
