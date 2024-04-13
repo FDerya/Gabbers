@@ -77,7 +77,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     }
     public void deleteParticipant(Participant participant){
         String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
-        Map<String, Object> paramMap = Collections.singletonMap("idPerson", Person.getIdPerson());
+        Map<String, Object> paramMap = Collections.singletonMap("idPerson", participant.getIdPerson());
         jdbcTemplate.update(sql, paramMap);
     }
     public List<Participant> getParticipantByActivityId(int activityId){
