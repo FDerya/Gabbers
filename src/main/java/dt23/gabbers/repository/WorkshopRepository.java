@@ -22,7 +22,7 @@ public class WorkshopRepository {
         return jdbcActivityDAO.getActivityPerParticipant(participant.getIdPerson());
     }
 
-    public List<Participant> getParticipantsPerActivity(int activityId) {
-        return jdbcParticipantDAO.getParticipantByActivityId(activityId);
+    public List<Participant> getParticipantsInActivity(Activity activity) {
+        return jdbcParticipantDAO.getParticipantByActivityId(activity.getIdActivity());
     }
 }

@@ -21,6 +21,10 @@ public class ActivityService {
         this.workshopRepository = workshopRepository;
     }
 
+    public ActivityService(JdbcActivityDAO jdbcActivityDAO) {
+        this.jdbcActivityDAO = jdbcActivityDAO;
+    }
+
     public void save(Activity activity) {
         jdbcActivityDAO.save(activity);
     }
@@ -47,5 +51,9 @@ public class ActivityService {
 
     public List<Activity> findActivityPerParticipant(Participant participant) {
         return workshopRepository.getActivityPerParticipant(participant);
+    }
+
+    public List<Participant> findParticipantsInActivity(Activity activity) {
+        return workshopRepository.getParticipantsInActivity(activity);
     }
 }
