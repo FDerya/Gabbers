@@ -24,9 +24,9 @@ public class Bus {
         return driver;
     }
 
-    public void setDriver(Driver driver) {
-        this.driver = driver.getIdDriver();
-    }
+//    public void setDriver(Driver driver) {
+//        this.driver = driver.getIdDriver();
+//    }
 
     public int getCapacity() {
         return capacity;
