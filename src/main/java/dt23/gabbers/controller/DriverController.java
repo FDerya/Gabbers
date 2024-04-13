@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/driver")
+@RequestMapping("/chauffeur")
 public class DriverController {
 
     private final DriverService driverService;
@@ -19,32 +19,32 @@ public class DriverController {
         this.driverService = driverService;
     }
 
-    @PostMapping("/add")
+    @PostMapping("/toevoegen")
     public void addDriver(@RequestBody Driver driver) {
         driverService.addDriver(driver);
     }
 
-    @PutMapping("/update/{id}")
-    public void updateDriver(@PathVariable int id, @RequestBody Driver driver) {
+    @PutMapping("/bijwerken/{idChauffeur}")
+    public void updateDriver(@PathVariable int idChauffeur, @RequestBody Driver driver) {
         driverService.updateDriver(driver);
     }
 
-    @GetMapping("/{id}")
-    public Optional<Driver> getDriverById(@PathVariable int id) {
-        return driverService.getDriverById(id);
+    @GetMapping("/{idChauffeur}")
+    public Optional<Driver> getDriverById(@PathVariable int idChauffeur) {
+        return driverService.getDriverById(idChauffeur);
     }
 
-    @GetMapping("/all")
+    @GetMapping("/allemaal")
     public List<Driver> getAllDrivers() {
         return driverService.getAllDrivers();
     }
 
-    @GetMapping("/availability/{availability}")
-    public List<Driver> getDriverByAvailability(@PathVariable boolean availability) {
-        return driverService.getDriverByAvailability(availability);
+    @GetMapping("/beschikbaarheid/{beschikbaarheid}")
+    public List<Driver> getDriverByAvailability(@PathVariable boolean beschikbaarheid) {
+        return driverService.getDriverByAvailability(beschikbaarheid);
     }
-    @GetMapping("/delete/{id}")
-    public void deleteDriver(@PathVariable int id, @RequestBody Driver driver) {
-        driverService.deleteDriver(driver);
+    @DeleteMapping("/verwijderen/{idChauffeur}")
+    public void deleteDriver(@PathVariable int idChauffeur) {
+        driverService.deleteDriver(idChauffeur);
     }
 }

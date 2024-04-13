@@ -46,7 +46,7 @@ public class ParticipantController {
     }
 
     @GetMapping("/all")
-    public List<Participant> getAllParticipants() {
+    public List<Participant>getAllParticipants() {
         return participantService.findAllParticipants();
     }
 

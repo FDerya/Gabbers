@@ -80,34 +80,34 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         Map<String, Object> paramMap = Collections.singletonMap("idPerson", Person.getIdPerson());
         jdbcTemplate.update(sql, paramMap);
     }
-public List<Participant> getParticipantByActivityId(int activityId){
+    public List<Participant> getParticipantByActivityId(int activityId){
         String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
         return jdbcTemplate.query(sql, new ParticipantRowMapper(), activityId);
-}
+    }
     private Map<String, Object> mapInsertParameters(Participant participant) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("zipCode", participant.getZipCode());
         insertParameters.put("houseNumber", participant.getHouseNumber());
         insertParameters.put("ageCategory", participant.getAgeCategory());
-    return insertParameters;
+        return insertParameters;
     }
 
-private class ParticipantRowMapper implements RowMapper<Participant> {
-    @Override
-    public Participant mapRow(ResultSet resultSet, int rowNumber)
-            throws SQLException {
-        return new Participant(resultSet.getInt("idPerson"),
-                resultSet.getString("username"),
-                resultSet.getString("password"),
-                resultSet.getString("firstName"),
-                resultSet.getString("prefix"),
-                resultSet.getString("surname"),
-                resultSet.getString("email"),
-                resultSet.getString("phoneNumber"),
-                resultSet.getString("zipCode"),
-                resultSet.getString("houseNumber"),
-                resultSet.getString("ageCategory"),
-                (List<Activity>) resultSet.getArray("activity"));
+    private class ParticipantRowMapper implements RowMapper<Participant> {
+        @Override
+        public Participant mapRow(ResultSet resultSet, int rowNumber)
+                throws SQLException {
+            return new Participant(resultSet.getInt("idPerson"),
+                    resultSet.getString("username"),
+                    resultSet.getString("password"),
+                    resultSet.getString("firstName"),
+                    resultSet.getString("prefix"),
+                    resultSet.getString("surname"),
+                    resultSet.getString("email"),
+                    resultSet.getString("phoneNumber"),
+                    resultSet.getString("zipCode"),
+                    resultSet.getString("houseNumber"),
+                    resultSet.getString("ageCategory"),
+                    (List<Activity>) resultSet.getArray("activity"));
+        }
     }
-}
 }
