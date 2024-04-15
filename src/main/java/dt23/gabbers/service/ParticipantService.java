@@ -14,7 +14,7 @@ public class ParticipantService {
     private JdbcParticipantDAO jdbcParticipantDAO;
     private WorkshopRepository workshopRepository;
 
-    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, WorkshopRepository workshopRepository) {
+    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
         this.workshopRepository = workshopRepository;
     }

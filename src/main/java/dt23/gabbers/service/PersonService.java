@@ -50,12 +50,12 @@ public class PersonService {
     }
 
     private boolean checkUsername(Person person) {
-        return (person.getUserName().matches("[a-zA-Z]{15}"));
+        return (person.getUsername().matches("[a-zA-Z]{15}"));
     }
 
     private boolean checkFirstName(Person person) {
         if (person.getFirstName().matches("[a-zA-Z]*")) {
-            return (person.getUserName().length() < 45);
+            return (person.getUsername().length() < 45);
         }
         return false;
     }
@@ -68,7 +68,7 @@ public class PersonService {
     }
 
     private boolean checkSurname(Person person) {
-        if (person.getSurName().matches("[a-zA-Z]*")) {
+        if (person.getSurname().matches("[a-zA-Z]*")) {
             return (person.getPrefix().length() < 45);
         }
         return false;

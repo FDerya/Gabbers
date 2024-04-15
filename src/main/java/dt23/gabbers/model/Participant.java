@@ -19,7 +19,17 @@ public class Participant extends Person {
     public Participant() {
         this(0, null, null, null, null, null, null, null, null, null, null, null);
     }
+    @Override
+    public String toString(){
+        String personInfo = super.toString();
+        return "Deelnemer{"+
+                "persoonsinformatie:"+personInfo+
+                ", postcode = "+ zipCode+
+                ", huisnummer = "+houseNumber+
+                ", leeftijdscategorie = "+ageCategory;
 
+
+    }
     public List<Activity> activityList = new ArrayList<>();
 
     public void addActivityToParticipant(Activity activity) {

@@ -2,26 +2,36 @@ package dt23.gabbers.model;
 
 public abstract class Person {
     protected static int idPerson;
-    protected String userName;
+    protected String username;
     protected String password;
     protected String firstName;
     protected String prefix;
-    protected String surName;
+    protected String surname;
     protected String email;
     protected String phoneNumber;
 
     public Person (int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber){
         this.idPerson = ++idPerson;
-        this.userName = username;
+        this.username = username;
         this.password = password;
         this.firstName = firstName;
         this.prefix = prefix;
-        this.surName = surname;
+        this.surname = surname;
         this.email = email;
         this.phoneNumber = phoneNumber;
     }
     public Person(){
         this(0,null, null,null, null,null, null, null);
+    }
+
+    @Override
+    public String toString() {
+        return " username = "+ username +
+                ", voornaam = "+firstName+
+                ", tussenvoegsel = "+prefix+
+                ", achternaam = "+ surname +
+                ", email = "+email+
+                ", telefoonnummer = "+phoneNumber;
     }
 
     public static int getIdPerson() {
@@ -32,12 +42,12 @@ public abstract class Person {
         this.idPerson = idPerson;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPassword() {
@@ -72,12 +82,12 @@ public abstract class Person {
         this.prefix = prefix;
     }
 
-    public String getSurName() {
-        return surName;
+    public String getSurname() {
+        return surname;
     }
 
-    public void setSurName(String surName) {
-        this.surName = surName;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
     public String getEmail() {

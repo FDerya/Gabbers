@@ -40,7 +40,7 @@ public class JdbcPersonDAO implements PersonDAO {
     @Override
     public void updatePerson(int id, Person person) {
         String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmail(), person.getPhoneNumber(), id);
+        jdbcTemplate.update(sql, person.getUsername(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), id);
 
     }
 
@@ -56,11 +56,11 @@ public class JdbcPersonDAO implements PersonDAO {
     }
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", person.getUserName());
+        insertParameters.put("username", person.getUsername());
         insertParameters.put("password", person.getPassword());
         insertParameters.put("firstName", person.getFirstName());
         insertParameters.put("prefix", person.getPrefix());
-        insertParameters.put("surname", person.getSurName());
+        insertParameters.put("surname", person.getSurname());
         insertParameters.put("email", person.getEmail());
         insertParameters.put("phoneNumber", person.getPhoneNumber());
         return insertParameters;
