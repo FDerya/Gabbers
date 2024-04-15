@@ -60,10 +60,11 @@ public class ActivityController {
     // List
     @GetMapping
     public List<Activity> getAll() {
-        return activityService.findAllActivies();
+        return activityService.findAllActivities();
     }
 
     @GetMapping("/search")
+
     public List<Activity> getAllByZipcode(@RequestParam("pc") String zipcode) {
         List<Activity> result = activityService.findActivityByZipcode(zipcode);
         if (result.isEmpty()) {

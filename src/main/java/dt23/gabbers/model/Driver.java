@@ -13,7 +13,7 @@ public class Driver {
 
     public Driver(int idDriver, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
                   boolean availabilityWednesday, boolean availabilityThursday, boolean availabilityFriday) {
-        this.idDriver = Person.getIdPerson();
+        this.idDriver = idDriver;
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;

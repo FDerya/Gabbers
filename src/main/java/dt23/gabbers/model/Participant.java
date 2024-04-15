@@ -7,6 +7,7 @@ public class Participant extends Person {
     private String zipCode;
     private String houseNumber;
     private String ageCategory;
+    public List<Activity> activityList = new ArrayList<>();
 
     public Participant(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
         super(idPerson, username, password, firstName, prefix, surname, email, phoneNumber);
@@ -17,14 +18,8 @@ public class Participant extends Person {
     }
 
     public Participant() {
-        this(0, null, null, null, null, null, null, null, null, null, null, null);
     }
 
-    public List<Activity> activityList = new ArrayList<>();
-
-    public void addActivityToParticipant(Activity activity) {
-        activityList.add(activity);
-    }
 
     public String getZipCode() {
         return zipCode;
