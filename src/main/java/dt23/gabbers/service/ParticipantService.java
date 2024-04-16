@@ -51,7 +51,7 @@ public class ParticipantService {
         jdbcParticipantDAO.deleteParticipant(participant);
     }
 
-    private boolean checkParticipant(Participant participant) {
+    boolean checkParticipant(Participant participant) {
         return (checkZipCode(participant) && checkHouseNumber(participant) && checkAgeCategory(participant));
     }
 

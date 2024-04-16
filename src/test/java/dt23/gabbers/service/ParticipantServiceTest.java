@@ -38,9 +38,15 @@ class ParticipantServiceTest {
         Participant p3 = new Participant(34, "Tompie", "xxx", "Tom", null, "Tub", "tom@gmail", "0612345679", "7328EB", "143", "senioren", null);
         List<Participant> expected3 = new ArrayList<>();
         expected3.add(p3);
-        List<Participant> actual3 = participantService.findParticipantBySurname(surname);
         Mockito.when(participantDAO.findParticipantBySurname(surname)).thenReturn(expected3);
-        assertEquals(participantService.findParticipantBySurname(surname), actual3);
 
+        List<Participant> actual3 = participantService.findParticipantBySurname(surname);
+
+        assertEquals(expected3, actual3);
+
+    }
+
+    @Test
+    void checkParticipant() {
     }
 }

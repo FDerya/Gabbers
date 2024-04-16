@@ -67,12 +67,13 @@ public class ParticipantController {
     }
 
     @GetMapping("/achternaam")
-    public List<Participant> findParticipantsBySurname(@PathVariable String surName) {
-        return participantService.findParticipantBySurname(surName);
+    public List<Participant> findParticipantsBySurname(@PathVariable String surname) {
+        return participantService.findParticipantBySurname(surname);
     }
 
     @GetMapping("/verwijder/{id}")
     public void deleteParticipant(@PathVariable int id, @RequestBody Participant participant) {
+        participant.setIdPerson(id);
         participantService.deleteParticipant(participant);
     }
 }
