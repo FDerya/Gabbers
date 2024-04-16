@@ -20,13 +20,13 @@ public class PersonController {
     }
 
     @PostMapping("/nieuw")
-    public void addPerson(@RequestBody Person person) {
-        personService.addPerson(person);
+    public void addPerson(@RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        personService.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
     }
 
     @PutMapping("/update/{id}")
-    public void updatePerson(@PathVariable int id, @RequestBody Person person) {
-        personService.updatePerson(id, person);
+    public void updatePerson(@PathVariable int id, @RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        personService.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
     }
 
     @GetMapping("/{id}")
