@@ -1,9 +1,11 @@
 package dt23.gabbers.service;
 
+import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.repository.JdbcParticipantDAO;
 import dt23.gabbers.repository.ParticipantRepository;
 import org.springframework.http.ResponseEntity;
+import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,10 +15,12 @@ import java.util.Optional;
 public class ParticipantService {
     private JdbcParticipantDAO jdbcParticipantDAO;
     private ParticipantRepository participantRepository;
+    private WorkshopRepository workshopRepository;
 
-    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, ParticipantRepository participantRepository) {
+    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, ParticipantRepository participantRepository, WorkshopRepository workshopRepository) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
         this.participantRepository = participantRepository;
+        this.workshopRepository = workshopRepository;
     }
 
     public void addParticipant(Participant participant) {
@@ -41,6 +45,10 @@ public class ParticipantService {
 
     public List<Participant> findParticipantBySurname(String surname) {
         return participantRepository.findParticipantBySurname(surname);
+    }
+
+    public List<Participant> findParticipantsPerActivity(Activity activity) {
+        return workshopRepository.getParticipantsInActivity(activity);
     }
 
     public void deleteParticipant(Participant participant) {

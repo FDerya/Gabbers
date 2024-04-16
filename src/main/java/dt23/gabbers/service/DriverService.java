@@ -35,6 +35,7 @@ public class DriverService {
         return driverDAO.getDriverByAvailability(availability);
     }
 
-    public void deleteDriver(Driver driver) { driverDAO.deleteDriver(driver.getIdDriver());}
+    public void deleteDriver(int idDriver) { driverDAO.deleteDriver(idDriver); }
+
 }
 

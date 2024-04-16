@@ -1,6 +1,7 @@
 package dt23.gabbers.repository;
 
 import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -31,7 +32,7 @@ public class JdbcActivityDAO implements ActivityDAO {
     public void save(Activity activity) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Activity").usingGeneratedKeyColumns("idActivity");
-        int newId = simpleJdbcInsert.execute(mapInsertParameters(activity));
+        int newId = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(activity)).intValue();
         activity.setIdActivity(newId);
     }
 
@@ -75,6 +76,11 @@ public class JdbcActivityDAO implements ActivityDAO {
         return jdbcTemplate.query(sql, new ActivityRowMapper());
     }
 
+    public List<Activity> getActivityPerParticipant(int idPerson) {
+        String sql = "SELECT * FROM Activity a JOIN Workshop w on a.idActivity = w.idActivity WHERE idPerson = ?";
+        return jdbcTemplate.query(sql, new ActivityRowMapper(), idPerson);
+    }
+
     private Map<String, Object> mapInsertParameters(Activity activity) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("activityName", activity.getActivityName());
@@ -92,7 +98,8 @@ public class JdbcActivityDAO implements ActivityDAO {
     private class ActivityRowMapper implements RowMapper<Activity> {
         @Override
         public Activity mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Activity result = new Activity(rs.getString("activityName"),
+            Activity result = new Activity(rs.getInt("idActivity"),
+                    rs.getString("activityName"),
                     rs.getInt("minimumParticipants"),
                     rs.getInt("maximumParticipants"),
                     rs.getString("zipCode"),
@@ -100,7 +107,7 @@ public class JdbcActivityDAO implements ActivityDAO {
                     rs.getDouble("price"),
                     rs.getObject("startActivity", LocalDateTime.class),
                     rs.getObject("endActivity", LocalDateTime.class),
-                    rs.getString("ageCategory"));
+                    rs.getString("ageCategory"), null);
             result.setIdActivity(rs.getInt("idActivity"));
             return result;
         }

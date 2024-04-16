@@ -69,12 +69,11 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         return (List<Participant>) jdbcTemplate.query(sql, new Object[]{surname},participantsRowMapper);
     }
     public void deleteParticipant(Participant participant){
-        String sql = "DELETE FROM Participant WHERE idPerson = ?";
-        System.out.println(participant.getIdPerson());
-        jdbcTemplate.update(sql, participant.getIdPerson());
-        jdbcPersonDAO.deletePerson(participant.getIdPerson());
+        String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
+        Map<String, Object> paramMap = Collections.singletonMap("idPerson", participant.getIdPerson());
+        jdbcTemplate.update(sql, paramMap);
     }
-public List<Participant> getParticipantByActivityId(int activityId){
+    public List<Participant> getParticipantByActivityId(int activityId){
         String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
         return jdbcTemplate.query(sql, new Object[]{activityId}, participantsRowMapper);
 }
@@ -84,7 +83,7 @@ public List<Participant> getParticipantByActivityId(int activityId){
         insertParameters.put("zipCode", participant.getZipCode());
         insertParameters.put("houseNumber", participant.getHouseNumber());
         insertParameters.put("ageCategory", participant.getAgeCategory());
-    return insertParameters;
+        return insertParameters;
     }
     private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") -1;

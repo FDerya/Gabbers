@@ -1,9 +1,6 @@
 package dt23.gabbers.model;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
-public class Driver {
-    private int idDriver;
+public class Driver extends Person {
     private boolean license;
     private boolean availabilityMonday;
     private boolean availabilityTuesday;
@@ -11,9 +8,11 @@ public class Driver {
     private boolean availabilityThursday;
     private boolean availabilityFriday;
 
-    public Driver(int idDriver, boolean license, boolean availabilityMonday, boolean availabilityTuesday,
-                  boolean availabilityWednesday, boolean availabilityThursday, boolean availabilityFriday) {
-        this.idDriver = idDriver;
+    public Driver(int idPerson, String userName, String password, String firstName, String prefix, String surName,
+                  String email, String phoneNumber, boolean license, boolean availabilityMonday,
+                  boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
+                  boolean availabilityFriday) {
+        super(idPerson, userName, password, firstName, prefix, surName, email, phoneNumber);
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;
@@ -22,12 +21,19 @@ public class Driver {
         this.availabilityFriday = availabilityFriday;
     }
 
-    public int getIdDriver() {
-        return idDriver;
-    }
-
-    public void setIdDriver(int idDriver) {
-        this.idDriver = idDriver;
+    @Override
+    public String toString() {
+        String personInfo = super.toString();
+        return "Driver{" +
+                "idDriver=" + getIdPerson() +
+                ", license=" + license +
+                ", availabilityMonday=" + availabilityMonday +
+                ", availabilityTuesday=" + availabilityTuesday +
+                ", availabilityWednesday=" + availabilityWednesday +
+                ", availabilityThursday=" + availabilityThursday +
+                ", availabilityFriday=" + availabilityFriday +
+                ", personInfo=" + personInfo +
+                '}';
     }
 
     public boolean hasLicense() {
