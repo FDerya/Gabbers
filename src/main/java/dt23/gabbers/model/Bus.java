@@ -28,7 +28,6 @@ public class Bus {
     public void setDriver(Driver driver) {
         this.driver = driver;
     }
-
     public int getCapacity() {
         return capacity;
     }

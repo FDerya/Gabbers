@@ -1,7 +1,6 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Bus;
-import dt23.gabbers.repository.BusRepository;
 import dt23.gabbers.repository.JdbcBusDAO;
 import dt23.gabbers.repository.JdbcDriverDAO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +15,7 @@ public class BusService {
     private JdbcDriverDAO jdbcDriverDAO;
 
     @Autowired
-    public BusService(JdbcBusDAO jdbcBusDAO ,JdbcDriverDAO jdbcDriverDAO) {
+    public BusService(JdbcBusDAO jdbcBusDAO ,JdbcDriverDAO jdbcDriverDAO)  {
         this.jdbcBusDAO = jdbcBusDAO;
         this.jdbcDriverDAO =jdbcDriverDAO;
     }
