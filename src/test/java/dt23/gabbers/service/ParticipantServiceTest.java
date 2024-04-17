@@ -43,7 +43,7 @@ class ParticipantServiceTest {
         Participant p3 = new Participant(34, "Tompie", "xxx", "Tom", null, "Tub", "tom@gmail", "0612345679", "7328EB", "143", "senioren", null);
         List<Participant> expected3 = new ArrayList<>();
         expected3.add(p3);
-        Mockito.when(participantDAO.findParticipantBySurname(surname)).thenReturn(expected3);
+        Mockito.when(participantRepository.findParticipantBySurname(surname)).thenReturn(expected3);
 
         List<Participant> actual3 = participantService.findParticipantBySurname(surname);
 
