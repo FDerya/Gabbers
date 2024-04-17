@@ -17,7 +17,7 @@ import java.util.List;
         this.busService = busService;
     }
 
-    @PostMapping("/add")
+    @PostMapping("/toevoegen")
     public void addBus(@RequestBody Bus bus) {
         busService.saveBus(bus);
     }
@@ -27,17 +27,18 @@ import java.util.List;
         return busService.findBusById(numberPlateBus).orElse(null);
     }
 
-    @GetMapping("/all")
+
+    @GetMapping("/allemaal")
     public List<Bus> getAllBuses() {
         return busService.findAllBuses();
     }
 
-    @PutMapping("/update")
+    @PutMapping("/bijwerken/{id}")
     public void updateBus(@RequestBody Bus bus) {
         busService.updateBus(bus);
     }
-//delete
-    @DeleteMapping("/delete/{numberPlateBus}")
+
+    @DeleteMapping("/verwijderen/{numberPlateBus}")
     public void deleteBus(@PathVariable String numberPlateBus) {
         busService.deleteBus(numberPlateBus);
     }

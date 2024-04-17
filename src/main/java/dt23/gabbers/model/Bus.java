@@ -1,48 +1,59 @@
 package dt23.gabbers.model;
 public class Bus {
-    private String numberPlateBus;
-    private int driver;
-    private int capacity;
+        private String numberPlateBus;
+        private int idPerson;
+        private Driver driver;
+        private int capacity;
 
-    // Constructor
-    public Bus(String numberPlateBus, int driver, int capacity) {
-        this.numberPlateBus = numberPlateBus;
-        this.driver = driver;
-        this.capacity = capacity;
-    }
+        // Constructor
+        public Bus(String numberPlateBus, int idPerson, Driver driver, int capacity) {
+            this.numberPlateBus = numberPlateBus;
+            this.idPerson = idPerson;
+            this.driver = driver;
+            this.capacity = capacity;
+        }
 
-    // Getters and setters
-    public String getNumberPlateBus() {
-        return numberPlateBus;
-    }
+        // Getters and setters
+        public String getNumberPlateBus() {
+            return numberPlateBus;
+        }
 
-    public void setNumberPlateBus(String numberPlateBus) {
-        this.numberPlateBus = numberPlateBus;
-    }
+        public void setNumberPlateBus(String numberPlateBus) {
+            this.numberPlateBus = numberPlateBus;
+        }
 
-    public int getDriver() {
-        return driver;
-    }
+        public int getIdPerson() {
+            return idPerson;
+        }
 
-    public void setDriver(Driver driver) {
-        this.driver = driver.getIdPerson();
-    }
+        public void setIdPerson(int idPerson) {
+            this.idPerson = idPerson;
+        }
 
-    public int getCapacity() {
-        return capacity;
-    }
+        public Driver getDriver() {
+            return driver;
+        }
 
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-    }
+        public void setDriver(Driver driver) {
+            this.driver = driver;
+        }
 
-    // Method
-    @Override
-    public String toString() {
-        return "Bus{" +
-                "numberPlateBus='" + numberPlateBus + '\'' +
-                ", driver=" + driver +
-                ", capacity=" + capacity +
-                '}';
+        public int getCapacity() {
+            return capacity;
+        }
+
+        public void setCapacity(int capacity) {
+            this.capacity = capacity;
+        }
+
+        // Method
+        @Override
+        public String toString() {
+            return "Bus{" +
+                    "numberPlateBus='" + numberPlateBus + '\'' +
+                    ", idPerson=" + idPerson +
+                    ", driver=" + driver +
+                    ", capacity=" + capacity +
+                    '}';
+        }
     }
-}

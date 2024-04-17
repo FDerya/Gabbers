@@ -31,19 +31,20 @@ public class JdbcBusDAO implements BusDAO {
     public void saveBus(Bus bus) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
                 .withTableName("Bus")
-                .usingGeneratedKeyColumns("id");
-        Map<String, Object> parameters = new HashMap<>();
-        parameters.put("numberPlateBus", bus.getNumberPlateBus());
-        parameters.put("idPerson", bus.getDriver());
-        parameters.put("capacity", bus.getCapacity());
-        simpleJdbcInsert.execute(parameters);
+                .usingGeneratedKeyColumns("numberPlateBus");
+        String newNumberPlateBus = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(bus)).toString();
+        bus.setNumberPlateBus(newNumberPlateBus);
     }
 
     @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
-        List<Bus> buses = jdbcTemplate.query(sql, new Object[]{numberPlateBus}, new BusRowMapper());
-        return buses.isEmpty() ? Optional.empty() : Optional.of(buses.get(0));
+        List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);
+        if (resultList.isEmpty()) {
+            return Optional.empty();
+        } else {
+            return Optional.of(resultList.get(0));
+        }
     }
 
     @Override
@@ -55,7 +56,7 @@ public class JdbcBusDAO implements BusDAO {
     @Override
     public void updateBus(Bus bus) {
         String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver(), bus.getCapacity(), bus.getNumberPlateBus());
+        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
     }
 
     @Override
@@ -64,14 +65,22 @@ public class JdbcBusDAO implements BusDAO {
         jdbcTemplate.update(sql, numberPlateBus);
     }
 
-    private static class BusRowMapper implements RowMapper<Bus> {
+    private Map<String, Object> mapInsertParameters(Bus bus) {
+        Map<String, Object> insertParameters = new HashMap<>();
+        insertParameters.put("numberPlateBus", bus.getNumberPlateBus());
+        insertParameters.put("idPerson", bus.getIdPerson());
+        insertParameters.put("driver", bus.getDriver());
+        insertParameters.put("capacity", bus.getCapacity());
+        return insertParameters;
+    }
+
+    private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Bus result = new Bus(rs.getString("numberPlateBus"),
-                    rs.getInt("driver"),
-                    rs.getInt("capacity"));
-
-            return result;
+            return null;
         }
+
     }
 }
+
+
