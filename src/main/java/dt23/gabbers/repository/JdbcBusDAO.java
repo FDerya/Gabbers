@@ -2,7 +2,6 @@ package dt23.gabbers.repository;
 
 
 import dt23.gabbers.model.Bus;
-import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
