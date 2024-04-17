@@ -36,7 +36,7 @@ import java.util.List;
     public void updateBus(@RequestBody Bus bus) {
         busService.updateBus(bus);
     }
-//delete
+
     @DeleteMapping("/delete/{numberPlateBus}")
     public void deleteBus(@PathVariable String numberPlateBus) {
         busService.deleteBus(numberPlateBus);

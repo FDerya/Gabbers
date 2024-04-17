@@ -1,13 +1,15 @@
 package dt23.gabbers.model;
 public class Bus {
     private String numberPlateBus;
-    private int driver;
+    private int idPerson;
     private int capacity;
 
+
+
     // Constructor
-    public Bus(String numberPlateBus, int driver, int capacity) {
+    public Bus(String numberPlateBus,int idPerson, int capacity) {
         this.numberPlateBus = numberPlateBus;
-        this.driver = driver;
+        this.idPerson = idPerson;
         this.capacity = capacity;
     }
 
@@ -19,14 +21,14 @@ public class Bus {
     public void setNumberPlateBus(String numberPlateBus) {
         this.numberPlateBus = numberPlateBus;
     }
-
-    public int getDriver() {
-        return driver;
+    public int getIdPerson() {
+        return idPerson;
     }
 
-    public void setDriver(Driver driver) {
-        this.driver = driver.getIdDriver();
+    public void setIdPerson(int idPerson) {
+        this.idPerson = idPerson;
     }
+
 
     public int getCapacity() {
         return capacity;
@@ -41,7 +43,7 @@ public class Bus {
     public String toString() {
         return "Bus{" +
                 "numberPlateBus='" + numberPlateBus + '\'' +
-                ", driver=" + driver +
+                ", idPerson=" + idPerson +
                 ", capacity=" + capacity +
                 '}';
     }
