@@ -3,6 +3,8 @@ package dt23.gabbers.service;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.repository.JdbcParticipantDAO;
+import dt23.gabbers.repository.ParticipantRepository;
+import org.springframework.http.ResponseEntity;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,21 +14,24 @@ import java.util.Optional;
 @Service
 public class ParticipantService {
     private JdbcParticipantDAO jdbcParticipantDAO;
+    private ParticipantRepository participantRepository;
     private WorkshopRepository workshopRepository;
 
-    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO) {
+
+    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, ParticipantRepository participantRepository, WorkshopRepository workshopRepository) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
+        this.participantRepository = participantRepository;
         this.workshopRepository = workshopRepository;
     }
 
     public void addParticipant(Participant participant) {
-        if (checkParticipant(participant)) {
-            jdbcParticipantDAO.addParticipant(participant);
-        }
+       // if (checkParticipant(participant)) {
+            participantRepository.addParticipant(participant);
+       // }
     }
 
     public Optional<Participant> findParticipantById(int participantId) {
-        return jdbcParticipantDAO.findParticipantById(participantId);
+        return participantRepository.findParticipantById(participantId);
     }
 
     public List<Participant> findAllParticipants() {
@@ -35,12 +40,12 @@ public class ParticipantService {
 
     public void updateParticipant(Participant participant) {
         if (checkParticipant(participant)) {
-            jdbcParticipantDAO.updateParticipant(participant);;
-        }
+            participantRepository.updateParticipant(participant);;
+       }
     }
 
     public List<Participant> findParticipantBySurname(String surname) {
-        return jdbcParticipantDAO.findParticipantBySurname(surname);
+        return participantRepository.findParticipantBySurname(surname);
     }
 
     public List<Participant> findParticipantsPerActivity(Activity activity) {
@@ -48,7 +53,7 @@ public class ParticipantService {
     }
 
     public void deleteParticipant(Participant participant) {
-        jdbcParticipantDAO.deleteParticipant(participant);
+        participantRepository.deleteParticipant(participant);
     }
 
     boolean checkParticipant(Participant participant) {

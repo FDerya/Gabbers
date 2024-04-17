@@ -17,15 +17,15 @@ public class PersonService {
         this.jdbcpersonDAO = jdbcpersonDAO;
     }
 
-    public void addPerson(Person person) {
-        if (checkPerson(person)) {
-            jdbcpersonDAO.addPerson(person);
+    public void addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
+            jdbcpersonDAO.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
         }
     }
 
-    public void updatePerson(int id, Person person) {
-        if (checkPerson(person)) {
-            jdbcpersonDAO.updatePerson(id, person);
+    public void updatePerson(int id,String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
+            jdbcpersonDAO.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
         }
     }
 
@@ -45,38 +45,38 @@ public class PersonService {
         jdbcpersonDAO.deletePerson(idPerson);
     }
 
-    private boolean checkPerson(Person person) {
-        return (checkUsername(person) && (checkFirstName(person) && (checkPrefix(person) && (checkSurname(person) && (checkEmail(person) && (checkPhoneNumber(person)))))));
+
+    private boolean checkUsername(String username) {
+        return (username.matches("[a-zA-Z]{15}"));
     }
 
-    private boolean checkUsername(Person person) {
-        return (person.getUsername().matches("[a-zA-Z]{15}"));
+
+
+    private boolean checkFirstName(String firstName) {
+        if (firstName.matches("[a-zA-Z]*")) {
+            return (firstName.length() < 45);
+      }
+        return false;
     }
 
-    private boolean checkFirstName(Person person) {
-        if (person.getFirstName().matches("[a-zA-Z]*")) {
-            return (person.getUsername().length() < 45);
+    private boolean checkPrefix(String prefix) {
+        if (prefix.matches("[a-zA-Z]*")) {
+            return (prefix.length() < 10);
         }
         return false;
     }
 
-    private boolean checkPrefix(Person person) {
-        if (person.getPrefix().matches("[a-zA-Z]*")) {
-            return (person.getPrefix().length() < 10);
-        }
-        return false;
-    }
 
-    private boolean checkSurname(Person person) {
-        if (person.getSurname().matches("[a-zA-Z]*")) {
-            return (person.getPrefix().length() < 45);
-        }
+    private boolean checkSurname(String surname) {
+        if (surname.matches("[a-zA-Z]*")) {
+            return (surname.length() < 45);
+       }
         return false;
     }
-    private boolean checkEmail(Person person){
-        return (person.getEmail().matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
+    private boolean checkEmail(String email){
+        return (email.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
     }
-    private boolean checkPhoneNumber(Person person){
-        return (person.getPhoneNumber().matches("[0]\\d{9}"+"|^(\\\\+\\\\d{1,3}\\d{9})"));
+    private boolean checkPhoneNumber(String phoneNumber){
+        return (phoneNumber.matches("[0]\\d{9}"+"|^(\\\\+\\\\d{1,3}\\d{9})"));
     }
 }

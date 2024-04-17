@@ -27,8 +27,11 @@ public class ParticipantController {
     }
 
     @PostMapping("/nieuw")
-    public void addParticipant(@RequestBody Participant participant) {
+    ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
         participantService.addParticipant(participant);
+        URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
+        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
+        return ResponseEntity.created(uri).body(responseMessage);
     }
 
     @PutMapping("/update/{id}")
@@ -66,7 +69,9 @@ public class ParticipantController {
         return participantService.findAllParticipants();
     }
 
-    @GetMapping("/achternaam")
+
+    @GetMapping("/achternaam/{surname}")
+
     public List<Participant> findParticipantsBySurname(@PathVariable String surname) {
         return participantService.findParticipantBySurname(surname);
     }

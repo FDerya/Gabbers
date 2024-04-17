@@ -6,11 +6,12 @@ public abstract class Person {
     protected String password;
     protected String firstName;
     protected String prefix;
+
     protected String surname;
     protected String email;
     protected String phoneNumber;
 
-    public Person (int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber){
+    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
         this.password = password;
@@ -20,8 +21,9 @@ public abstract class Person {
         this.email = email;
         this.phoneNumber = phoneNumber;
     }
-    public Person(){
-        this(0,null, null,null, null,null, null, null);
+
+    public Person() {
+        this(0, null, null, null, null, null, null, null);
     }
 
     @Override
@@ -33,15 +35,13 @@ public abstract class Person {
                 ", email = "+email+
                 ", telefoonnummer = "+phoneNumber;
     }
-
-    public static int getIdPerson() {
+    public int getIdPerson() {
         return idPerson;
     }
 
     public void setIdPerson(int idPerson) {
         this.idPerson = idPerson;
     }
-
     public String getUsername() {
         return username;
     }
@@ -53,7 +53,6 @@ public abstract class Person {
     public String getPassword() {
         return password;
     }
-
     public void setPassword(String password) {
         this.password = password;
     }

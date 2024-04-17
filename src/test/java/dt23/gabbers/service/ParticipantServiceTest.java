@@ -2,6 +2,8 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.repository.JdbcParticipantDAO;
+import dt23.gabbers.repository.ParticipantRepository;
+import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -12,7 +14,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ParticipantServiceTest {
     private JdbcParticipantDAO participantDAO = Mockito.mock(JdbcParticipantDAO.class);
-    private ParticipantService participantService = new ParticipantService(participantDAO);
+    private ParticipantRepository participantRepository = Mockito.mock(ParticipantRepository.class);
+    private WorkshopRepository workshopRepository = Mockito.mock(WorkshopRepository.class);
+
+    private ParticipantService participantService = new ParticipantService(participantDAO, participantRepository, workshopRepository);
     @Test
     void addParticipant() {
         Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);

@@ -15,7 +15,9 @@ public class AdminService {
         this.jdbcAdminDAO = jdbcAdminDAO;
     }
     public void addAdmin(Admin admin) {
-        jdbcAdminDAO.addAdmin(admin);
+        if (checkAdmin(admin)) {
+            jdbcAdminDAO.addAdmin(admin);
+        }
     }
     public Optional<Admin> findAdminById(int idAdmin){
      return jdbcAdminDAO.findAdminById(idAdmin);
@@ -23,8 +25,10 @@ public class AdminService {
     public List<Admin> findAllAdmins(){
         return jdbcAdminDAO.findAllAdmins();
     }
-    public void updateAdmin(Admin admin){
-        jdbcAdminDAO.updateAdmin(admin);
+    public void updateAdmin(Admin admin) {
+        if (checkAdmin(admin)) {
+            jdbcAdminDAO.updateAdmin(admin);
+        }
     }
     public List<Admin> findAdminByUsername(String username){
      return jdbcAdminDAO.findAdminByUsername(username);
@@ -32,4 +36,16 @@ public class AdminService {
     public void deleteAdmin(Admin admin){
         jdbcAdminDAO.deleteAdmin(admin);
     }
+
+    boolean checkAdmin(Admin admin){
+        return (checkEmail(admin)&&checkUsername(admin));
+    }
+    private boolean checkEmail(Admin admin){
+        return (admin.getEmail().matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
+
+    }
+    private boolean checkUsername(Admin admin) {
+        return (admin.getUsername().matches("[a-zA-Z]{15}"));
+    }
+
 }

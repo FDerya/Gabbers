@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-import static dt23.gabbers.model.Person.getIdPerson;
 @Repository
 public class JdbcDriverDAO implements DriverDAO {
 
@@ -28,7 +27,7 @@ public class JdbcDriverDAO implements DriverDAO {
 
         jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(),
                 driver.hasAvailabilityTuesday(), driver.hasAvailabilityWednesday(),
-                driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(), Driver.getIdPerson());
+                driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(), driver.getIdPerson());
     }
 
 
@@ -38,7 +37,7 @@ public class JdbcDriverDAO implements DriverDAO {
                 "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
         jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
                 driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
-                Driver.getIdPerson());
+                driver.getIdPerson());
     }
 
 

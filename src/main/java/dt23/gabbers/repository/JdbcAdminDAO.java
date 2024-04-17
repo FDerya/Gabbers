@@ -32,6 +32,8 @@ public class JdbcAdminDAO implements AdminDAO {
     public void addAdmin(Admin admin) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Admin").usingGeneratedKeyColumns("idAdmin");
+        int newId = simpleJdbcInsert.execute(mapInsertParameters(admin));
+        admin.setIdAdmin(newId);
     }
 
     public Optional<Admin> findAdminById(int idAdmin) {
