@@ -54,14 +54,14 @@ public class PersonService {
 
     private boolean checkFirstName(String firstName) {
         if (firstName.matches("[a-zA-Z]*")) {
-            return (firstName.length() < 45);
+            return (firstName.length() <= 45);
       }
         return false;
     }
 
     private boolean checkPrefix(String prefix) {
         if (prefix.matches("[a-zA-Z]*")) {
-            return (prefix.length() < 10);
+            return (prefix.length() <= 10);
         }
         return false;
     }
@@ -69,7 +69,7 @@ public class PersonService {
 
     private boolean checkSurname(String surname) {
         if (surname.matches("[a-zA-Z]*")) {
-            return (surname.length() < 45);
+            return (surname.length() <= 45);
        }
         return false;
     }

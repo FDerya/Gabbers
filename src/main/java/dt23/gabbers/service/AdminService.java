@@ -45,7 +45,8 @@ public class AdminService {
 
     }
     private boolean checkUsername(Admin admin) {
-        return (admin.getUsername().matches("[a-zA-Z]{15}"));
+        if (admin.getUsername().matches("[a-zA-Z]{15}")) {
+            return (admin.getUsername().length() <= 45);
+        }return false;
     }
-
 }
