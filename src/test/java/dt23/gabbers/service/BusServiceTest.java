@@ -26,8 +26,30 @@ public class BusServiceTest {
     private JdbcBusDAO mockBusDao;
     @BeforeEach
     void setUp(){
-        busService = new BusService(mockBusDao);
-    }
 
     }
+
+    @Test
+    void saveBus() {
+
+    }
+
+    @Test
+    void findBusById() {
+
+    }
+
+    @Test
+    void findAllBuses() {
+
+    }
+
+    @Test
+    void updateBus() {
+    }
+
+    @Test
+    void deleteBus() {
+    }
+}
 

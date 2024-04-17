@@ -30,10 +30,8 @@ public class JdbcBusDAO implements BusDAO {
     @Override
     public void saveBus(Bus bus) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
-                .withTableName("Bus")
-                .usingGeneratedKeyColumns("numberPlateBus");
-        String newNumberPlateBus = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(bus)).toString();
-        bus.setNumberPlateBus(newNumberPlateBus);
+                .withTableName("Bus");
+        simpleJdbcInsert.execute(mapInsertParameters(bus));
     }
 
     @Override
@@ -55,7 +53,7 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void updateBus(Bus bus) {
-        String sql = "UPDATE Bus SET numberPlateBus = ?, driver = ?, capacity = ? WHERE numberPlateBus = ?";
+        String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
     }
 
@@ -78,10 +76,10 @@ public class JdbcBusDAO implements BusDAO {
     private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-           return null;
-
+            return new Bus(rs.getString("numberPlateBus"),
+                    null,
+                    rs.getInt("capacity"));
         }
-
     }
 }
 
