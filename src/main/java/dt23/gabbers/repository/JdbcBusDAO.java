@@ -2,6 +2,7 @@ package dt23.gabbers.repository;
 
 
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -55,9 +56,10 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void updateBus(Bus bus) {
-        String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
+        String sql = "UPDATE Bus SET numberPlateBus = ?, driver = ?, capacity = ? WHERE numberPlateBus = ?";
+        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
     }
+
 
     @Override
     public void deleteBus(String numberPlateBus) {
@@ -68,16 +70,17 @@ public class JdbcBusDAO implements BusDAO {
     private Map<String, Object> mapInsertParameters(Bus bus) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("numberPlateBus", bus.getNumberPlateBus());
-        insertParameters.put("idPerson", bus.getIdPerson());
-        insertParameters.put("driver", bus.getDriver());
+        insertParameters.put("idPerson", bus.getDriver().getIdPerson());
         insertParameters.put("capacity", bus.getCapacity());
         return insertParameters;
     }
 
+
     private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-            return null;
+           return null;
+
         }
 
     }

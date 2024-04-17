@@ -28,17 +28,17 @@ import java.util.List;
     }
 
 
-    @GetMapping("/allemaal")
+    @GetMapping("/all")
     public List<Bus> getAllBuses() {
         return busService.findAllBuses();
     }
 
-    @PutMapping("/bijwerken/{id}")
+    @PutMapping("/update/{id}")
     public void updateBus(@RequestBody Bus bus) {
         busService.updateBus(bus);
     }
 
-    @DeleteMapping("/verwijderen/{numberPlateBus}")
+    @DeleteMapping("/verwijder/{numberPlateBus}")
     public void deleteBus(@PathVariable String numberPlateBus) {
         busService.deleteBus(numberPlateBus);
     }
