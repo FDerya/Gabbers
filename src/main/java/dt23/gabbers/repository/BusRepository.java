@@ -1,6 +1,9 @@
 package dt23.gabbers.repository;
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public class BusRepository {
@@ -12,18 +15,11 @@ public class BusRepository {
        this.jdbcBusDAO = jdbcBusDAO;
        this.jdbcDriverDAO = jdbcDriverDAO;
    }
-    public void saveBus(Bus bus) {
-        if (bus.getDriver() != null) {
-            jdbcDriverDAO.addDriver(bus.getDriver());
-            jdbcBusDAO.saveBus(bus);
-        }
+    public List<Bus > getBusPerDriver (Driver driver){
+        return jdbcBusDAO.getBusPerDriver(driver.getIdPerson());
     }
-    public void updateBus (Bus bus){
-       if (bus.getDriver() != null) {
-                jdbcDriverDAO.updateDriver(bus.getDriver());
-                  jdbcBusDAO.updateBus(bus);
 
-        }
-
+    public List<Driver> getDriverPerBus(Bus bus) {
+        return jdbcDriverDAO.getDriverNumberPlateBus(bus.getNumberPlateBus());
     }
-}
+    }

@@ -1,6 +1,8 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
+import dt23.gabbers.repository.BusRepository;
 import dt23.gabbers.repository.JdbcBusDAO;
 import dt23.gabbers.repository.JdbcDriverDAO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,20 +14,19 @@ import java.util.Optional;
 @Service
 public class BusService {
     private JdbcBusDAO jdbcBusDAO;
-    private JdbcDriverDAO jdbcDriverDAO;
+    private BusRepository busRepository;
 
     @Autowired
-    public BusService(JdbcBusDAO jdbcBusDAO ,JdbcDriverDAO jdbcDriverDAO)  {
+    public BusService(JdbcBusDAO jdbcBusDAO, BusRepository busRepository) {
         this.jdbcBusDAO = jdbcBusDAO;
-        this.jdbcDriverDAO =jdbcDriverDAO;
+        this.busRepository = busRepository;
     }
 
     public void saveBus(Bus bus) {
         jdbcBusDAO.saveBus(bus);
-       if (bus.getDriver() != null) {
-           jdbcDriverDAO.addDriver(bus.getDriver());
-     }
+
     }
+
     public Optional<Bus> findBusById(String numberPlateBus) {
         return jdbcBusDAO.findBusById(numberPlateBus);
     }
@@ -35,18 +36,21 @@ public class BusService {
     }
 
     public void updateBus(Bus bus) {
-        if (bus.getDriver() != null) {
-            jdbcDriverDAO.updateDriver(bus.getDriver());
-            jdbcBusDAO.updateBus(bus);
-        }
+        jdbcBusDAO.updateBus(bus);
     }
+
     public void deleteBus(String numberPlateBus) {
         jdbcBusDAO.deleteBus(numberPlateBus);
+
+    }
+
+    public List<Bus > findBusPerDriver (Driver driver){
+        return busRepository.getBusPerDriver(driver);
+    }
+
+    public List<Driver> findDriverPerBus(Bus bus) {
+        return busRepository.getDriverPerBus(bus);
     }
 
 }
-
-
-
-
 

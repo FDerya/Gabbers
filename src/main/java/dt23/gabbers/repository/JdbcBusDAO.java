@@ -1,5 +1,6 @@
 package dt23.gabbers.repository;
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -20,6 +21,7 @@ public class JdbcBusDAO implements BusDAO {
 
     @Autowired
     public JdbcBusDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
+        super();
         this.jdbcTemplate = jdbcTemplate;
         this.dataSource = dataSource;
     }
@@ -61,6 +63,13 @@ public class JdbcBusDAO implements BusDAO {
         jdbcTemplate.update(sql, numberPlateBus);
     }
 
+    public List<Bus > getBusPerDriver ( int idPerson){
+        String sql = "SELECT * FROM Bus b JOIN Driver d b.numberPlateBus = d.numberPlateBus WHERE idPerson = ?";
+        return  jdbcTemplate.query(sql, new BusRowMapper(), idPerson);
+    }
+
+
+
     private Map<String, Object> mapInsertParameters(Bus bus) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("numberPlateBus", bus.getNumberPlateBus());
@@ -73,9 +82,9 @@ public class JdbcBusDAO implements BusDAO {
     private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-            return new Bus(rs.getString("numberPlateBus"),
-                    null,
-                    rs.getInt("capacity"));
+            String numberPlateBus = rs.getString("numberPlateBus");
+            int capacity = rs.getInt("capacity");
+            return new Bus(numberPlateBus, null, capacity);
         }
     }
 }

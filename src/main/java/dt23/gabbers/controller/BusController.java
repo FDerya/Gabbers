@@ -1,11 +1,15 @@
 package dt23.gabbers.controller;
 
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
 import dt23.gabbers.service.BusService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/bus")
@@ -27,7 +31,6 @@ import java.util.List;
         return busService.findBusById(numberPlateBus).orElse(null);
     }
 
-
     @GetMapping("/all")
     public List<Bus> getAllBuses() {
         return busService.findAllBuses();
@@ -36,6 +39,17 @@ import java.util.List;
     @PutMapping("/update/{id}")
     public void updateBus(@RequestBody Bus bus) {
         busService.updateBus(bus);
+    }
+
+
+    @GetMapping("/{numberPlateBus}/chauffeur")
+    public List<Driver> getDriversForBus(@PathVariable String numberPlateBus) {
+        Optional<Bus> bus = busService.findBusById(numberPlateBus);
+        if (bus.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Bus niet gevonden!");
+        } else {
+            return busService.findDriverPerBus(bus.get());
+        }
     }
 
     @DeleteMapping("/verwijder/{numberPlateBus}")
