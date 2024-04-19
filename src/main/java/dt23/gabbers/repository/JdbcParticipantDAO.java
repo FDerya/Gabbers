@@ -2,12 +2,9 @@ package dt23.gabbers.repository;
 
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
@@ -20,44 +17,40 @@ import java.util.*;
 public class JdbcParticipantDAO implements ParticipantDAO {
     JdbcTemplate jdbcTemplate;
     DataSource dataSource;
-
     JdbcPersonDAO jdbcPersonDAO;
 
-
     @Autowired
-    public JdbcParticipantDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
+    public JdbcParticipantDAO(JdbcTemplate jdbcTemplate, DataSource dataSource, JdbcPersonDAO jdbcPersonDAO) {
         this.jdbcTemplate = jdbcTemplate;
         this.dataSource = dataSource;
+        this.jdbcPersonDAO = jdbcPersonDAO;
     }
 
     @Override
     public void addParticipant(Participant participant) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        simpleJdbcInsert.withTableName("Participant").usingGeneratedKeyColumns("idPerson");
+        String sql = "INSERT INTO Participant(idPerson, zipCode, houseNumber, ageCategory) VALUES (?,?,?,?);";
+        jdbcTemplate.update(sql, participant.getIdPerson(), participant.getZipCode(), participant.getHouseNumber(),
+                participant.getAgeCategory());
+
+
     }
 
     @Override
     public Optional<Participant> findParticipantById(int participantId) {
-        String sql = "Select * from participant where idPerson = ?;";
-        List<Participant> resultList =
-                jdbcTemplate.query(sql, new ParticipantRowMapper(), participantId);
-        if (resultList.size() == 0) {
-            return Optional.empty();
-        } else {
-            return Optional.of(resultList.get(0));
-        }
-    }
+        String sql = "Select * from Gabbers.Person pe join Gabbers.Participant p on pe.idPerson = p.idPerson where pe.idPerson = ?;";
+        return jdbcTemplate.query(sql, new Object[]{participantId}, participantsRowMapper).stream().findFirst();
+            }
 
     @Override
     public List<Participant> findAllParticipants() {
-        String sql = "Select * From Participant";
-        return jdbcTemplate.query(sql, new ParticipantRowMapper());
+        String sql = "Select * From Gabbers.Participant p join Gabbers.Person pe where p.idPerson = pe.idPerson;";
+        return jdbcTemplate.query(sql, participantsRowMapper);
     }
 
     @Override
     public void updateParticipant(Participant participant) {
         String sql =
-                "Insert into participant(zipCode, houseNumber, ageCategory) values (?,?,?) where idPerson = ?";
+                "Insert into Participant(zipCode, houseNumber, ageCategory) values (?,?,?) where idPerson = ?";
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(connection -> {
             PreparedStatement ps =
@@ -72,8 +65,8 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
     @Override
     public List<Participant> findParticipantBySurname(String surname) {
-        String sql = "Select * From Participant";
-        return (List<Participant>) jdbcTemplate.query(sql, new ParticipantRowMapper()).stream().filter(participant -> Boolean.parseBoolean((surname)));
+        String sql = "Select * From Gabbers.Participant p join Gabbers.Person pe on p.idPerson = pe.idPerson where surname = ?;";
+        return (List<Participant>) jdbcTemplate.query(sql, new Object[]{surname},participantsRowMapper);
     }
     public void deleteParticipant(Participant participant){
         String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
@@ -82,32 +75,49 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     }
     public List<Participant> getParticipantByActivityId(int activityId){
         String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
-        return jdbcTemplate.query(sql, new ParticipantRowMapper(), activityId);
-    }
+        return jdbcTemplate.query(sql, new Object[]{activityId}, participantsRowMapper);
+}
     private Map<String, Object> mapInsertParameters(Participant participant) {
         Map<String, Object> insertParameters = new HashMap<>();
+        insertParameters.put("idPerson", participant.getIdPerson());
         insertParameters.put("zipCode", participant.getZipCode());
         insertParameters.put("houseNumber", participant.getHouseNumber());
         insertParameters.put("ageCategory", participant.getAgeCategory());
         return insertParameters;
     }
+    private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
+        int idPerson = rs.getInt("idPerson") -1;
+        String username = rs.getString("username");
+        String password = rs.getString("password");
+        String firstName = rs.getString("firstName");
+        String prefix = rs.getString("prefix");
+        String surname = rs.getString("surname");
+        String email = rs.getString("email");
+        String phoneNumber = rs.getString("phoneNumber");
+        String zipCode = rs.getString("zipCode");
+        String houseNumber = rs.getString("houseNumber");
+        String ageCategory = rs.getString("ageCategory");
+        return new Participant(idPerson, username, password, firstName, prefix, surname, email, phoneNumber,zipCode, houseNumber, ageCategory, null);
+    };
+private class ParticipantRowMapper implements RowMapper<Participant> {
+    @Override
+    public Participant mapRow(ResultSet resultSet, int rowNumber)
+            throws SQLException {
+        return new Participant(resultSet.getInt("idPerson"),
+                resultSet.getString("username"),
+                resultSet.getString("password"),
+                resultSet.getString("firstName"),
+                resultSet.getString("prefix"),
+                resultSet.getString("surname"),
+                resultSet.getString("email"),
+                resultSet.getString("phoneNumber"),
+                resultSet.getString("zipCode"),
+                resultSet.getString("houseNumber"),
+                resultSet.getString("ageCategory"),
+                (List<Activity>) resultSet.getArray(null));
 
-    private class ParticipantRowMapper implements RowMapper<Participant> {
-        @Override
-        public Participant mapRow(ResultSet resultSet, int rowNumber)
-                throws SQLException {
-            return new Participant(resultSet.getInt("idPerson"),
-                    resultSet.getString("username"),
-                    resultSet.getString("password"),
-                    resultSet.getString("firstName"),
-                    resultSet.getString("prefix"),
-                    resultSet.getString("surname"),
-                    resultSet.getString("email"),
-                    resultSet.getString("phoneNumber"),
-                    resultSet.getString("zipCode"),
-                    resultSet.getString("houseNumber"),
-                    resultSet.getString("ageCategory"),
-                    (List<Activity>) resultSet.getArray("activity"));
-        }
     }
+}
+
+
 }
