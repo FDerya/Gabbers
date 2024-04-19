@@ -21,10 +21,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public void addPerson(Person person) {
+    public int addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        simpleJdbcInsert.withTableName("Person");
-        simpleJdbcInsert.execute(mapInsertParameters(person));
+        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(userName, password, firstName, prefix, surname, email, phoneNumber)).intValue();
     }
 
     @Override
@@ -38,9 +37,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public void updatePerson(int id, Person person) {
+    public void updatePerson(int id, String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, person.getUserName(), person.getPassword(), person.getFirstName(), person.getPrefix(), person.getSurName(), person.getEmail(), person.getPhoneNumber(), id);
+        jdbcTemplate.update(sql, userName, password, firstName, prefix, surname, email, phoneNumber, id);
 
     }
 
@@ -54,15 +53,15 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(Person person) {
+    private Map<String, Object> mapInsertParameters(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", person.getUserName());
-        insertParameters.put("password", person.getPassword());
-        insertParameters.put("firstName", person.getFirstName());
-        insertParameters.put("prefix", person.getPrefix());
-        insertParameters.put("surname", person.getSurName());
-        insertParameters.put("email", person.getEmail());
-        insertParameters.put("phoneNumber", person.getPhoneNumber());
+        insertParameters.put("username", userName);
+        insertParameters.put("password", password);
+        insertParameters.put("firstName", firstName);
+        insertParameters.put("prefix", prefix);
+        insertParameters.put("surname", surname);
+        insertParameters.put("email", email);
+        insertParameters.put("phoneNumber", phoneNumber);
         return insertParameters;
     }
 }

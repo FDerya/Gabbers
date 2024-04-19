@@ -25,8 +25,8 @@ public class Bus {
         return idPerson;
     }
 
-    public void setIdPerson(int idPerson) {
-        this.idPerson = idPerson;
+    public void setDriver(Driver driver) {
+        this.driver = driver.getIdPerson();
     }
 
 

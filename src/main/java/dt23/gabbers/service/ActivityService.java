@@ -33,7 +33,7 @@ public class ActivityService {
         return jdbcActivityDAO.findActivityById(idActivity);
     }
 
-    public List<Activity> findAllActivies() {
+    public List<Activity> findAllActivities() {
         return jdbcActivityDAO.findAllActivity();
     }
 

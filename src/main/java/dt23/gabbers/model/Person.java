@@ -2,29 +2,31 @@ package dt23.gabbers.model;
 
 public abstract class Person {
     protected static int idPerson;
-    protected String userName;
+    protected String username;
     protected String password;
     protected String firstName;
     protected String prefix;
-    protected String surName;
+
+    protected String surname;
     protected String email;
     protected String phoneNumber;
 
-    public Person (int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber){
+    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
-        this.userName = username;
+        this.username = username;
         this.password = password;
         this.firstName = firstName;
         this.prefix = prefix;
-        this.surName = surname;
+        this.surname = surname;
         this.email = email;
         this.phoneNumber = phoneNumber;
     }
-    public Person(){
-        this(0,null, null,null, null,null, null, null);
+
+    public Person() {
+        this(0, null, null, null, null, null, null, null);
     }
 
-    public static int getIdPerson() {
+    public int getIdPerson() {
         return idPerson;
     }
 
@@ -33,11 +35,11 @@ public abstract class Person {
     }
 
     public String getUserName() {
-        return userName;
+        return username;
     }
 
     public void setUserName(String userName) {
-        this.userName = userName;
+        this.username = userName;
     }
 
     public String getPassword() {
@@ -73,11 +75,11 @@ public abstract class Person {
     }
 
     public String getSurName() {
-        return surName;
+        return surname;
     }
 
     public void setSurName(String surName) {
-        this.surName = surName;
+        this.surname = surName;
     }
 
     public String getEmail() {
