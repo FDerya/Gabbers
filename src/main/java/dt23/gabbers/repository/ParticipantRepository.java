@@ -1,0 +1,37 @@
+package dt23.gabbers.repository;
+
+import dt23.gabbers.model.Participant;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class ParticipantRepository {
+    JdbcParticipantDAO jdbcParticipantDAO;
+    JdbcPersonDAO jdbcPersonDAO;
+
+    public ParticipantRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO) {
+        this.jdbcParticipantDAO = jdbcParticipantDAO;
+        this.jdbcPersonDAO = jdbcPersonDAO;
+    }
+    public void addParticipant(Participant participant){
+        int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getPassword(), participant.getFirstname(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        participant.setIdPerson(id);
+        jdbcParticipantDAO.addParticipant(participant);
+    }
+    public Optional<Participant> findParticipantById(int participantId){
+        return jdbcParticipantDAO.findParticipantById(participantId);
+    }
+    public void updateParticipant(Participant participant){
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getPassword(), participant.getFirstname(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcParticipantDAO.updateParticipant(participant);
+    }
+    public List<Participant> findParticipantBySurname(String surname) {
+        return jdbcParticipantDAO.findParticipantBySurname(surname);
+    }
+    public void deleteParticipant(Participant participant){
+        jdbcParticipantDAO.deleteParticipant(participant);
+        jdbcPersonDAO.deletePerson(participant.getIdPerson());
+    }
+}
