@@ -1,33 +1,32 @@
 package dt23.gabbers.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 public abstract class Person {
-    @JsonProperty
     protected static int idPerson;
     protected String username;
     protected String password;
-    protected String firstname;
+    protected String firstName;
     protected String prefix;
+
     protected String surname;
     protected String email;
     protected String phoneNumber;
 
-    public Person (int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber){
+    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
         this.password = password;
-        this.firstname = firstName;
+        this.firstName = firstName;
         this.prefix = prefix;
         this.surname = surname;
         this.email = email;
         this.phoneNumber = phoneNumber;
     }
-    public Person(){
-        this(0,null, null,null, null,null, null, null);
+
+    public Person() {
+        this(0, null, null, null, null, null, null, null);
     }
 
-    public static int getIdPerson() {
+    public int getIdPerson() {
         return idPerson;
     }
 
@@ -35,12 +34,12 @@ public abstract class Person {
         this.idPerson = idPerson;
     }
 
-    public String getUsername() {
+    public String getUserName() {
         return username;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setUserName(String userName) {
+        this.username = userName;
     }
 
     public String getPassword() {
@@ -59,12 +58,12 @@ public abstract class Person {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
     public String getPrefix() {
@@ -75,12 +74,12 @@ public abstract class Person {
         this.prefix = prefix;
     }
 
-    public String getSurname() {
+    public String getSurName() {
         return surname;
     }
 
-    public void setSurname(String surname) {
-        this.surname = surname;
+    public void setSurName(String surName) {
+        this.surname = surName;
     }
 
     public String getEmail() {

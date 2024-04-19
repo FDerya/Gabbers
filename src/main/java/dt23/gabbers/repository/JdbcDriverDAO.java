@@ -30,8 +30,9 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public void addDriver(Driver driver) {
         try {
-            int idPerson = personDAO.addPerson(driver.getUsername(), driver.getPassword(), driver.getFirstname(),
-                    driver.getPrefix(), driver.getSurname(), driver.getEmail(), driver.getPhoneNumber());
+            int idPerson = personDAO.addPerson(driver.getUserName(), driver.getPassword(), driver.getFirstName(),
+                    driver.getPrefix(), driver.getSurName(), driver.getEmail(), driver.getPhoneNumber());
+
 
             String driverSql = "INSERT INTO Driver (idPerson, license, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +
@@ -49,18 +50,11 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     @Transactional
     public void updateDriver(Driver driver) {
-        try {
-            String sql = "UPDATE Driver SET license = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
-                    "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? " +
-                    "WHERE idPerson = ?";
-
-            jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(),
-                    driver.hasAvailabilityTuesday(), driver.hasAvailabilityWednesday(),
-                    driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(), driver.getIdPerson());
-        } catch (DataAccessException e) {
-            logger.error("Error updating driver in the database", e);
-            throw new RuntimeException("Error updating driver in the database", e);
-        }
+        String sql = "UPDATE Driver SET license = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
+                "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
+                driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
+                driver.getIdPerson());
     }
 
     @Override
@@ -149,3 +143,4 @@ public class JdbcDriverDAO implements DriverDAO {
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };
 }
+

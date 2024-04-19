@@ -25,7 +25,7 @@ public class Bus {
     }
 
     public void setDriver(Driver driver) {
-        this.driver = Person.getIdPerson();
+        this.driver = driver.getIdPerson();
     }
 
     public int getCapacity() {

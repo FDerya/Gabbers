@@ -1,6 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.repository.JdbcActivityDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,8 +12,14 @@ import java.util.Optional;
 @Service
 public class ActivityService {
     private JdbcActivityDAO jdbcActivityDAO;
+    private WorkshopRepository workshopRepository;
 
     @Autowired
+    public ActivityService(JdbcActivityDAO jdbcActivityDAO, WorkshopRepository workshopRepository) {
+        this.jdbcActivityDAO = jdbcActivityDAO;
+        this.workshopRepository = workshopRepository;
+    }
+
     public ActivityService(JdbcActivityDAO jdbcActivityDAO) {
         this.jdbcActivityDAO = jdbcActivityDAO;
     }
@@ -25,7 +32,7 @@ public class ActivityService {
         return jdbcActivityDAO.findActivityById(idActivity);
     }
 
-    public List<Activity> findAllActivies() {
+    public List<Activity> findAllActivities() {
         return jdbcActivityDAO.findAllActivity();
     }
 
@@ -39,5 +46,13 @@ public class ActivityService {
 
     public List<Activity> findActivityByZipcode(String zipcode) {
         return jdbcActivityDAO.findActivityByZipcode(zipcode);
+    }
+
+    public List<Activity> findActivityPerParticipant(Participant participant) {
+        return workshopRepository.getActivityPerParticipant(participant);
+    }
+
+    public List<Participant> findParticipantsInActivity(Activity activity) {
+        return workshopRepository.getParticipantsInActivity(activity);
     }
 }

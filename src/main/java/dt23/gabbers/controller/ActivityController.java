@@ -1,6 +1,7 @@
 package dt23.gabbers.controller;
 
 import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ActivityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -49,6 +50,16 @@ public class ActivityController {
         }
     }
 
+    @GetMapping("/{code}/deelnemers")
+    public List<Participant> getParticipantsInActivity(@PathVariable("code") int id) {
+        Optional<Activity> result = activityService.findActivityById(id);
+        if (result.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Geen activiteit gevonden");
+        } else {
+            return activityService.findParticipantsInActivity(result.get());
+        }
+    }
+
     // Delete
     @DeleteMapping("/{code}")
     public @ResponseBody void deleteActivity(@PathVariable int code) {
@@ -59,10 +70,11 @@ public class ActivityController {
     // List
     @GetMapping
     public List<Activity> getAll() {
-        return activityService.findAllActivies();
+        return activityService.findAllActivities();
     }
 
     @GetMapping("/search")
+
     public List<Activity> getAllByZipcode(@RequestParam("pc") String zipcode) {
         List<Activity> result = activityService.findActivityByZipcode(zipcode);
         if (result.isEmpty()) {

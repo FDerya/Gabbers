@@ -21,9 +21,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstname, prefix, surname, email, phoneNumber)).intValue();
+        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(userName, password, firstName, prefix, surname, email, phoneNumber)).intValue();
     }
 
     @Override
@@ -65,3 +65,4 @@ public class JdbcPersonDAO implements PersonDAO {
         return insertParameters;
     }
 }
+
