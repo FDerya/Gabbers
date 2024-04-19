@@ -63,6 +63,11 @@ public class JdbcDriverDAO implements DriverDAO {
         return jdbcTemplate.query(sql, new Object[]{availability, availability, availability, availability,
                         availability}, driverRowMapper);
     }
+    public List<Driver> getDriverNumberPlateBus(String numberPlateBus){
+       String sql = "Select * From Driver Join busRepository on id = idPerson where numberPlateBus = ?";
+        return jdbcTemplate.query(sql, new Object[]{numberPlateBus}, driverRowMapper);
+
+    }
 
     @Override
     public void deleteDriver(int idDriver) {
