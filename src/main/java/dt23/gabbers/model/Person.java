@@ -1,9 +1,12 @@
 package dt23.gabbers.model;
 
+import dt23.gabbers.service.Utilities.SaltMaker;
+
 public abstract class Person {
     protected static int idPerson;
     protected String username;
-    protected String password;
+    protected String hash;
+    protected String salt;
     protected String firstName;
     protected String prefix;
 
@@ -11,10 +14,11 @@ public abstract class Person {
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public Person(int idPerson, String username, String hash, String salt, String firstName, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
-        this.password = password;
+        this.hash = hash;
+        this.salt = salt;
         this.firstName = firstName;
         this.prefix = prefix;
         this.surname = surname;
@@ -23,7 +27,6 @@ public abstract class Person {
     }
 
     public Person() {
-        this(0, null, null, null, null, null, null, null);
     }
 
     public int getIdPerson() {
@@ -42,12 +45,20 @@ public abstract class Person {
         this.username = userName;
     }
 
-    public String getPassword() {
-        return password;
+    public String getHash() {
+        return hash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setHash(String hash) {
+        this.hash = hash;
+    }
+
+    public String getSalt() {
+        return salt;
+    }
+
+    public void setSalt(String salt) {
+        this.salt = salt;
     }
 
     public String getPhoneNumber() {

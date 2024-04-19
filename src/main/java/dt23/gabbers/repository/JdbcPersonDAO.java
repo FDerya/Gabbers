@@ -3,6 +3,7 @@ package dt23.gabbers.repository;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
@@ -41,6 +42,16 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
         jdbcTemplate.update(sql, userName, password, firstName, prefix, surname, email, phoneNumber, id);
 
+    }
+
+    public String getSalt(String username) {
+        String sql = "SELECT salt FROM Person WHERE userName = ?";
+        return jdbcTemplate.queryForObject(sql, new Object[]{username}, String.class);
+    }
+
+    public String getHash(String username) {
+        String sql = "SELECT hash FROM Person WHERE userName = ?";
+        return jdbcTemplate.queryForObject(sql, new Object[]{username}, String.class);
     }
 
     @Override
