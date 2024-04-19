@@ -15,3 +15,11 @@ insert into Gabbers.Participant values 	(101, "7325TB", "1143", "senioren"),
                                           (103, "1625ET", "25a", "bovenbouw"),
                                           (104, "3555FT", "48f", "senioren"),
                                           (105, "1600DK", "16", "onderbouw");
+
+
+insert into Gabber.Bus values ("12-PLO-45", 1, 12),
+                              ("12-RTY-21", 2, 24),
+                              ("13-DRT-45",3,12),
+                              ("13-FTH-22", 4, 24),
+                              ("13-JKG-45", 5, 12),
+                              ("14-DFT-34", 6, 24);
