@@ -1,7 +1,7 @@
 package dt23.gabbers.repository;
+
 import dt23.gabbers.model.Bus;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -20,12 +20,11 @@ import java.util.Optional;
 public class JdbcBusDAO implements BusDAO {
     private final JdbcTemplate jdbcTemplate;
     private final DataSource dataSource;
-    private final Logger logger = LoggerFactory.getLogger(JdbcBusDAO.class);
+
     @Autowired
     public JdbcBusDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
         this.jdbcTemplate = jdbcTemplate;
         this.dataSource = dataSource;
-        logger.info("New JdbcBusDao.");
     }
 
     @Override
@@ -33,22 +32,15 @@ public class JdbcBusDAO implements BusDAO {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
                 .withTableName("Bus")
                 .usingGeneratedKeyColumns("numberPlateBus");
-        String newPlate = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(bus)).toString();
-        bus.setNumberPlateBus(newPlate);
-
+        String newNumberPlateBus = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(bus)).toString();
+        bus.setNumberPlateBus(newNumberPlateBus);
     }
-
 
     @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
-        List<Bus> buses = jdbcTemplate.query(sql, new Object[]{numberPlateBus}, new BusRowMapper());
-        if(buses.isEmpty()){
-            return  Optional.empty();
-        }else{
-            return Optional.of(buses.get(0));
-        }
-
+        List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);
+        return resultList.isEmpty() ? Optional.empty() : Optional.of(resultList.get(0));
     }
 
     @Override
@@ -59,8 +51,8 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void updateBus(Bus bus) {
-        String sql = "UPDATE Bus SET numberPlateBus = ?,idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getIdPerson(),bus.getCapacity(), bus.getNumberPlateBus());
+        String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
+        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
     }
 
     @Override
@@ -68,23 +60,27 @@ public class JdbcBusDAO implements BusDAO {
         String sql = "DELETE FROM Bus WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, numberPlateBus);
     }
-    public Map<String, Object> mapInsertParameters(Bus bus) {
+    public  List<Bus> getBusPerDriver (int idPerson){
+        String sql = "SELECT * FROM Bus b JOIN Driver d on b.numberPlateBus = WHERE idPerson =?";
+        return jdbcTemplate.query(sql, new BusRowMapper(), idPerson);
+
+    }
+
+    private Map<String, Object> mapInsertParameters(Bus bus) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("numberPlateBus",bus.getNumberPlateBus());
-        insertParameters.put("idPerson",bus.getIdPerson());
-        insertParameters.put("capacity",bus.getCapacity());
+        insertParameters.put("numberPlateBus", bus.getNumberPlateBus());
+        insertParameters.put("idPerson", bus.getDriver().getIdPerson());
+        insertParameters.put("capacity", bus.getCapacity());
         return insertParameters;
     }
 
-
-    private static class BusRowMapper implements RowMapper<Bus> {
+    private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Bus result = new Bus(rs.getString("numberPlateBus"),
-                    rs.getInt("idPerson"),
-                    rs.getInt("capacity"));
-
-            return result;
+            String numberPlateBus = rs.getString("numberPlateBus");
+            int capacity = rs.getInt("capacity");
+            Driver driver = null;
+            return new Bus(numberPlateBus, driver, capacity);
         }
     }
 }

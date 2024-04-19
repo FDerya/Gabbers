@@ -8,8 +8,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-
-import static dt23.gabbers.model.Person.getIdPerson;
 @Repository
 public class JdbcDriverDAO implements DriverDAO {
 
@@ -69,6 +67,11 @@ public class JdbcDriverDAO implements DriverDAO {
     public void deleteDriver(int idDriver) {
         String sql = "DELETE FROM Driver WHERE idPerson = ?";
         jdbcTemplate.update(sql, idDriver);
+    }
+    public List<Driver> getDriverNumberPlateBus(String numberPlateBus){
+        String sql = "Select * From Driver Join busRepository on id = idPerson where numberPlateBus = ?";
+        return jdbcTemplate.query(sql, new Object[]{numberPlateBus}, driverRowMapper);
+
     }
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
