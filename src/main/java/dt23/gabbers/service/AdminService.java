@@ -2,7 +2,7 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Admin;
 import dt23.gabbers.repository.AdminRepository;
-import dt23.gabbers.repository.JdbcAdminDAO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,8 +10,8 @@ import java.util.Optional;
 
 @Service
 public class AdminService {
-    AdminRepository adminRepository;
-
+    private AdminRepository adminRepository;
+    @Autowired
     public AdminService(AdminRepository adminRepository) {
         this.adminRepository = adminRepository;
     }

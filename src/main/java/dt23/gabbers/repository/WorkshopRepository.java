@@ -1,11 +1,12 @@
 package dt23.gabbers.repository;
 
+import dt23.gabbers.DAO.JdbcActivityDAO;
+import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class WorkshopRepository {

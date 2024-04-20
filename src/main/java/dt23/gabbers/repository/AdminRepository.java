@@ -1,10 +1,12 @@
 package dt23.gabbers.repository;
 
+import dt23.gabbers.DAO.JdbcAdminDAO;
 import dt23.gabbers.model.Admin;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-
+@Repository
 public class AdminRepository {
     private JdbcAdminDAO jdbcAdminDAO;
 

@@ -2,9 +2,8 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.repository.JdbcParticipantDAO;
+import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.repository.ParticipantRepository;
-import org.springframework.http.ResponseEntity;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
 

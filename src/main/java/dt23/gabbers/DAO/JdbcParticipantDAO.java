@@ -1,6 +1,5 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
-import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;

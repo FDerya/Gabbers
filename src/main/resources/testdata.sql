@@ -10,6 +10,7 @@ insert into Gabbers.Person values 	(1, 'TomvanB', 'MIW1',  'Tom', 'van', 'Beek',
                                      (4, 'FatmaT', 'MIW4', 'Fatma', null, 'Tatar', 'fatma@gabbers.nl', '0678563412'),
                                      (5, 'DennisK', 'MIW5', 'Dennis', null, 'Koelemeijer', 'dennis@gabbers.nl', '0612783456');
 
+
 insert into Gabbers.Participant values 	(1, '7328EB', '143', 'senioren'),
                                           (2, '3066BD', '14', 'onderbouw'),
                                           (3, '1625ET', '25a', 'bovenbouw'),
@@ -21,3 +22,13 @@ INSERT INTO `Admin` VALUES (1,'admin@gabbers.nl','admin','admin'),
                            (3,'maka@gabbers.nl','mk','Feerdsredlum'),
                            (4,'miho@gabbers.org','mh','miw-team-s'),
                            (5,'gabber@gabbers.net','gabber','gabber');
+
+
+
+insert into Gabber.Bus values ('12-PLO-45', 11, 12),
+                              ('12-RTY-21', 12, 24),
+                              ('13-DRT-45', 13, 12),
+                              ('13-FTH-22', 14, 24),
+                              ('13-JKG-45', 15, 12),
+                              ('14-DFT-34', 16, 24);
+
