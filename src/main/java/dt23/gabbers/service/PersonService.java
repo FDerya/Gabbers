@@ -1,7 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Person;
-import dt23.gabbers.repository.JdbcPersonDAO;
+import dt23.gabbers.DAO.JdbcPersonDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -50,24 +50,27 @@ public class PersonService {
         return (username.matches("[a-zA-Z]{15}"));
     }
 
+
+
     private boolean checkFirstName(String firstName) {
         if (firstName.matches("[a-zA-Z]*")) {
-            return (firstName.length() < 45);
-        }
+            return (firstName.length() <= 45);
+      }
         return false;
     }
 
     private boolean checkPrefix(String prefix) {
         if (prefix.matches("[a-zA-Z]*")) {
-            return (prefix.length() < 10);
+            return (prefix.length() <= 10);
         }
         return false;
     }
 
+
     private boolean checkSurname(String surname) {
         if (surname.matches("[a-zA-Z]*")) {
-            return (surname.length() < 45);
-        }
+            return (surname.length() <= 45);
+       }
         return false;
     }
     private boolean checkEmail(String email){

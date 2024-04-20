@@ -1,6 +1,5 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
-import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -37,11 +36,17 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
     @Override
     public Optional<Participant> findParticipantById(int participantId) {
-        String sql = "Select * from Gabbers.Person pe join Gabbers.Participant p on pe.idPerson = p.idPerson where pe.idPerson = ?;";
-        return jdbcTemplate.query(sql, new Object[]{participantId}, participantsRowMapper).stream().findFirst();
-            }
+        String sql = "Select * from Gabbers.Person p Join Gabbers.Participant pe on p.idPerson = pe.idPerson where p.idPerson = ?;";
+        List<Participant> resultList =
+                jdbcTemplate.query(sql, new ParticipantRowMapper(), participantId);
+        if (resultList.size() == 0) {
+            return Optional.empty();
+        } else {
+            return Optional.of(resultList.get(0));
+        }
+    }
 
-    @Override
+      @Override
     public List<Participant> findAllParticipants() {
         String sql = "Select * From Gabbers.Participant p join Gabbers.Person pe where p.idPerson = pe.idPerson;";
         return jdbcTemplate.query(sql, participantsRowMapper);
@@ -66,16 +71,16 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     @Override
     public List<Participant> findParticipantBySurname(String surname) {
         String sql = "Select * From Gabbers.Participant p join Gabbers.Person pe on p.idPerson = pe.idPerson where surname = ?;";
-        return (List<Participant>) jdbcTemplate.query(sql, new Object[]{surname},participantsRowMapper);
+        return (List<Participant>) jdbcTemplate.query(sql, participantsRowMapper, surname);
     }
     public void deleteParticipant(Participant participant){
-        String sql = "DELETE FROM participant WHERE idPerson = :idPerson";
+        String sql = "DELETE FROM Participant WHERE idPerson = :idPerson";
         Map<String, Object> paramMap = Collections.singletonMap("idPerson", participant.getIdPerson());
         jdbcTemplate.update(sql, paramMap);
     }
     public List<Participant> getParticipantByActivityId(int activityId){
         String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
-        return jdbcTemplate.query(sql, new Object[]{activityId}, participantsRowMapper);
+        return jdbcTemplate.query(sql, participantsRowMapper, activityId);
 }
     private Map<String, Object> mapInsertParameters(Participant participant) {
         Map<String, Object> insertParameters = new HashMap<>();
@@ -113,8 +118,7 @@ private class ParticipantRowMapper implements RowMapper<Participant> {
                 resultSet.getString("phoneNumber"),
                 resultSet.getString("zipCode"),
                 resultSet.getString("houseNumber"),
-                resultSet.getString("ageCategory"),
-                (List<Activity>) resultSet.getArray(null));
+                resultSet.getString("ageCategory"),null);
 
     }
 }

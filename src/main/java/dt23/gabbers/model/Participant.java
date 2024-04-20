@@ -21,7 +21,16 @@ public class Participant extends Person {
 
     public Participant() {
     }
+    @Override
+    public String toString(){
+        String personInfo = super.toString();
+        return "Deelnemer{"+
+                "persoonsinformatie:"+personInfo+
+                ", postcode = "+ zipCode+
+                ", huisnummer = "+houseNumber+
+                ", leeftijdscategorie = "+ageCategory;
 
+    }
 
     public String getZipCode() {
         return zipCode;

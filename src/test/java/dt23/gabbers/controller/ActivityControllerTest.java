@@ -90,7 +90,7 @@ class ActivityControllerTest {
                     .andExpect(status().isOk())
                     .andExpect(MockMvcResultMatchers.jsonPath("$", hasSize(2)))
                     .andExpect(MockMvcResultMatchers.jsonPath("$[0].activityName").value("Koken"))
-                    .andExpect(MockMvcResultMatchers.jsonPath("$[1].activityName").value("Bakken"));
+                    .andExpect(MockMvcResultMatchers.jsonPath("$[0].activityName").value("Bakken"));
 
         } catch (Exception exception) {
             assert(false);

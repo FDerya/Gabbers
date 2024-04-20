@@ -27,6 +27,7 @@ public abstract class Person {
     }
 
     public Person() {
+        this(0, null, null, null, null, null, null, null);
     }
 
     public int getIdPerson() {
@@ -85,12 +86,12 @@ public abstract class Person {
         this.prefix = prefix;
     }
 
-    public String getSurName() {
+    public String getSurname() {
         return surname;
     }
 
-    public void setSurName(String surName) {
-        this.surname = surName;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
     public String getEmail() {

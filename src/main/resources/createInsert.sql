@@ -64,10 +64,11 @@ CREATE TABLE `Driver` (
 
 DROP TABLE IF EXISTS `Admin`;
 CREATE TABLE `Admin` (
-                         `idAdmin` int NOT NULL,
+                         `idAdmin` int NOT NULL AUTO_INCREMENT,
                          `email` varchar(45) NOT NULL,
                          `username` varchar(45) NOT NULL,
-                         `password` varchar(45) NOT NULL,
+                         `hash` varchar(45) NOT NULL,
+                         `salt` varchar(45) NOT NULL,
                          PRIMARY KEY (`idAdmin`),
                          UNIQUE KEY `username_UNIQUE` (`username`)
 );
@@ -95,6 +96,7 @@ DROP TABLE IF EXISTS `Participant`;
 CREATE TABLE `Participant` (
                                `idPerson` int NOT NULL,
                                `zipCode` varchar(6) NOT NULL,
+                               `houseNumber` varchar(45) NOT NULL,
                                `ageCategory` set('onderbouw','bovenbouw','senioren') NOT NULL,
                                PRIMARY KEY (`idPerson`),
                                KEY `verzinzelf_idx` (`idPerson`),

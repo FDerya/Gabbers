@@ -1,7 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Bus;
-import dt23.gabbers.repository.JdbcBusDAO;
+import dt23.gabbers.DAO.JdbcBusDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
