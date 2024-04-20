@@ -2,7 +2,7 @@ package dt23.gabbers.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dt23.gabbers.model.LoginDTO;
-import dt23.gabbers.repository.JdbcPersonDAO;
+import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.service.LoginService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,7 +32,7 @@ class LoginControllerTest {
     @MockBean
     private LoginService loginService;
     @MockBean
-    private JdbcPersonDAO jdbcPersonDAO;
+    private PersonRepository personRepository;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -55,8 +55,8 @@ class LoginControllerTest {
     public void loginExistingUser() throws Exception {
         String jwtToken = "mockedJWTToken";
         Mockito.when(loginService.login(existingUser)).thenReturn(jwtToken);
-        Mockito.when(jdbcPersonDAO.getSalt(Mockito.anyString())).thenReturn("mockedSalt");
-        Mockito.when(jdbcPersonDAO.getHash(Mockito.anyString())).thenReturn("mockedHash");
+        Mockito.when(personRepository.getSalt(Mockito.anyString())).thenReturn("mockedSalt");
+        Mockito.when(personRepository.getHash(Mockito.anyString())).thenReturn("mockedHash");
         MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post("/login", existingUser)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(existingUser));

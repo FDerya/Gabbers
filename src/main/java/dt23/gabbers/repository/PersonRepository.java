@@ -22,7 +22,7 @@ public class PersonRepository {
     }
 
     public void addParticipant(Participant participant){
-        int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant.getUserName(), participant.getHash(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
@@ -30,7 +30,7 @@ public class PersonRepository {
         return jdbcParticipantDAO.findParticipantById(participantId);
     }
     public void updateParticipant(Participant participant){
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUserName(), participant.getHash(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
     public List<Participant> findParticipantBySurname(String surname) {
@@ -39,5 +39,13 @@ public class PersonRepository {
     public void deleteParticipant(Participant participant){
         jdbcParticipantDAO.deleteParticipant(participant);
         jdbcPersonDAO.deletePerson(participant.getIdPerson());
+    }
+
+    public String getSalt(String username){
+        return jdbcPersonDAO.getSalt(username);
+    }
+
+    public String getHash(String username) {
+        return jdbcPersonDAO.getHash(username);
     }
 }

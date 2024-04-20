@@ -2,22 +2,19 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.repository.DriverDAO;
-import dt23.gabbers.repository.ParticipantDAO;
+import dt23.gabbers.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RegistrationService {
     private HashService hashService;
-    private DriverDAO driverDAO;
-    private ParticipantDAO participantDAO;
+    private PersonRepository personRepository;
 
     @Autowired
-    public RegistrationService(HashService hashService, DriverDAO driverDAO, ParticipantDAO participantDAO) {
+    public RegistrationService(HashService hashService, PersonRepository personRepository) {
         this.hashService = hashService;
-        this.driverDAO = driverDAO;
-        this.participantDAO = participantDAO;
+        this.personRepository = personRepository;
     }
 
     // TODO

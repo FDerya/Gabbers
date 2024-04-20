@@ -27,7 +27,6 @@ public abstract class Person {
     }
 
     public Person() {
-        this(0, null, null, null, null, null, null, null);
     }
 
     public int getIdPerson() {
