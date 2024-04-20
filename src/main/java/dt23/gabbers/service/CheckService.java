@@ -3,7 +3,7 @@ package dt23.gabbers.service;
 import dt23.gabbers.model.Participant;
 
 public class CheckService {
-   private final int VARCHAR = 45;
+   private final int MAX_LENGTH = 45;
 
    protected boolean checkPerson (String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
        return (checkUsername(username) && checkFirstName(firstName) && checkPrefix(prefix) && checkSurname(surname) && checkEmail(email) && checkPhoneNumber(phoneNumber));
@@ -19,7 +19,7 @@ public class CheckService {
 
     private boolean checkFirstName(String firstName) {
         if (firstName.matches("[a-zA-Z]*")) {
-            return (firstName.length() <= VARCHAR);
+            return (firstName.length() <= MAX_LENGTH);
         }
         return false;
     }
@@ -32,7 +32,7 @@ public class CheckService {
     }
     protected boolean checkSurname(String surname) {
         if (surname.matches("[a-zA-Z]*")) {
-            return (surname.length() <= VARCHAR);
+            return (surname.length() <= MAX_LENGTH);
         }
         return false;
     }
