@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ParticipantService {
+public class ParticipantService extends CheckService {
     private JdbcParticipantDAO jdbcParticipantDAO;
     private PersonRepository personRepository;
     private WorkshopRepository workshopRepository;
@@ -59,20 +59,5 @@ public class ParticipantService {
         return (checkZipCode(participant) && checkHouseNumber(participant) && checkAgeCategory(participant));
     }
 
-    private boolean checkZipCode(Participant participant) {
-        return participant.getZipCode().matches("[1-9]{1}[0-9]{3}[a-zA-Z]{2}");
-    }
 
-    private boolean checkHouseNumber(Participant participant) {
-        return participant.getHouseNumber().matches("[1-9]\\d*(\\s*[-/]\\s*[1-9]\\d*)?(\\s?[a-zA-Z])?");
-}
-
-    private boolean checkAgeCategory(Participant participant){
-        if (participant.getAgeCategory().equals("onderbouw")){
-            if (participant.getAgeCategory().equals("bovenbouw")){
-                return participant.getAgeCategory().equals("senioren");
-            }
-        }
-        return false;
-    }
 }

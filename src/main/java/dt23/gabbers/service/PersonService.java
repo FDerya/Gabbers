@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PersonService {
+public class PersonService extends CheckService {
     private final JdbcPersonDAO jdbcpersonDAO;
 
     @Autowired
@@ -17,15 +17,15 @@ public class PersonService {
         this.jdbcpersonDAO = jdbcpersonDAO;
     }
 
-    public void addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
-            jdbcpersonDAO.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
+            jdbcpersonDAO.addPerson(username, firstName, prefix, surname, email, phoneNumber);
         }
     }
 
-    public void updatePerson(int id,String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
-            jdbcpersonDAO.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(int id,String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
+            jdbcpersonDAO.updatePerson(id, username, firstName, prefix, surname, email, phoneNumber);
         }
     }
 
@@ -46,37 +46,5 @@ public class PersonService {
     }
 
 
-    private boolean checkUsername(String username) {
-        return (username.matches("[a-zA-Z]{15}"));
-    }
 
-
-
-    private boolean checkFirstName(String firstName) {
-        if (firstName.matches("[a-zA-Z]*")) {
-            return (firstName.length() <= 45);
-      }
-        return false;
-    }
-
-    private boolean checkPrefix(String prefix) {
-        if (prefix.matches("[a-zA-Z]*")) {
-            return (prefix.length() <= 10);
-        }
-        return false;
-    }
-
-
-    private boolean checkSurname(String surname) {
-        if (surname.matches("[a-zA-Z]*")) {
-            return (surname.length() <= 45);
-       }
-        return false;
-    }
-    private boolean checkEmail(String email){
-        return (email.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
-    }
-    private boolean checkPhoneNumber(String phoneNumber){
-        return (phoneNumber.matches("[0]\\d{9}"+"|^(\\\\+\\\\d{1,3}\\d{9})"));
-    }
 }
