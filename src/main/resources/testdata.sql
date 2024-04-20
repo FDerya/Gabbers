@@ -4,6 +4,7 @@ INSERT INTO `Activity` VALUES (1,'Op de boerderij',5,10,'1723CP','16',0,'2024-04
                               (4,'Kleuters koken',2,30,'1234DE','1',0,'2024-04-09 21:21:46','2024-04-09 21:21:46','onderbouw,senioren'),
                               (5,'Naar de manege',5,15,'9999AA','5',0,'2024-04-09 21:21:46','2024-04-09 21:21:46','bovenbouw');
 
+
 insert into Gabbers.Person values 	(1, 'TomvanB', 'MIW1',  'Tom', 'van', 'Beek', 'tom@gabbers.nl', '0612345678'),
                                      (2, 'BiancaD', 'MIW2', 'Bianca', null, 'Duijvensteijn','bianca@gabbers.nl', '0687654321'),
                                      (3, 'ElinevanT', 'MIW3', 'Eline', 'van', 'Tunen', 'eline@gabbers.nl', '0621436587'),
@@ -31,4 +32,3 @@ insert into Gabber.Bus values ('12-PLO-45', 11, 12),
                               ('13-FTH-22', 14, 24),
                               ('13-JKG-45', 15, 12),
                               ('14-DFT-34', 16, 24);
-
