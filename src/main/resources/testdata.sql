@@ -35,3 +35,8 @@ INSERT INTO Bus VALUES              ('12-PLO-45', 200, 12),
                                     ('13-FTH-22', 203, 24),
                                     ('13-JKG-45', 204, 12);
 
+INSERT INTO Admin  VALUES           (1,'admin@gabbers.nl','admin','admin', 'hoi'),
+                                    (2,'tester@gabbers.com','fb','funcbeh', 'hoi'),
+                                    (3,'maka@gabbers.nl','mk','Feerdsredlum', 'hoi'),
+                                    (4,'miho@gabbers.org','mh','miw-team-s', 'hoi'),
+                                    (5,'gabber@gabbers.net','gabber','gabber', 'hoi');
