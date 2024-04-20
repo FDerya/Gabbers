@@ -96,6 +96,7 @@ DROP TABLE IF EXISTS `Participant`;
 CREATE TABLE `Participant` (
                                `idPerson` int NOT NULL,
                                `zipCode` varchar(6) NOT NULL,
+                               `houseNumber` varchar(45) NOT NULL,
                                `ageCategory` set('onderbouw','bovenbouw','senioren') NOT NULL,
                                PRIMARY KEY (`idPerson`),
                                KEY `verzinzelf_idx` (`idPerson`),
