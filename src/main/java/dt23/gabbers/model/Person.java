@@ -23,9 +23,17 @@ public abstract class Person {
     }
 
     public Person() {
-        this(0, null, null, null, null, null, null, null);
     }
 
+    @Override
+    public String toString() {
+        return " username = "+ username +
+                ", voornaam = "+firstName+
+                ", tussenvoegsel = "+prefix+
+                ", achternaam = "+ surname +
+                ", email = "+email+
+                ", telefoonnummer = "+phoneNumber;
+    }
     public int getIdPerson() {
         return idPerson;
     }
@@ -33,19 +41,17 @@ public abstract class Person {
     public void setIdPerson(int idPerson) {
         this.idPerson = idPerson;
     }
-
-    public String getUserName() {
+    public String getUsername() {
         return username;
     }
 
-    public void setUserName(String userName) {
-        this.username = userName;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPassword() {
         return password;
     }
-
     public void setPassword(String password) {
         this.password = password;
     }
@@ -74,12 +80,12 @@ public abstract class Person {
         this.prefix = prefix;
     }
 
-    public String getSurName() {
+    public String getSurname() {
         return surname;
     }
 
-    public void setSurName(String surName) {
-        this.surname = surName;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
     public String getEmail() {
