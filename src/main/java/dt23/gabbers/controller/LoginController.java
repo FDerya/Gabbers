@@ -28,11 +28,17 @@ public class LoginController {
         String result = loginService.login(loginDTO);
         if (result != null) {
             String responseBody = "Welkom " + loginDTO.getUsername();
-            response.setHeader("Authorization", "Bearer " + result);
+            response.setHeader("Authorization", "JWT " + result);
             return ResponseEntity.status(HttpStatus.OK).body(responseBody);
         } else {
             String message = "Login niet geslaagd";
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(message);
         }
     }
+
+//  TODO - Admin login
+//    @PostMapping("/admin")
+//    ResponseEntity<?> adminLogin(@RequestBody LoginDTO loginDTO, HttpServletResponse response) {
+//        String result = loginService.login(loginDTO);
+//    }
 }
