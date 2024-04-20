@@ -29,10 +29,9 @@ INSERT INTO Participant VALUES   	(101, '7325TB', '1143', 'senioren'),
                                     (104, '3555FT', '48f', 'senioren'),
                                     (105, '1600DK', '16', 'onderbouw');
 
-INSERT INTO Bus VALUES              ('12-PLO-45', 1, 12),
-                                    ('12-RTY-21', 2, 24),
-                                    ('13-DRT-45',3,12),
-                                    ('13-FTH-22', 4, 24),
-                                    ('13-JKG-45', 5, 12),
-                                    ('14-DFT-34', 6, 24);
+INSERT INTO Bus VALUES              ('12-PLO-45', 200, 12),
+                                    ('12-RTY-21', 201, 24),
+                                    ('13-DRT-45', 202,12),
+                                    ('13-FTH-22', 203, 24),
+                                    ('13-JKG-45', 204, 12);
 
