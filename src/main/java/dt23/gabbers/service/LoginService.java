@@ -2,7 +2,6 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.LoginDTO;
 import dt23.gabbers.repository.JdbcPersonDAO;
-import dt23.gabbers.service.Utilities.JwtToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,11 +9,13 @@ import org.springframework.stereotype.Service;
 public class LoginService {
     private HashService hashService;
     private JdbcPersonDAO jdbcPersonDAO;
+    private JwtTokenService jwtTokenService;
 
     @Autowired
-    public LoginService(HashService hashService, JdbcPersonDAO jdbcPersonDAO) {
+    public LoginService(HashService hashService, JdbcPersonDAO jdbcPersonDAO, JwtTokenService jwtTokenService) {
         this.hashService = hashService;
         this.jdbcPersonDAO = jdbcPersonDAO;
+        this.jwtTokenService = jwtTokenService;
     }
 
     public String login(LoginDTO loginDTO) {
@@ -28,6 +29,6 @@ public class LoginService {
             return null;
         }
 
-        return JwtToken.generateToken(username);
+        return jwtTokenService.generateToken(username);
     }
 }

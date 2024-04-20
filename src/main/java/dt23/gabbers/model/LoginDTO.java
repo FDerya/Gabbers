@@ -4,9 +4,6 @@ public class LoginDTO {
     private String username;
     private String password;
 
-    public LoginDTO() {
-    }
-
     public LoginDTO(String username, String password) {
         this.username = username;
         this.password = password;
@@ -26,5 +23,13 @@ public class LoginDTO {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    @Override
+    public String toString() {
+        return "{" +
+                "'username':'" + username + '\'' +
+                ", 'password':'" + password + '\'' +
+                '}';
     }
 }

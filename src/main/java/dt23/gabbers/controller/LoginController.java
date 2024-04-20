@@ -27,10 +27,9 @@ public class LoginController {
     ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletResponse response) {
         String result = loginService.login(loginDTO);
         if (result != null) {
-            URI uri = URI.create(String.format("http://localhost:8080/login/%s", loginDTO.getUsername()));
             String responseBody = "Welkom " + loginDTO.getUsername();
             response.setHeader("Authorization", "Bearer " + result);
-            return ResponseEntity.created(uri).body(responseBody);
+            return ResponseEntity.status(HttpStatus.OK).body(responseBody);
         } else {
             String message = "Login niet geslaagd";
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(message);

@@ -17,7 +17,7 @@ public class ParticipantRepository {
         this.jdbcPersonDAO = jdbcPersonDAO;
     }
     public void addParticipant(Participant participant){
-        int id = jdbcPersonDAO.addPerson(participant.getUserName(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant.getUserName(), null, participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
@@ -25,7 +25,7 @@ public class ParticipantRepository {
         return jdbcParticipantDAO.findParticipantById(participantId);
     }
     public void updateParticipant(Participant participant){
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUserName(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUserName(), null, participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
     public List<Participant> findParticipantBySurname(String surname) {
