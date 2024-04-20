@@ -1,5 +1,6 @@
 package dt23.gabbers.repository;
 
+import dt23.gabbers.DAO.JdbcDriverDAO;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Participant;
@@ -9,14 +10,17 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class ParticipantRepository {
+public class PersonRepository {
      JdbcParticipantDAO jdbcParticipantDAO;
      JdbcPersonDAO jdbcPersonDAO;
+     JdbcDriverDAO jdbcDriverDAO;
 
-    public ParticipantRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO) {
+    public PersonRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO, JdbcDriverDAO jdbcDriverDAO) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
         this.jdbcPersonDAO = jdbcPersonDAO;
+        this.jdbcDriverDAO = jdbcDriverDAO;
     }
+
     public void addParticipant(Participant participant){
         int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         participant.setIdPerson(id);

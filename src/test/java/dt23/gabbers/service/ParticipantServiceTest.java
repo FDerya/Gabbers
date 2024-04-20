@@ -2,7 +2,7 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
-import dt23.gabbers.repository.ParticipantRepository;
+import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -14,10 +14,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ParticipantServiceTest {
     private JdbcParticipantDAO participantDAO = Mockito.mock(JdbcParticipantDAO.class);
-    private ParticipantRepository participantRepository = Mockito.mock(ParticipantRepository.class);
+    private PersonRepository personRepository = Mockito.mock(PersonRepository.class);
     private WorkshopRepository workshopRepository = Mockito.mock(WorkshopRepository.class);
 
-    private ParticipantService participantService = new ParticipantService(participantDAO, participantRepository, workshopRepository);
+    private ParticipantService participantService = new ParticipantService(participantDAO, personRepository, workshopRepository);
     @Test
     void addParticipant() {
         Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);
@@ -43,7 +43,7 @@ class ParticipantServiceTest {
         Participant p3 = new Participant(34, "Tompie", "xxx", "Tom", null, "Tub", "tom@gmail", "0612345679", "7328EB", "143", "senioren", null);
         List<Participant> expected3 = new ArrayList<>();
         expected3.add(p3);
-        Mockito.when(participantRepository.findParticipantBySurname(surname)).thenReturn(expected3);
+        Mockito.when(personRepository.findParticipantBySurname(surname)).thenReturn(expected3);
 
         List<Participant> actual3 = participantService.findParticipantBySurname(surname);
 

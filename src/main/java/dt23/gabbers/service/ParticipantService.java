@@ -3,7 +3,7 @@ package dt23.gabbers.service;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
-import dt23.gabbers.repository.ParticipantRepository;
+import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,24 +13,24 @@ import java.util.Optional;
 @Service
 public class ParticipantService {
     private JdbcParticipantDAO jdbcParticipantDAO;
-    private ParticipantRepository participantRepository;
+    private PersonRepository personRepository;
     private WorkshopRepository workshopRepository;
 
 
-    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, ParticipantRepository participantRepository, WorkshopRepository workshopRepository) {
+    public ParticipantService(JdbcParticipantDAO jdbcParticipantDAO, PersonRepository personRepository, WorkshopRepository workshopRepository) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
-        this.participantRepository = participantRepository;
+        this.personRepository = personRepository;
         this.workshopRepository = workshopRepository;
     }
 
     public void addParticipant(Participant participant) {
-       // if (checkParticipant(participant)) {
-            participantRepository.addParticipant(participant);
-       // }
+        if (checkParticipant(participant)) {
+            personRepository.addParticipant(participant);
+        }
     }
 
     public Optional<Participant> findParticipantById(int participantId) {
-        return participantRepository.findParticipantById(participantId);
+        return personRepository.findParticipantById(participantId);
     }
 
     public List<Participant> findAllParticipants() {
@@ -39,12 +39,12 @@ public class ParticipantService {
 
     public void updateParticipant(Participant participant) {
         if (checkParticipant(participant)) {
-            participantRepository.updateParticipant(participant);;
+            personRepository.updateParticipant(participant);;
        }
     }
 
     public List<Participant> findParticipantBySurname(String surname) {
-        return participantRepository.findParticipantBySurname(surname);
+        return personRepository.findParticipantBySurname(surname);
     }
 
     public List<Participant> findParticipantsPerActivity(Activity activity) {
@@ -52,7 +52,7 @@ public class ParticipantService {
     }
 
     public void deleteParticipant(Participant participant) {
-        participantRepository.deleteParticipant(participant);
+        personRepository.deleteParticipant(participant);
     }
 
     boolean checkParticipant(Participant participant) {
