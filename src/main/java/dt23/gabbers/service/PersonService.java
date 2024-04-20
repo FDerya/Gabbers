@@ -15,14 +15,12 @@ import java.util.Optional;
 
 @Service
 public class PersonService extends CheckService {
-    private JdbcPersonDAO jdbcpersonDAO;
     private PersonRepository personRepository;
     private WorkshopRepository workshopRepository;
     private ConversationRepository conversationRepository;
 
-    public PersonService(JdbcPersonDAO jdbcpersonDAO, PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository) {
-        this.jdbcpersonDAO = jdbcpersonDAO;
-        this.personRepository = personRepository;
+    public PersonService(PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository) {
+      this.personRepository = personRepository;
         this.workshopRepository = workshopRepository;
         this.conversationRepository = conversationRepository;
     }

@@ -15,14 +15,13 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ParticipantServiceTest {
-    private JdbcPersonDAO jdbcPersonDAO;
     private JdbcParticipantDAO participantDAO = Mockito.mock(JdbcParticipantDAO.class);
     private PersonRepository personRepository = Mockito.mock(PersonRepository.class);
     private WorkshopRepository workshopRepository = Mockito.mock(WorkshopRepository.class);
     private ConversationRepository conversationRepository;
 
 
-    private PersonService personService = new PersonService(jdbcPersonDAO, personRepository, workshopRepository, conversationRepository);
+    private PersonService personService = new PersonService(personRepository, workshopRepository, conversationRepository);
     @Test
     void addParticipant() {
         Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);
