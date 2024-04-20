@@ -3,7 +3,7 @@ package dt23.gabbers.controller;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ActivityService;
-import dt23.gabbers.service.ParticipantService;
+import dt23.gabbers.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,18 +17,18 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/deelnemer")
 public class ParticipantController {
-    private final ParticipantService participantService;
+    private PersonService personService;
     private ActivityService activityService;
 
     @Autowired
-    public ParticipantController(ParticipantService participantService, ActivityService activityService) {
-        this.participantService = participantService;
+    public ParticipantController(PersonService personService, ActivityService activityService) {
+        this.personService = personService;
         this.activityService = activityService;
     }
 
     @PostMapping("/nieuw")
     ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
-        participantService.addParticipant(participant);
+        personService.addParticipant(participant);
         URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
         String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
         return ResponseEntity.created(uri).body(responseMessage);
@@ -39,9 +39,9 @@ public class ParticipantController {
         Optional<Participant> part = getParticipantById(id);
         if (part.isPresent()) {
             participant.setIdPerson(id);
-            participantService.updateParticipant(participant);
+            personService.updateParticipant(participant);
         }else{
-            participantService.addParticipant(participant);
+            personService.addParticipant(participant);
             URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
                     id));
             return ResponseEntity.created(uri)
@@ -51,7 +51,7 @@ public class ParticipantController {
     }
     @GetMapping("/{id}")
     public Optional<Participant> getParticipantById(@PathVariable int id) {
-        return participantService.findParticipantById(id);
+        return personService.findParticipantById(id);
     }
 
     @GetMapping("/{id}/activiteiten")
@@ -66,19 +66,19 @@ public class ParticipantController {
 
     @GetMapping("/all")
     public List<Participant>getAllParticipants() {
-        return participantService.findAllParticipants();
+        return personService.findAllParticipants();
     }
 
 
     @GetMapping("/achternaam/{surname}")
 
     public List<Participant> findParticipantsBySurname(@PathVariable String surname) {
-        return participantService.findParticipantBySurname(surname);
+        return personService.findParticipantBySurname(surname);
     }
 
     @GetMapping("/verwijder/{id}")
     public void deleteParticipant(@PathVariable int id, @RequestBody Participant participant) {
         participant.setIdPerson(id);
-        participantService.deleteParticipant(participant);
+        personService.deleteParticipant(participant);
     }
 }

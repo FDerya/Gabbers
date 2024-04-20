@@ -41,7 +41,7 @@ public class PersonController {
 
     @GetMapping("/achternaam/{surname}")
     public List<Person> getPersonBySurName(@PathVariable String surname) {
-        return personService.getPersonBySurName(surname);
+        return personService.getPersonBySurname(surname);
     }
     @GetMapping("/verwijder/{id}")
     public void deletePerson(@PathVariable int id) {

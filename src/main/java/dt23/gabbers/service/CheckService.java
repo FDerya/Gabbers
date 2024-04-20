@@ -8,6 +8,9 @@ public class CheckService {
    protected boolean checkPerson (String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
        return (checkUsername(username) && checkFirstName(firstName) && checkPrefix(prefix) && checkSurname(surname) && checkEmail(email) && checkPhoneNumber(phoneNumber));
    }
+   boolean checkParticipant(Participant participant) {
+        return (checkZipCode(participant) && checkHouseNumber(participant) && checkAgeCategory(participant));
+    }
     protected boolean checkUsername(String username) {
         return (username.matches("[a-zA-Z]{45}"));
     }
