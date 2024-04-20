@@ -1,6 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Admin;
+import dt23.gabbers.repository.AdminRepository;
 import dt23.gabbers.repository.JdbcAdminDAO;
 import org.springframework.stereotype.Service;
 
@@ -9,43 +10,48 @@ import java.util.Optional;
 
 @Service
 public class AdminService {
-    JdbcAdminDAO jdbcAdminDAO;
+    AdminRepository adminRepository;
 
-    public AdminService(JdbcAdminDAO jdbcAdminDAO) {
-        this.jdbcAdminDAO = jdbcAdminDAO;
+    public AdminService(AdminRepository adminRepository) {
+        this.adminRepository = adminRepository;
     }
+
     public void addAdmin(Admin admin) {
         if (checkAdmin(admin)) {
-            jdbcAdminDAO.addAdmin(admin);
+           adminRepository.addAdmin(admin);
         }
     }
     public Optional<Admin> findAdminById(int idAdmin){
-     return jdbcAdminDAO.findAdminById(idAdmin);
+     return adminRepository.findAdminById(idAdmin);
     }
     public List<Admin> findAllAdmins(){
-        return jdbcAdminDAO.findAllAdmins();
+        return adminRepository.findAllAdmins();
     }
     public void updateAdmin(Admin admin) {
         if (checkAdmin(admin)) {
-            jdbcAdminDAO.updateAdmin(admin);
+            adminRepository.updateAdmin(admin);
         }
     }
-    public List<Admin> findAdminByUsername(String username){
-     return jdbcAdminDAO.findAdminByUsername(username);
+    public Optional<Admin> findAdminByUsername(String username){
+     return adminRepository.findAdminByUsername(username);
     }
     public void deleteAdmin(Admin admin){
-        jdbcAdminDAO.deleteAdmin(admin);
+        adminRepository.deleteAdmin(admin);
     }
 
     boolean checkAdmin(Admin admin){
-        return (checkEmail(admin)&&checkUsername(admin));
+        return (checkUsername(admin));
     }
-    private boolean checkEmail(Admin admin){
-        return (admin.getEmail().matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
+    private boolean checkEmail(Admin admin) {
+        if (admin.getEmail().matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,3})$")) {
+            System.out.println("perfect");
+            return true;
+        }
+        return false;
 
     }
     private boolean checkUsername(Admin admin) {
-        if (admin.getUsername().matches("[a-zA-Z]{15}")) {
+        if (admin.getUsername().matches("[a-zA-Z]{1,45}")) {
             return (admin.getUsername().length() <= 45);
         }return false;
     }

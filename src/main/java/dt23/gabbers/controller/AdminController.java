@@ -19,11 +19,12 @@ public class AdminController {
         this.adminService = adminService;
     }
     @PutMapping("/update/{id}")
-    ResponseEntity<?> updateAdmin(@PathVariable("id") int id, @RequestBody Admin admin) {
+    ResponseEntity<?> putAdmin( @RequestBody Admin admin, @PathVariable("id") int id) {
         Optional<Admin> part = getAdminById(id);
         if (part.isPresent()) {
             admin.setIdAdmin(id);
             adminService.updateAdmin(admin);
+            return ResponseEntity.ok().body(admin);
         }else{
             adminService.addAdmin(admin);
             URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
@@ -31,7 +32,6 @@ public class AdminController {
             return ResponseEntity.created(uri)
                     .body(admin);
         }
-        return (ResponseEntity<?>) ResponseEntity.notFound();
     }
     @GetMapping("/{id}")
     public Optional<Admin> getAdminById(@PathVariable int id) {
@@ -42,7 +42,7 @@ public class AdminController {
         return adminService.findAllAdmins();
     }
     @GetMapping("/username")
-    public List<Admin> findAdminsByUsername(@PathVariable String username) {
+    public Optional<Admin> findAdminsByUsername(@RequestParam String username) {
         return adminService.findAdminByUsername(username);
     }
     @GetMapping("/verwijder/{id}")

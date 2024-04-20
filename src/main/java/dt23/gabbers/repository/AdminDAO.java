@@ -10,6 +10,6 @@ public interface AdminDAO {
     public Optional<Admin> findAdminById(int idAdmin);
     public List<Admin> findAllAdmins();
     public void updateAdmin(Admin admin);
-    public List<Admin> findAdminByUsername(String username);
+    public Optional<Admin> findAdminByUsername(String username);
     public void deleteAdmin(Admin admin);
 }
