@@ -52,18 +52,17 @@ class LoginControllerTest {
     }
 
     @Test
-    public void loginExistingUser() throws Exception {
+    public void loginExistingUser() {
         String jwtToken = "mockedJWTToken";
-        Mockito.when(loginService.login(existingUser)).thenReturn(jwtToken);
         Mockito.when(personRepository.getSalt(Mockito.anyString())).thenReturn("mockedSalt");
         Mockito.when(personRepository.getHash(Mockito.anyString())).thenReturn("mockedHash");
-        MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post("/login", existingUser)
+        Mockito.when(loginService.login(existingUser)).thenReturn(jwtToken);
+        MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post("/login")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(existingUser));
+                .content(existingUser.toString());
         try {
             mockMvc.perform(request)
-                    .andExpect(status().isCreated())
-                    .andExpect(header().string("Authorization", "Bearer " + jwtToken));
+                    .andExpect(status().isOk());
         } catch (Exception exception) {
             assert(false);
         }

@@ -48,4 +48,8 @@ public class PersonRepository {
     public String getHash(String username) {
         return jdbcPersonDAO.getHash(username);
     }
+
+    public boolean findUsername(String username) {
+        return jdbcPersonDAO.findUsername(username);
+    }
 }

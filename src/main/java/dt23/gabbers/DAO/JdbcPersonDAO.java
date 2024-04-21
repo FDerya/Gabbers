@@ -1,5 +1,6 @@
 package dt23.gabbers.DAO;
 
+import dt23.gabbers.model.Admin;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -47,12 +48,30 @@ public class JdbcPersonDAO implements PersonDAO {
 
     public String getSalt(String username) {
         String sql = "SELECT salt FROM Person WHERE userName = ?";
-        return jdbcTemplate.queryForObject(sql, new Object[]{username}, String.class);
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("salt").trim();
+            } else {
+                return null;
+            }
+        });
     }
 
     public String getHash(String username) {
         String sql = "SELECT hash FROM Person WHERE userName = ?";
-        return jdbcTemplate.queryForObject(sql, new Object[]{username}, String.class);
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("hash").trim();
+            } else {
+                return null;
+            }
+        });
+    }
+
+    public boolean findUsername(String username) {
+        String sql = "Select COUNT(*) from Person where username=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, username);
+        return count > 0;
     }
 
     @Override
