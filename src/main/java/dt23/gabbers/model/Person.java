@@ -1,12 +1,13 @@
 package dt23.gabbers.model;
 
+import dt23.gabbers.service.Utilities.HashHelper;
 import dt23.gabbers.service.Utilities.SaltMaker;
 
 public abstract class Person {
     protected static int idPerson;
     protected String username;
-    protected String hash;
     protected String salt;
+    protected String hash;
     protected String firstName;
     protected String prefix;
 
@@ -14,11 +15,11 @@ public abstract class Person {
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String hash, String salt, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public Person(int idPerson, String username, String hash, String firstName, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
-        this.hash = hash;
-        this.salt = salt;
+        this.salt = new SaltMaker().generateSalt();
+        this.hash = HashHelper.hash(hash, salt);
         this.firstName = firstName;
         this.prefix = prefix;
         this.surname = surname;
@@ -49,16 +50,12 @@ public abstract class Person {
         return hash;
     }
 
-    public void setHash(String hash) {
-        this.hash = hash;
+    public void setHash(String password) {
+        this.hash = HashHelper.hash(password, this.salt);
     }
 
     public String getSalt() {
         return salt;
-    }
-
-    public void setSalt(String salt) {
-        this.salt = salt;
     }
 
     public String getPhoneNumber() {

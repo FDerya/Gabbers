@@ -22,10 +22,11 @@ public class PersonRepository {
     }
 
     public void addParticipant(Participant participant){
-        int id = jdbcPersonDAO.addPerson(participant.getUserName(), participant.getHash(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant);
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
+
     public Optional<Participant> findParticipantById(int participantId){
         return jdbcParticipantDAO.findParticipantById(participantId);
     }

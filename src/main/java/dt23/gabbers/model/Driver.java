@@ -12,7 +12,7 @@ public class Driver extends Person {
                   String email, String phoneNumber, boolean license, boolean availabilityMonday,
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
-        super(idPerson, userName, hash, null, firstName, prefix, surName, email, phoneNumber);
+        super(idPerson, userName, hash, firstName, prefix, surName, email, phoneNumber);
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;

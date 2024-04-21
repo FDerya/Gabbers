@@ -79,7 +79,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         jdbcTemplate.update(sql, paramMap);
     }
     public List<Participant> getParticipantByActivityId(int activityId){
-        String sql = "Select * from Participant Join workshop on id = idPerson where idActivity = ?";
+        String sql = "Select * from Participant p Join Workshop w on p.idPerson = w.idPerson where idActivity = ?";
         return jdbcTemplate.query(sql, participantsRowMapper, activityId);
 }
     private Map<String, Object> mapInsertParameters(Participant participant) {

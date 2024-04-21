@@ -1,10 +1,8 @@
 package dt23.gabbers.DAO;
 
-import dt23.gabbers.model.Admin;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
@@ -94,5 +92,24 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("email", email);
         insertParameters.put("phoneNumber", phoneNumber);
         return insertParameters;
+    }
+    private Map<String, Object> mapInsertParameters(Person person) {
+        Map<String, Object> insertParameters = new HashMap<>();
+        insertParameters.put("username", person.getUserName());
+        insertParameters.put("hash", person.getHash());
+        insertParameters.put("salt", person.getSalt());
+        insertParameters.put("firstName", person.getFirstName());
+        insertParameters.put("prefix", person.getPrefix());
+        insertParameters.put("surname", person.getSurname());
+        insertParameters.put("email", person.getEmail());
+        insertParameters.put("phoneNumber", person.getPhoneNumber());
+        return insertParameters;
+    }
+
+    public int addPerson(Person person) {
+        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person)).intValue();
     }
 }

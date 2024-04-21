@@ -24,6 +24,7 @@ public class RegistrationService {
 
     // TODO
     public String register(Participant participant) {
-        return null;
+        personRepository.addParticipant(participant);
+        return "Gelukt";
     }
 }
