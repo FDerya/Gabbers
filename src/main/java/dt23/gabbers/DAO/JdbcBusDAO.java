@@ -1,4 +1,4 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
@@ -65,6 +65,7 @@ public class JdbcBusDAO implements BusDAO {
         return jdbcTemplate.query(sql, new BusRowMapper(), idPerson);
 
     }
+
 
     private Map<String, Object> mapInsertParameters(Bus bus) {
         Map<String, Object> insertParameters = new HashMap<>();

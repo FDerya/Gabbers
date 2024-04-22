@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/bus")
-    public class BusController {
+public class BusController {
     private final BusService busService;
 
     @Autowired
@@ -30,17 +30,15 @@ import java.util.Optional;
     public Bus getBusByNumberPlate(@PathVariable String numberPlateBus) {
         return busService.findBusById(numberPlateBus).orElse(null);
     }
+
     @GetMapping("/{numberPlateBus}/chauffeur")
-    public List<Driver> getDriverPerBus(@PathVariable("numberPlateBus")String numberPlateBus)
-            {
+    public Optional<Driver> getDriverPerBus(@PathVariable("numberPlateBus") String numberPlateBus) {
         Optional<Bus> result = busService.findBusById(numberPlateBus);
-        if(result.isEmpty()){
+        if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Geen gevonden");
-
-        }else{
-            return busService.findDriverPerBus(result.get());
+        } else {
+            return busService.findDriverById(result.get());
         }
-
     }
 
     @GetMapping("/all")
@@ -60,5 +58,3 @@ import java.util.Optional;
 
 
 }
-
-

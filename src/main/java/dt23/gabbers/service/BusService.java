@@ -3,7 +3,7 @@ package dt23.gabbers.service;
 import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.repository.BusRepository;
-import dt23.gabbers.repository.JdbcBusDAO;
+import dt23.gabbers.DAO.JdbcBusDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -44,11 +44,11 @@ public class BusService {
     }
 
     public List<Bus > findBusPerDriver (Driver driver){
-        return busRepository.getBusPerDriver(driver);
+        return busRepository.getBusPerDriver(driver.getIdPerson());
     }
 
-    public List<Driver> findDriverPerBus(Bus bus) {
-        return busRepository.getDriverPerBus(bus);
+    public Optional<Driver> findDriverById(Bus bus) {
+        return busRepository.findDriverById(bus.getDriver().getIdPerson());
     }
 
 }
