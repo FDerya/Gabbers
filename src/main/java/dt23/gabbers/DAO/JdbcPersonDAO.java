@@ -1,4 +1,4 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +40,7 @@ public class JdbcPersonDAO implements PersonDAO {
     public void updatePerson(int id, String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
         jdbcTemplate.update(sql, userName, password, firstName, prefix, surname, email, phoneNumber, id);
+
 
     }
 

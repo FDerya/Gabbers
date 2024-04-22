@@ -23,15 +23,16 @@ INSERT INTO Driver VALUES           (200, 1, 1, 1, 0, 0, 1),
                                     (203, 1, 1, 0, 1, 1, 1),
                                     (204, 1, 1, 1, 1, 0, 1);
 
-INSERT INTO Participant VALUES   	(101, '7325TB', '1143', 'senioren'),
-                                    (102, '3066BD', '14', 'onderbouw'),
-                                    (103, '1625ET', '25a', 'bovenbouw'),
-                                    (104, '3555FT', '48f', 'senioren'),
-                                    (105, '1600DK', '16', 'onderbouw');
+INSERT INTO Participant VALUES    (101, '7325TB', '1143', 'senioren'),
+                                  (102, '3066BD', '14', 'onderbouw'),
+                                  (103, '1625ET', '25a', 'bovenbouw'),
+                                  (104, '3555FT', '48f', 'senioren'),
+                                  (105, '1600DK', '16', 'onderbouw');
+
 
 INSERT INTO Bus VALUES              ('12-PLO-45', 200, 12),
                                     ('12-RTY-21', 201, 24),
-                                    ('13-DRT-45', 202,12),
+                                    ('13-DRT-45', 202, 12),
                                     ('13-FTH-22', 203, 24),
                                     ('13-JKG-45', 204, 12);
 

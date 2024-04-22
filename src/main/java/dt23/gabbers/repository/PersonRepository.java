@@ -1,23 +1,28 @@
 package dt23.gabbers.repository;
 
+import dt23.gabbers.DAO.JdbcDriverDAO;
+import dt23.gabbers.DAO.JdbcParticipantDAO;
+import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.model.Person;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class ParticipantRepository {
+public class PersonRepository {
      JdbcParticipantDAO jdbcParticipantDAO;
      JdbcPersonDAO jdbcPersonDAO;
+     JdbcDriverDAO jdbcDriverDAO;
 
-    public ParticipantRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO) {
+    public PersonRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO, JdbcDriverDAO jdbcDriverDAO) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
         this.jdbcPersonDAO = jdbcPersonDAO;
+        this.jdbcDriverDAO = jdbcDriverDAO;
     }
+
     public void addParticipant(Participant participant){
-        int id = jdbcPersonDAO.addPerson(participant.getUserName(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
@@ -25,7 +30,7 @@ public class ParticipantRepository {
         return jdbcParticipantDAO.findParticipantById(participantId);
     }
     public void updateParticipant(Participant participant){
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUserName(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurName(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getPassword(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
     public List<Participant> findParticipantBySurname(String surname) {
