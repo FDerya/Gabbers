@@ -3,6 +3,8 @@ package dt23.gabbers.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dt23.gabbers.model.LoginDTO;
 import dt23.gabbers.repository.PersonRepository;
+import dt23.gabbers.service.HashService;
+import dt23.gabbers.service.JwtTokenService;
 import dt23.gabbers.service.LoginService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,6 +35,10 @@ class LoginControllerTest {
     private LoginService loginService;
     @MockBean
     private PersonRepository personRepository;
+    @MockBean
+    private JwtTokenService jwtTokenService;
+    @MockBean
+    private HashService hashService;
 
     @Autowired
     private ObjectMapper objectMapper;

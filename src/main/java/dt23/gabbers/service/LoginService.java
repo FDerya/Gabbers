@@ -32,7 +32,6 @@ public class LoginService {
             if (existingHash == null || !existingHash.equals(hashedPassword)) {
                 return null;
             }
-
             return jwtTokenService.generateToken(username);
         }
         return null;

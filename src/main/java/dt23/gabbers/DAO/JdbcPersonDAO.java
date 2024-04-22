@@ -21,9 +21,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(userName, password, firstName, prefix, surname, email, phoneNumber)).intValue();
+        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
     }
 
     @Override
@@ -37,15 +37,15 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public void updatePerson(int id, String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        String sql = "UPDATE Person SET userName = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, userName, password, firstName, prefix, surname, email, phoneNumber, id);
+    public void updatePerson(int id, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        String sql = "UPDATE Person SET username = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, username, password, firstName, prefix, surname, email, phoneNumber, id);
 
 
     }
 
     public String getSalt(String username) {
-        String sql = "SELECT salt FROM Person WHERE userName = ?";
+        String sql = "SELECT salt FROM Person WHERE username = ?";
         return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
             if (rs.next()) {
                 return rs.getString("salt").trim();
@@ -56,7 +56,7 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     public String getHash(String username) {
-        String sql = "SELECT hash FROM Person WHERE userName = ?";
+        String sql = "SELECT hash FROM Person WHERE username = ?";
         return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
             if (rs.next()) {
                 return rs.getString("hash").trim();
@@ -82,9 +82,9 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    private Map<String, Object> mapInsertParameters(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", userName);
+        insertParameters.put("username", username);
         insertParameters.put("password", password);
         insertParameters.put("firstName", firstName);
         insertParameters.put("prefix", prefix);
@@ -95,7 +95,7 @@ public class JdbcPersonDAO implements PersonDAO {
     }
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", person.getUserName());
+        insertParameters.put("username", person.getUsername());
         insertParameters.put("hash", person.getHash());
         insertParameters.put("salt", person.getSalt());
         insertParameters.put("firstName", person.getFirstName());

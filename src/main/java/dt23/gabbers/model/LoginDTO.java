@@ -27,9 +27,8 @@ public class LoginDTO {
 
     @Override
     public String toString() {
-        return "{" +
-                "'username':'" + username + '\'' +
-                ", 'password':'" + password + '\'' +
+        return "LoginDTO{" +
+                "username='" + username + '\'' +
                 '}';
     }
 }
