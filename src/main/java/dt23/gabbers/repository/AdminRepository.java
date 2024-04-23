@@ -44,4 +44,8 @@ public class AdminRepository {
     public boolean findUsername(String username) {
         return jdbcAdminDAO.findUsername(username);
     }
+
+    public boolean findEmail(String email) {
+        return jdbcAdminDAO.findEmail(email);
+    }
 }

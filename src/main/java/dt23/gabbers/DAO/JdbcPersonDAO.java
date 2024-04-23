@@ -2,11 +2,13 @@ package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import javax.xml.crypto.Data;
 import java.util.*;
 
 @Repository
@@ -72,6 +74,12 @@ public class JdbcPersonDAO implements PersonDAO {
         return count > 0;
     }
 
+    public boolean findEmail(String email) {
+        String sql = "Select COUNT(*) from Person where email=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, email);
+        return count > 0;
+    }
+
     @Override
     public List<Person> findPersonBySurname(String surname) {
         return null;
@@ -108,8 +116,12 @@ public class JdbcPersonDAO implements PersonDAO {
 
     public int addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person")
-                .usingGeneratedKeyColumns("idPerson")
-                .executeAndReturnKey(mapInsertParameters(person)).intValue();
+        try {
+            return simpleJdbcInsert.withTableName("Person")
+                    .usingGeneratedKeyColumns("idPerson")
+                    .executeAndReturnKey(mapInsertParameters(person)).intValue();
+        } catch (DataAccessException e) {
+            throw new RuntimeException("Fout bij het toevoegen van een persoon: " + e.getMessage());
+        }
     }
 }
