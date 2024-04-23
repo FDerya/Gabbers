@@ -11,13 +11,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class RegistrationService {
     public final static String ERROR_REGISTRATING = "Er is iets mis gegaan tijdens het registreren";
-    private HashService hashService;
     private PersonRepository personRepository;
     private AdminRepository adminRepository;
 
     @Autowired
-    public RegistrationService(HashService hashService, PersonRepository personRepository, AdminRepository adminRepository) {
-        this.hashService = hashService;
+    public RegistrationService(PersonRepository personRepository, AdminRepository adminRepository) {
         this.personRepository = personRepository;
         this.adminRepository = adminRepository;
     }
