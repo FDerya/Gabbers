@@ -5,7 +5,6 @@ import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -29,14 +28,11 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void saveBus(Bus bus) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
-                .withTableName("Bus")
-                .usingGeneratedKeyColumns("numberPlateBus");
-        String newNumberPlateBus = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(bus)).toString();
-        bus.setNumberPlateBus(newNumberPlateBus);
-    }
+            String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
+            jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity());
+        }
 
-    @Override
+        @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
         List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);

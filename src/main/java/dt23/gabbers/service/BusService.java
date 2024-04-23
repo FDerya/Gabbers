@@ -22,24 +22,24 @@ public class BusService {
     }
 
     public void saveBus(Bus bus) {
-        jdbcBusDAO.saveBus(bus);
+        busRepository.saveBus(bus);
 
     }
 
     public Optional<Bus> findBusById(String numberPlateBus) {
-        return jdbcBusDAO.findBusById(numberPlateBus);
+        return busRepository.findBusById(numberPlateBus);
     }
 
     public List<Bus> findAllBuses() {
-        return jdbcBusDAO.findAllBuses();
+        return busRepository.findAllBuses();
     }
 
     public void updateBus(Bus bus) {
-        jdbcBusDAO.updateBus(bus);
+        busRepository.updateBus(bus);
     }
 
     public void deleteBus(String numberPlateBus) {
-        jdbcBusDAO.deleteBus(numberPlateBus);
+        busRepository.deleteBus(numberPlateBus);
 
     }
 
