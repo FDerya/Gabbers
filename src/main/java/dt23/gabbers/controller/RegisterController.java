@@ -24,27 +24,14 @@ public class RegisterController {
         this.registrationService = registrationService;
     }
 
-    @PostMapping("/chauffeur")
-    ResponseEntity<?> register(@RequestBody Driver driver) {
+    @PostMapping()
+    ResponseEntity<?> register(@RequestBody Person person) {
         // Checken of person wel goed ingevuld is -> moet via checkservice methode die nog gemaakt moet worden.
         String notRegistered = RegistrationService.ERROR_REGISTRATING;
-        String result = registrationService.register(driver);
+        String result = registrationService.register(person);
         if (!result.contains(notRegistered)) {
-            URI uri = URI.create(String.format("http://localhost:8080/login/%d", driver.getIdPerson()));
-            return ResponseEntity.created(uri).body(driver);
-        } else {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
-        }
-    }
-
-    @PostMapping("/deelnemer")
-    ResponseEntity<?> registerParticipant(@RequestBody Participant participant) {
-        // Checken of person wel goed ingevuld is -> moet via checkservice methode die nog gemaakt moet worden.
-        String notRegistered = RegistrationService.ERROR_REGISTRATING;
-        String result = registrationService.register(participant);
-        if (!result.contains(notRegistered)) {
-            URI uri = URI.create(String.format("http://localhost:8080/login/%d", participant.getIdPerson()));
-            return ResponseEntity.created(uri).body(participant);
+            URI uri = URI.create(String.format("http://localhost:8080/login/%d", person.getIdPerson()));
+            return ResponseEntity.created(uri).body(person);
         } else {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
         }

@@ -2,7 +2,15 @@ package dt23.gabbers.model;
 
 import dt23.gabbers.service.Utilities.HashHelper;
 import dt23.gabbers.service.Utilities.SaltMaker;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
 
+@JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Driver.class, name = "chauffeur"),
+        @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
+})
 public abstract class Person {
     protected static int idPerson;
     protected String username;
