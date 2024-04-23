@@ -34,12 +34,18 @@ public class JdbcAdminDAO implements AdminDAO {
     public Optional<Admin> findAdminById(int idAdmin) {
         String sql = "Select * from Admin where idAdmin = ?;";
         List<Admin> resultList =
-                jdbcTemplate.query(sql, new JdbcAdminDAO.AdminRowMapper(), idAdmin);
+                jdbcTemplate.query(sql, new AdminRowMapper(), idAdmin);
         if (resultList.size() == 0) {
             return Optional.empty();
         } else {
             return Optional.of(resultList.get(0));
         }
+    }
+
+    public boolean findUsername(String username) {
+        String sql = "Select * from Admin where username=?;";
+        List<Admin> resultList = jdbcTemplate.query(sql, new AdminRowMapper(), username);
+        return !resultList.isEmpty();
     }
 
     public List<Admin> findAllAdmins() {
@@ -66,6 +72,28 @@ public class JdbcAdminDAO implements AdminDAO {
         }
     }
 
+    public String getSalt(String username) {
+        String sql = "SELECT salt FROM Admin WHERE userName = ?";
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("salt").trim();
+            } else {
+                return null;
+            }
+        });
+    }
+
+    public String getHash(String username) {
+        String sql = "SELECT hash FROM Admin WHERE userName = ?";
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("hash").trim();
+            } else {
+                return null;
+            }
+        });
+    }
+
     public void deleteAdmin(Admin admin) {
         String sql = "DELETE FROM Gabbers.Admin WHERE idAdmin = ?;";
         jdbcTemplate.update(sql, admin.getIdAdmin());
@@ -84,7 +112,7 @@ public class JdbcAdminDAO implements AdminDAO {
             return new Admin(resultSet.getInt("idAdmin"),
                     resultSet.getString("email"),
                     resultSet.getString("username"),
-                    resultSet.getString("password"));
+                    resultSet.getString("hash"));
         }
     }
 }

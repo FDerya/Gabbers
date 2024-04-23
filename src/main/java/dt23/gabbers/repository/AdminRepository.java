@@ -2,6 +2,7 @@ package dt23.gabbers.repository;
 
 import dt23.gabbers.DAO.JdbcAdminDAO;
 import dt23.gabbers.model.Admin;
+import org.apache.juli.logging.Log;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -30,5 +31,17 @@ public class AdminRepository {
     }
     public void deleteAdmin(Admin admin){
         jdbcAdminDAO.deleteAdmin(admin);
+    }
+
+    public String getSalt(String username){
+        return jdbcAdminDAO.getSalt(username);
+    }
+
+    public String getHash(String username) {
+        return jdbcAdminDAO.getHash(username);
+    }
+
+    public boolean findUsername(String username) {
+        return jdbcAdminDAO.findUsername(username);
     }
 }
