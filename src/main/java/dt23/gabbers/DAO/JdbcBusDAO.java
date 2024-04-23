@@ -1,4 +1,4 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
 
 import dt23.gabbers.model.Bus;

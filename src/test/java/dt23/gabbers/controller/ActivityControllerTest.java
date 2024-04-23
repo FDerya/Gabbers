@@ -83,7 +83,7 @@ class ActivityControllerTest {
         List<Activity> activityList = new ArrayList<>();
         activityList.add(nonExistingActivity);
         activityList.add(existingActivity);
-        Mockito.when(activityService.findAllActivies()).thenReturn(activityList);
+        Mockito.when(activityService.findAllActivities()).thenReturn(activityList);
         MockHttpServletRequestBuilder request = MockMvcRequestBuilders.get("/activiteit");
         try {
             mockMvc.perform(request)

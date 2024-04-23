@@ -2,7 +2,8 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.repository.JdbcActivityDAO;
+import dt23.gabbers.DAO.JdbcActivityDAO;
+import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -56,3 +57,4 @@ public class ActivityService {
         return workshopRepository.getParticipantsInActivity(activity);
     }
 }
+
