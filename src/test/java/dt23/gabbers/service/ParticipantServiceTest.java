@@ -1,7 +1,9 @@
 package dt23.gabbers.service;
 
+import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
+import dt23.gabbers.repository.ConversationRepository;
 import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
@@ -16,8 +18,10 @@ class ParticipantServiceTest {
     private JdbcParticipantDAO participantDAO = Mockito.mock(JdbcParticipantDAO.class);
     private PersonRepository personRepository = Mockito.mock(PersonRepository.class);
     private WorkshopRepository workshopRepository = Mockito.mock(WorkshopRepository.class);
+    private ConversationRepository conversationRepository;
 
-    private ParticipantService participantService = new ParticipantService(participantDAO, personRepository, workshopRepository);
+
+    private PersonService personService = new PersonService(personRepository, workshopRepository, conversationRepository);
     @Test
     void addParticipant() {
         Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);
@@ -33,8 +37,8 @@ class ParticipantServiceTest {
         int id = 31;
         Participant p = new Participant(31, "Tom", "xxx", "Tom", "van", "Beek", "tom@beek.nl", "0612345678", "7241EA", "2", "senioren", null);
         Optional <Participant> expected2 = Optional.of(p);
-        Mockito.when(participantService.findParticipantById(id)).thenReturn(Optional.of(p));
-        Optional<Participant> actual2 = participantService.findParticipantById(id);
+        Mockito.when(personService.findParticipantById(id)).thenReturn(Optional.of(p));
+        Optional<Participant> actual2 = personService.findParticipantById(id);
         assertEquals(expected2, actual2);
     }
     @Test
@@ -45,7 +49,7 @@ class ParticipantServiceTest {
         expected3.add(p3);
         Mockito.when(personRepository.findParticipantBySurname(surname)).thenReturn(expected3);
 
-        List<Participant> actual3 = participantService.findParticipantBySurname(surname);
+        List<Participant> actual3 = personService.findParticipantBySurname(surname);
 
         assertEquals(expected3, actual3);
 

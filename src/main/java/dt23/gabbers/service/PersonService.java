@@ -1,7 +1,12 @@
 package dt23.gabbers.service;
 
+import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import dt23.gabbers.DAO.JdbcPersonDAO;
+import dt23.gabbers.repository.ConversationRepository;
+import dt23.gabbers.repository.PersonRepository;
+import dt23.gabbers.repository.WorkshopRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -9,74 +14,68 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PersonService {
-    private final JdbcPersonDAO jdbcpersonDAO;
+public class PersonService extends CheckService {
+    private PersonRepository personRepository;
+    private WorkshopRepository workshopRepository;
+    private ConversationRepository conversationRepository;
 
-    @Autowired
-    public PersonService(JdbcPersonDAO jdbcpersonDAO) {
-        this.jdbcpersonDAO = jdbcpersonDAO;
+    public PersonService(PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository) {
+      this.personRepository = personRepository;
+        this.workshopRepository = workshopRepository;
+        this.conversationRepository = conversationRepository;
     }
 
-    public void addPerson(String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
-            jdbcpersonDAO.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
+            personRepository.addPerson(username, firstName, prefix, surname, email, phoneNumber);
+        }
+    }
+    public void addParticipant(Participant participant) {
+        if (checkParticipant(participant)) {
+            personRepository.addParticipant(participant);
         }
     }
 
-    public void updatePerson(int id,String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkUsername(userName)&&checkFirstName(firstName)&&checkPrefix(prefix)&&checkSurname(surname)&&checkEmail(email)&&checkPhoneNumber(phoneNumber)){
-            jdbcpersonDAO.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(int id,String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
+            personRepository.updatePerson(id, username, firstName, prefix, surname, email, phoneNumber);
         }
     }
-
+    public void updateParticipant(Participant participant) {
+        if (checkParticipant(participant)) {
+            personRepository.updateParticipant(participant);;
+        }
+    }
     public Optional<Person> getPersonById(int idPerson) {
-        return jdbcpersonDAO.findPersonById(idPerson);
+        return personRepository.getPersonById(idPerson);
+    }
+
+    public Optional<Participant> findParticipantById(int participantId) {
+        return personRepository.findParticipantById(participantId);
     }
 
     public List<Person> getAllPersons() {
-        return jdbcpersonDAO.findAllPersons();
+        return personRepository.getAllPersons();
     }
-
-    public List<Person> getPersonBySurName(String surName) {
-        return jdbcpersonDAO.findPersonBySurname(surName);
+    public List<Participant> findAllParticipants() {
+        return personRepository.findAllParticipants();
     }
-
+    public List<Person> getPersonBySurname(String surName) {
+        return personRepository.getPersonBySurname(surName);
+    }
+    public List<Participant> findParticipantBySurname(String surname) {
+        return personRepository.findParticipantBySurname(surname);
+    }
     public void deletePerson(int idPerson) {
-        jdbcpersonDAO.deletePerson(idPerson);
+        personRepository.deletePerson(idPerson);
+    }
+    public void deleteParticipant(Participant participant) {
+        personRepository.deleteParticipant(participant);
+    }
+    public List<Participant> findParticipantsPerActivity(Activity activity) {
+        return workshopRepository.getParticipantsInActivity(activity);
     }
 
 
-    private boolean checkUsername(String username) {
-        return (username.matches("[a-zA-Z]{15}"));
-    }
 
-
-
-    private boolean checkFirstName(String firstName) {
-        if (firstName.matches("[a-zA-Z]*")) {
-            return (firstName.length() <= 45);
-      }
-        return false;
-    }
-
-    private boolean checkPrefix(String prefix) {
-        if (prefix.matches("[a-zA-Z]*")) {
-            return (prefix.length() <= 10);
-        }
-        return false;
-    }
-
-
-    private boolean checkSurname(String surname) {
-        if (surname.matches("[a-zA-Z]*")) {
-            return (surname.length() <= 45);
-       }
-        return false;
-    }
-    private boolean checkEmail(String email){
-        return (email.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,})$"));
-    }
-    private boolean checkPhoneNumber(String phoneNumber){
-        return (phoneNumber.matches("[0]\\d{9}"+"|^(\\\\+\\\\d{1,3}\\d{9})"));
-    }
 }

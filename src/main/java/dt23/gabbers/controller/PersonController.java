@@ -21,12 +21,12 @@ public class PersonController {
 
     @PostMapping("/nieuw")
     public void addPerson(@RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        personService.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
+        personService.addPerson(userName, firstName, prefix, surname, email, phoneNumber);
     }
 
     @PutMapping("/update/{id}")
-    public void updatePerson(@PathVariable int id, @RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        personService.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(@PathVariable int id, @RequestBody String userName, String firstName, String prefix, String surname, String email, String phoneNumber) {
+        personService.updatePerson(id, userName, firstName, prefix, surname, email, phoneNumber);
     }
 
     @GetMapping("/{id}")
@@ -41,7 +41,7 @@ public class PersonController {
 
     @GetMapping("/achternaam/{surname}")
     public List<Person> getPersonBySurName(@PathVariable String surname) {
-        return personService.getPersonBySurName(surname);
+        return personService.getPersonBySurname(surname);
     }
     @GetMapping("/verwijder/{id}")
     public void deletePerson(@PathVariable int id) {
