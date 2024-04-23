@@ -20,11 +20,6 @@ public class JdbcPersonDAO implements PersonDAO {
         this.dataSource = dataSource;
     }
 
-    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
-    }
-
     @Override
     public Optional<Person> findPersonById(int participantId) {
             return null;
@@ -35,12 +30,9 @@ public class JdbcPersonDAO implements PersonDAO {
         return null;
     }
 
-    @Override
-    public void updatePerson(int id, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        String sql = "UPDATE Person SET username = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, username, password, firstName, prefix, surname, email, phoneNumber, id);
-
-
+    public void updatePerson(Person person) {
+        String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getUsername(), person.getFirstName(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
     }
 
     public String getSalt(String username) {
