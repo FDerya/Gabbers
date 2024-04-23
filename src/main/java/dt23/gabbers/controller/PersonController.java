@@ -19,11 +19,6 @@ public class PersonController {
         this.personService = personService;
     }
 
-    @PostMapping("/nieuw")
-    public void addPerson(@RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        personService.addPerson(userName, firstName, prefix, surname, email, phoneNumber);
-    }
-
     @PutMapping("/update/{id}")
     public void updatePerson(@PathVariable int id, @RequestBody String userName, String firstName, String prefix, String surname, String email, String phoneNumber) {
         personService.updatePerson(id, userName, firstName, prefix, surname, email, phoneNumber);

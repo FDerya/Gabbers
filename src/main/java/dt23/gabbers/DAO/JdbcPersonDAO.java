@@ -20,7 +20,6 @@ public class JdbcPersonDAO implements PersonDAO {
         this.dataSource = dataSource;
     }
 
-    @Override
     public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();

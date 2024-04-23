@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PersonDAO {
-    public int addPerson(String userName, String firstName, String prefix, String surname, String email, String phoneNumber);
+    public int addPerson(Person person);
     public Optional<Person> findPersonById(int personId);
     public List<Person> findAllPersons();
     public void updatePerson(int id, String userName, String firstName, String prefix, String surname, String email, String phoneNumber);
