@@ -69,6 +69,11 @@ public class JdbcDriverDAO implements DriverDAO {
         String sql = "DELETE FROM Driver WHERE idPerson = ?";
         jdbcTemplate.update(sql, idDriver);
     }
+    public Optional<Driver> findDriverById(int idDriver) {
+        String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d.idPerson = ?";
+        List<Driver> drivers = jdbcTemplate.query(sql, new Object[]{idDriver}, driverRowMapper);
+        return drivers.isEmpty() ? Optional.empty() : Optional.of(drivers.get(0));
+    }
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
         int idDriver = rs.getInt("idDriver");
