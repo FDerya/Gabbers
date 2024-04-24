@@ -20,6 +20,7 @@ public class JdbcPersonDAO implements PersonDAO {
         this.dataSource = dataSource;
     }
 
+
     @Override
     public Optional<Person> findPersonById(int participantId) {
         return null;
