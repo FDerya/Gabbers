@@ -78,17 +78,14 @@ public class AdminController {
                 personService.addDriver(driver);
                 String responseMessage = "Je hebt een nieuwe driver aangemaakt: " + driver.getSurname();
                 URI driverUri = getDriverOrParticipantUri(request, driver.getIdPerson());
-                // logger.info("New driver added: {}", driver);
                 return ResponseEntity.created(driverUri).body(responseMessage);
             } else {
                 personService.updateDriver(driver);
                 String responseMessage = "Je hebt de driver bijgewerkt met ID: " + driver.getIdPerson();
                 URI driverUri = getDriverOrParticipantUri(request, driver.getIdPerson());
-                // logger.info("Driver updated: {}", driver);
                 return ResponseEntity.ok().body(responseMessage);
             }
         } catch (Exception e) {
-            // logger.error("Error occurred while processing driver request", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
