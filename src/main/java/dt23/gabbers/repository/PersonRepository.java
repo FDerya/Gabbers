@@ -23,13 +23,11 @@ public class PersonRepository {
     }
 
     public void addParticipant(Participant participant){
-        int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant);
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
-    public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-            jdbcPersonDAO.addPerson(username, firstName, prefix, surname, email, phoneNumber);
-    }
+
     public Optional<Participant> findParticipantById(int participantId){
         return jdbcParticipantDAO.findParticipantById(participantId);
     }
@@ -38,7 +36,7 @@ public class PersonRepository {
     }
 
     public void updateParticipant(Participant participant){
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getHash(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
     public void updatePerson(int id,String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
@@ -66,5 +64,17 @@ public class PersonRepository {
     public void deleteParticipant(Participant participant){
         jdbcParticipantDAO.deleteParticipant(participant);
         jdbcPersonDAO.deletePerson(participant.getIdPerson());
+    }
+
+    public String getSalt(String username){
+        return jdbcPersonDAO.getSalt(username);
+    }
+
+    public String getHash(String username) {
+        return jdbcPersonDAO.getHash(username);
+    }
+
+    public boolean findUsername(String username) {
+        return jdbcPersonDAO.findUsername(username);
     }
 }

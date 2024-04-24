@@ -8,11 +8,11 @@ public class Driver extends Person {
     private boolean availabilityThursday;
     private boolean availabilityFriday;
 
-    public Driver(int idPerson, String userName, String password, String firstName, String prefix, String surName,
+    public Driver(int idPerson, String username, String hash, String firstName, String prefix, String surName,
                   String email, String phoneNumber, boolean license, boolean availabilityMonday,
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
-        super(idPerson, userName, password, firstName, prefix, surName, email, phoneNumber);
+        super(idPerson, username, hash, firstName, prefix, surName, email, phoneNumber);
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;
