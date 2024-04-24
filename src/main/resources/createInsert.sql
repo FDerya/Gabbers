@@ -29,7 +29,7 @@ CREATE TABLE `Person` (
                           `username` varchar(45) NOT NULL,
                           `hash` varchar(255) NOT NULL,
                           `salt` varchar(255) NOT NULL,
-                          `firstName` varchar(45) NOT NULL,
+                          `firstname` varchar(45) NOT NULL,
                           `prefix` varchar(10) DEFAULT NULL,
                           `surname` varchar(45) NOT NULL,
                           `email` varchar(45) NOT NULL,
@@ -47,7 +47,7 @@ CREATE TABLE `Person` (
 DROP TABLE IF EXISTS `Driver`;
 CREATE TABLE `Driver` (
                           `idPerson` int NOT NULL,
-                          `licence` tinyint NOT NULL,
+                          license tinyint NOT NULL,
                           `availabilityMonday` tinyint NOT NULL,
                           `availabilityTuesday` tinyint NOT NULL,
                           `availabilityWednesday` tinyint NOT NULL,

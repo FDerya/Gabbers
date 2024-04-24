@@ -1,9 +1,13 @@
 package dt23.gabbers.controller;
 
+import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
+import dt23.gabbers.service.BusService;
 import dt23.gabbers.service.DriverService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,10 +17,12 @@ import java.util.Optional;
 public class DriverController {
 
     private final DriverService driverService;
+    private BusService busService;
 
     @Autowired
     public DriverController(DriverService driverService) {
         this.driverService = driverService;
+        this.busService = busService;
     }
 
     @PostMapping("/toevoegen")
@@ -32,6 +38,17 @@ public class DriverController {
     @GetMapping("/{idChauffeur}")
     public Optional<Driver> getDriverById(@PathVariable int idChauffeur) {
         return driverService.getDriverById(idChauffeur);
+    }
+    @GetMapping("/{idChauffeur}/bus")
+    public List<Bus>getBusPerDriver(@PathVariable int id ){
+        Optional<Driver> result = getDriverById(id);
+        if (result.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Geen gevonden");
+
+        }else{
+            return busService.findBusPerDriver(result.get());
+        }
+
     }
 
     @GetMapping("/allemaal")

@@ -28,11 +28,11 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void saveBus(Bus bus) {
-        String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity());
-    }
+            String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
+            jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity());
+        }
 
-    @Override
+        @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
         List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);

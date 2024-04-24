@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-
 @Repository
 public class JdbcDriverDAO implements DriverDAO {
 
@@ -63,17 +62,17 @@ public class JdbcDriverDAO implements DriverDAO {
         return jdbcTemplate.query(sql, new Object[]{availability, availability, availability, availability,
                         availability}, driverRowMapper);
     }
-
-    @Override
-    public void deleteDriver(int idDriver) {
-        String sql = "DELETE FROM Driver WHERE idPerson = ?";
-        jdbcTemplate.update(sql, idDriver);
-    }
     public Optional<Driver> findDriverById(int idDriver) {
         String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d.idPerson = ?";
         List<Driver> drivers = jdbcTemplate.query(sql, new Object[]{idDriver}, driverRowMapper);
         return drivers.isEmpty() ? Optional.empty() : Optional.of(drivers.get(0));
     }
+    @Override
+    public void deleteDriver(int idDriver) {
+        String sql = "DELETE FROM Driver WHERE idPerson = ?";
+        jdbcTemplate.update(sql, idDriver);
+    }
+
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
         int idDriver = rs.getInt("idDriver");
@@ -96,4 +95,7 @@ public class JdbcDriverDAO implements DriverDAO {
                 license, availabilityMonday, availabilityTuesday, availabilityWednesday, availabilityThursday,
                 availabilityFriday);
     };
+
+
+
 }

@@ -12,9 +12,12 @@ import java.util.Optional;
 public class DriverService {
     private final DriverDAO driverDAO;
 
+
     @Autowired
     public DriverService(DriverDAO driverDAO) {
         this.driverDAO = driverDAO;
+
+
     }
 
     public void addDriver(Driver driver) { driverDAO.addDriver(driver); }
@@ -34,7 +37,6 @@ public class DriverService {
     public List<Driver> getDriverByAvailability(boolean availability) {
         return driverDAO.getDriverByAvailability(availability);
     }
-
     public void deleteDriver(int idDriver) { driverDAO.deleteDriver(idDriver); }
 
 }

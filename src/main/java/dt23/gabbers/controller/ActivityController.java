@@ -74,6 +74,7 @@ public class ActivityController {
     }
 
     @GetMapping("/search")
+
     public List<Activity> getAllByZipcode(@RequestParam("pc") String zipcode) {
         List<Activity> result = activityService.findActivityByZipcode(zipcode);
         if (result.isEmpty()) {
