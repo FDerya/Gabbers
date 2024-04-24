@@ -2,8 +2,8 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.DAO.JdbcActivityDAO;
-import dt23.gabbers.DAO.JdbcParticipantDAO;
+import dt23.gabbers.repository.JdbcActivityDAO;
+import dt23.gabbers.repository.JdbcParticipantDAO;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

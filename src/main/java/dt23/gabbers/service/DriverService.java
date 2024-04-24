@@ -1,7 +1,7 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Driver;
-import dt23.gabbers.DAO.DriverDAO;
+import dt23.gabbers.repository.DriverDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +12,12 @@ import java.util.Optional;
 public class DriverService {
     private final DriverDAO driverDAO;
 
+
     @Autowired
     public DriverService(DriverDAO driverDAO) {
         this.driverDAO = driverDAO;
+
+
     }
 
     public void addDriver(Driver driver) { driverDAO.addDriver(driver); }
@@ -34,7 +37,6 @@ public class DriverService {
     public List<Driver> getDriverByAvailability(boolean availability) {
         return driverDAO.getDriverByAvailability(availability);
     }
-
     public void deleteDriver(int idDriver) { driverDAO.deleteDriver(idDriver); }
 
 }

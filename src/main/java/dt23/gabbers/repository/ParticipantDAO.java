@@ -1,4 +1,4 @@
-package dt23.gabbers.DAO;
+package dt23.gabbers.repository;
 
 import dt23.gabbers.model.Participant;
 
