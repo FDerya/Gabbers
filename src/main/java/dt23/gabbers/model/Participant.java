@@ -1,5 +1,7 @@
 package dt23.gabbers.model;
 
+import dt23.gabbers.service.Utilities.SaltMaker;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,8 +11,8 @@ public class Participant extends Person {
     private String ageCategory;
     public List<Activity> activityList = new ArrayList<>();
 
-    public Participant(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
-        super(idPerson, username, password, firstName, prefix, surname, email, phoneNumber);
+    public Participant(int idPerson, String username, String hash, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
+        super(idPerson, username, hash, firstName, prefix, surname, email, phoneNumber);
         this.zipCode = zipCode;
         this.houseNumber = houseNumber;
         this.ageCategory = ageCategory;

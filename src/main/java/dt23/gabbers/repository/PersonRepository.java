@@ -18,7 +18,6 @@ public class PersonRepository {
     JdbcPersonDAO jdbcPersonDAO;
     JdbcDriverDAO jdbcDriverDAO;
 
-    @Autowired
     public PersonRepository(JdbcParticipantDAO jdbcParticipantDAO, JdbcPersonDAO jdbcPersonDAO, JdbcDriverDAO jdbcDriverDAO) {
         this.jdbcParticipantDAO = jdbcParticipantDAO;
         this.jdbcPersonDAO = jdbcPersonDAO;
@@ -26,13 +25,9 @@ public class PersonRepository {
     }
 
     public void addParticipant(Participant participant) {
-        int id = jdbcPersonDAO.addPerson(participant.getUsername(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        int id = jdbcPersonDAO.addPerson(participant);
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
-    }
-
-    public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        jdbcPersonDAO.addPerson(username, firstName, prefix, surname, email, phoneNumber);
     }
 
     public Optional<Participant> findParticipantById(int participantId) {
@@ -44,7 +39,7 @@ public class PersonRepository {
     }
 
     public void updateParticipant(Participant participant) {
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getHash(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
 
@@ -76,6 +71,7 @@ public class PersonRepository {
         jdbcParticipantDAO.deleteParticipant(participant);
         jdbcPersonDAO.deletePerson(participant.getIdPerson());
     }
+
 
     // Driver
     public void addDriver(Driver driver) {
@@ -115,5 +111,17 @@ public class PersonRepository {
         jdbcDriverDAO.deleteDriver(driver);
         jdbcPersonDAO.deletePerson(driver.getIdPerson());
 
+    }
+
+    public String getSalt(String username) {
+        return jdbcPersonDAO.getSalt(username);
+    }
+
+    public String getHash(String username) {
+        return jdbcPersonDAO.getHash(username);
+    }
+
+    public boolean findUsername(String username) {
+        return jdbcPersonDAO.findUsername(username);
     }
 }
