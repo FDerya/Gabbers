@@ -25,9 +25,9 @@ public class PersonService extends CheckService {
         this.conversationRepository = conversationRepository;
     }
 
-    public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
-            personRepository.addPerson(username, firstName, prefix, surname, email, phoneNumber);
+    public void addPerson(String username, String firstname, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstname, prefix, surname, email, phoneNumber)){
+            personRepository.addPerson(username, firstname, prefix, surname, email, phoneNumber);
         }
     }
     public void addParticipant(Participant participant) {
@@ -36,9 +36,9 @@ public class PersonService extends CheckService {
         }
     }
 
-    public void updatePerson(int id,String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
-            personRepository.updatePerson(id, username, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(int id,String username, String firstname, String prefix, String surname, String email, String phoneNumber) {
+        if (checkPerson(username, firstname, prefix, surname, email, phoneNumber)){
+            personRepository.updatePerson(id, username, firstname, prefix, surname, email, phoneNumber);
         }
     }
     public void updateParticipant(Participant participant) {
