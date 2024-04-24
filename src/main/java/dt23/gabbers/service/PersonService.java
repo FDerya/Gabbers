@@ -32,7 +32,7 @@ public class PersonService extends CheckService {
     }
 
     public void updatePerson(Person person) {
-        if (checkPerson(person.getUsername(), person.getFirstName(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber())) {
+        if (checkPerson(person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber())) {
             personRepository.updatePerson(person);
         }
     }

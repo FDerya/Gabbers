@@ -2,7 +2,6 @@ package dt23.gabbers.repository;
 
 import dt23.gabbers.DAO.JdbcAdminDAO;
 import dt23.gabbers.model.Admin;
-import org.apache.juli.logging.Log;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,8 +23,8 @@ public class AdminRepository {
         return jdbcAdminDAO.findAllAdmins();
     }
     public void updateAdmin(Admin admin) {
-            jdbcAdminDAO.updateAdmin(admin);
-        }
+        jdbcAdminDAO.updateAdmin(admin);
+    }
     public Optional<Admin> findAdminByUsername(String username){
         return jdbcAdminDAO.findAdminByUsername(username);
     }
@@ -49,3 +48,4 @@ public class AdminRepository {
         return jdbcAdminDAO.findEmail(email);
     }
 }
+

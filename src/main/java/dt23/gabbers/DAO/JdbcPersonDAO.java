@@ -2,13 +2,11 @@ package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import javax.xml.crypto.Data;
 import java.util.*;
 
 @Repository
@@ -24,7 +22,7 @@ public class JdbcPersonDAO implements PersonDAO {
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
-            return null;
+        return null;
     }
 
     @Override
@@ -34,7 +32,7 @@ public class JdbcPersonDAO implements PersonDAO {
 
     public void updatePerson(Person person) {
         String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, person.getUsername(), person.getFirstName(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
+        jdbcTemplate.update(sql, person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
     }
 
     public String getSalt(String username) {
@@ -81,11 +79,12 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    private Map<String, Object> mapInsertParameters(String username, String password, String firstname
+            , String prefix, String surname, String email, String phoneNumber) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("username", username);
         insertParameters.put("password", password);
-        insertParameters.put("firstName", firstName);
+        insertParameters.put("firstName", firstname);
         insertParameters.put("prefix", prefix);
         insertParameters.put("surname", surname);
         insertParameters.put("email", email);
@@ -97,7 +96,7 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("username", person.getUsername());
         insertParameters.put("hash", person.getHash());
         insertParameters.put("salt", person.getSalt());
-        insertParameters.put("firstName", person.getFirstName());
+        insertParameters.put("firstname", person.getFirstname());
         insertParameters.put("prefix", person.getPrefix());
         insertParameters.put("surname", person.getSurname());
         insertParameters.put("email", person.getEmail());
@@ -107,12 +106,8 @@ public class JdbcPersonDAO implements PersonDAO {
 
     public int addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        try {
-            return simpleJdbcInsert.withTableName("Person")
-                    .usingGeneratedKeyColumns("idPerson")
-                    .executeAndReturnKey(mapInsertParameters(person)).intValue();
-        } catch (DataAccessException e) {
-            throw new RuntimeException("Fout bij het toevoegen van een persoon: " + e.getMessage());
-        }
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person)).intValue();
     }
 }

@@ -16,18 +16,18 @@ public abstract class Person {
     protected String username;
     protected String salt = new SaltMaker().generateSalt();
     protected String hash;
-    protected String firstName;
+    protected String firstname;
     protected String prefix;
 
     protected String surname;
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
         this.hash = HashHelper.hash(password, salt);
-        this.firstName = firstName;
+        this.firstname = firstname;
         this.prefix = prefix;
         this.surname = surname;
         this.email = email;
@@ -73,12 +73,12 @@ public abstract class Person {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFirstname() {
+        return firstname;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
     }
 
     public String getPrefix() {
@@ -109,7 +109,7 @@ public abstract class Person {
     public String toString() {
         return "Person{" +
                 "username='" + username + '\'' +
-                ", firstName='" + firstName + '\'' +
+                ", firstName='" + firstname + '\'' +
                 ", prefix='" + prefix + '\'' +
                 ", surname='" + surname + '\'' +
                 ", email='" + email + '\'' +

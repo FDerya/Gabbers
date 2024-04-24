@@ -2,7 +2,6 @@ package dt23.gabbers.service;
 
 import dt23.gabbers.model.Admin;
 import dt23.gabbers.repository.AdminRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,19 +9,19 @@ import java.util.Optional;
 
 @Service
 public class AdminService {
-    private AdminRepository adminRepository;
-    @Autowired
+    AdminRepository adminRepository;
+
     public AdminService(AdminRepository adminRepository) {
         this.adminRepository = adminRepository;
     }
 
     public void addAdmin(Admin admin) {
         if (checkAdmin(admin)) {
-           adminRepository.addAdmin(admin);
+            adminRepository.addAdmin(admin);
         }
     }
     public Optional<Admin> findAdminById(int idAdmin){
-     return adminRepository.findAdminById(idAdmin);
+        return adminRepository.findAdminById(idAdmin);
     }
     public List<Admin> findAllAdmins(){
         return adminRepository.findAllAdmins();
@@ -33,7 +32,7 @@ public class AdminService {
         }
     }
     public Optional<Admin> findAdminByUsername(String username){
-     return adminRepository.findAdminByUsername(username);
+        return adminRepository.findAdminByUsername(username);
     }
     public void deleteAdmin(Admin admin){
         adminRepository.deleteAdmin(admin);

@@ -69,9 +69,7 @@ public class ParticipantController {
         return personService.findAllParticipants();
     }
 
-
     @GetMapping("/achternaam/{surname}")
-
     public List<Participant> findParticipantsBySurname(@PathVariable String surname) {
         return personService.findParticipantBySurname(surname);
     }
