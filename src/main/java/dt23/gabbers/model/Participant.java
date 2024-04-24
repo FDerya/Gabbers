@@ -1,7 +1,5 @@
 package dt23.gabbers.model;
 
-import dt23.gabbers.service.Utilities.SaltMaker;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +18,9 @@ public class Participant extends Person {
     }
 
     public Participant() {
+    }
+
+    public Participant(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
     }
 
 

@@ -3,11 +3,9 @@ package dt23.gabbers.service;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
-import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.repository.ConversationRepository;
 import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,7 +25,7 @@ public class PersonService extends CheckService {
 
     public void addPerson(String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
         if (checkPerson(username, firstName, prefix, surname, email, phoneNumber)){
-            personRepository.addPerson(username, firstName, prefix, surname, email, phoneNumber);
+            personRepository.addParticipant(new Participant( username, firstName, prefix, surname, email, phoneNumber));
         }
     }
     public void addParticipant(Participant participant) {

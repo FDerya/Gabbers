@@ -30,7 +30,7 @@ public class ParticipantController {
     ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
         personService.addParticipant(participant);
         URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
-        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurName();
+        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
         return ResponseEntity.created(uri).body(responseMessage);
     }
 

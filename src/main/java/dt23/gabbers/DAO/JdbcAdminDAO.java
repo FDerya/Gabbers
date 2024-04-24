@@ -1,7 +1,6 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Admin;
-import dt23.gabbers.repository.AdminDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
