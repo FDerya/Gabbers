@@ -21,10 +21,11 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(String username,  String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
     }
+
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
@@ -36,10 +37,12 @@ public class JdbcPersonDAO implements PersonDAO {
         return null;
     }
 
+
+
     @Override
-    public void updatePerson(int id, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public void updatePerson(int id, String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
         String sql = "UPDATE Person SET username = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, username, password, firstName, prefix, surname, email, phoneNumber, id);
+        jdbcTemplate.update(sql, username,  firstName, prefix, surname, email, phoneNumber, id);
 
     }
 

@@ -2,7 +2,6 @@ package dt23.gabbers.repository;
 
 import dt23.gabbers.DAO.JdbcDriverDAO;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
-import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import org.springframework.stereotype.Repository;

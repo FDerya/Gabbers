@@ -1,6 +1,8 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Participant;
+import dt23.gabbers.repository.JdbcPersonDAO;
+import dt23.gabbers.repository.ParticipantDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -8,9 +10,11 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-
 import javax.sql.DataSource;
-import java.sql.*;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.*;
 @Repository
 public class JdbcParticipantDAO implements ParticipantDAO {
