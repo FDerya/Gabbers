@@ -1,14 +1,15 @@
 package dt23.gabbers.service;
 
-import dt23.gabbers.controller.DriverNotFoundException;
+import dt23.gabbers.DAO.JdbcDriverDAO;
 import dt23.gabbers.model.Driver;
-import dt23.gabbers.repository.DriverDAO;
-import dt23.gabbers.repository.JdbcDriverDAO;
+import dt23.gabbers.repository.PersonRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.ArrayList;
@@ -19,14 +20,15 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest
-public class DriverServiceTest {
+@RunWith(MockitoJUnitRunner.class)
 
+@SpringBootTest
+class PersonServiceTest {
     @Mock
-    private JdbcDriverDAO jdbcDriverDAO;
+    private PersonRepository personRepository;
 
     @InjectMocks
-    private DriverService driverService;
+    private PersonService personService;
 
     @BeforeEach
     public void setup() {
@@ -42,24 +44,24 @@ public class DriverServiceTest {
     @Test
     public void testGetDriverByIdNotFound() {
         int id = 1;
-        when(jdbcDriverDAO.getDriverById(id)).thenReturn(Optional.empty());
-        Optional<Driver> result = driverService.getDriverById(id);
+        when(personRepository.getDriverById(id)).thenReturn(Optional.empty());
+        Optional<Driver> result = personService.getDriverById(id);
         assertFalse(result.isPresent());
     }
 
     @Test
     public void testGetAllDrivers() {
         List<Driver> drivers = new ArrayList<>();
-        when(jdbcDriverDAO.getAllDrivers()).thenReturn(drivers);
-        List<Driver> result = driverService.getAllDrivers();
+        when(personRepository.getAllDrivers()).thenReturn(drivers);
+        List<Driver> result = personService.getAllDrivers();
         assertEquals(drivers, result);
     }
 
     @Test
     public void testGetAllDriversEmptyList() {
         List<Driver> drivers = Collections.emptyList();
-        when(jdbcDriverDAO.getAllDrivers()).thenReturn(drivers);
-        List<Driver> result = driverService.getAllDrivers();
+        when(personRepository.getAllDrivers()).thenReturn(drivers);
+        List<Driver> result = personService.getAllDrivers();
         assertTrue(result.isEmpty());
     }
 

@@ -1,7 +1,10 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
+import dt23.gabbers.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
@@ -27,9 +30,8 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public Optional<Person> findPersonById(int participantId) {
-        return null;
-    }
+    public Optional<Person> findPersonById(int idPerson) { return null; }
+
 
     @Override
     public List<Person> findAllPersons() {

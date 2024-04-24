@@ -30,11 +30,10 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public void addDriver(Driver driver) {
         try {
-            int idPerson = personDAO.addPerson(driver.getUserName(), driver.getPassword(), driver.getFirstName(),
-                    driver.getPrefix(), driver.getSurName(), driver.getEmail(), driver.getPhoneNumber());
+            int idPerson = personDAO.addPerson(driver.getUsername(), driver.getFirstName(),
+                    driver.getPrefix(), driver.getSurname(), driver.getEmail(), driver.getPhoneNumber());
 
-
-            String driverSql = "INSERT INTO Driver (idPerson, license, availabilityMonday, availabilityTuesday, " +
+            String driverSql = "INSERT INTO Driver (idPerson, licence, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -48,20 +47,12 @@ public class JdbcDriverDAO implements DriverDAO {
     }
 
     @Override
-    @Transactional
-    public void updateDriver(Driver driver) {
-        String sql = "UPDATE Driver SET license = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
-                "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
-                driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
-                driver.getIdPerson());
-    }
-
-    @Override
     public Optional<Driver> getDriverById(int idPerson) {
         try {
-            String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE " +
-                    "d.idPerson = ? LIMIT 1";
+            String sql = "SELECT p.idPerson, p.username, p.firstName, p.prefix, p.surname, p.email, p.phoneNumber, " +
+                    "d.licence, d.availabilityMonday, d.availabilityTuesday, d.availabilityWednesday, " +
+                    "d.availabilityThursday, d.availabilityFriday FROM Driver d INNER JOIN Person p ON d.idPerson " +
+                    "= p.idPerson WHERE d.idPerson = ? LIMIT 1";
 
             return jdbcTemplate.queryForObject(sql, new Object[]{idPerson}, (resultSet, i) -> {
                 Driver driver = driverRowMapper.mapRow(resultSet, i);
@@ -84,6 +75,28 @@ public class JdbcDriverDAO implements DriverDAO {
         } catch (DataAccessException e) {
             logger.error("Error fetching all drivers from the database", e);
             throw new RuntimeException("Error fetching all drivers from the database", e);
+        }
+    }
+
+    @Override
+    @Transactional
+    public void updateDriver(Driver driver) {
+        String sql = "UPDATE Driver SET licence = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
+                "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
+                driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
+                driver.getIdPerson());
+    }
+
+    @Transactional
+    @Override
+    public void deleteDriver(Driver driver) {
+        try {
+            String deletePersonSql = "DELETE FROM Driver WHERE idPerson = ?";
+            jdbcTemplate.update(deletePersonSql, driver);
+        } catch (DataAccessException e) {
+            logger.error("Error deleting driver and associated person from the database", e);
+            throw new RuntimeException("Error deleting driver and associated person from the database", e);
         }
     }
 
@@ -110,35 +123,22 @@ public class JdbcDriverDAO implements DriverDAO {
         return jdbcTemplate.query(sql, new Object[]{1}, driverRowMapper);
     }
 
-    @Transactional
-    @Override
-    public void deleteDriver(int idPerson) {
-        try {
-            String deletePersonSql = "DELETE FROM Driver WHERE idPerson = ?";
-            jdbcTemplate.update(deletePersonSql, idPerson);
-        } catch (DataAccessException e) {
-            logger.error("Error deleting driver and associated person from the database", e);
-            throw new RuntimeException("Error deleting driver and associated person from the database", e);
-        }
-    }
-
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
         String userName = rs.getString("userName");
-        String password = rs.getString("password");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
         String email = rs.getString("email");
         String phoneNumber = rs.getString("phoneNumber");
-        boolean license = rs.getBoolean("license");
+        boolean license = rs.getBoolean("licence");
         boolean availabilityMonday = rs.getBoolean("availabilityMonday");
         boolean availabilityTuesday = rs.getBoolean("availabilityTuesday");
         boolean availabilityWednesday = rs.getBoolean("availabilityWednesday");
         boolean availabilityThursday = rs.getBoolean("availabilityThursday");
         boolean availabilityFriday = rs.getBoolean("availabilityFriday");
 
-        return new Driver(idPerson, userName, password, firstName, prefix, surname,
+        return new Driver(idPerson, userName, firstName, prefix, surname,
                 email, phoneNumber, license, availabilityMonday, availabilityTuesday,
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };

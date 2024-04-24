@@ -12,6 +12,6 @@ public interface DriverDAO {
     void updateDriver(Driver driver);
     List<Driver> getDriversByAvailability(String availabilityColumn);
     List<Driver> getAvailabilityByIdPerson(int idPerson, boolean availability);
-    void deleteDriver(int idPerson);
+    void deleteDriver(Driver driver);
 }
 
