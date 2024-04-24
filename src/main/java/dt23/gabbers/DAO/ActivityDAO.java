@@ -1,7 +1,6 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Activity;
-import dt23.gabbers.model.Participant;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,5 +10,6 @@ public interface ActivityDAO {
     public Optional<Activity> findActivityById(int idActivity);
     public List<Activity> findAllActivity();
     public void update(Activity activity);
-    public List<Activity> findActivityByLocation(String location);
+    public void delete(Activity activity);
+    public List<Activity> findActivityByZipcode(String location);
 }

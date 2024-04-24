@@ -1,4 +1,4 @@
 package dt23.gabbers.repository;
 
-public class AdminDAO {
+public class ActivityRepository {
 }

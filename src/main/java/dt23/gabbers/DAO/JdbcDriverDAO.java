@@ -1,4 +1,4 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-import static dt23.gabbers.model.Person.getIdPerson;
 @Repository
 public class JdbcDriverDAO implements DriverDAO {
 
@@ -28,7 +27,7 @@ public class JdbcDriverDAO implements DriverDAO {
 
         jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(),
                 driver.hasAvailabilityTuesday(), driver.hasAvailabilityWednesday(),
-                driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(), Driver.getIdPerson());
+                driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(), driver.getIdPerson());
     }
 
 
@@ -38,7 +37,7 @@ public class JdbcDriverDAO implements DriverDAO {
                 "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
         jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
                 driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
-                Driver.getIdPerson());
+                driver.getIdPerson());
     }
 
 
@@ -69,6 +68,11 @@ public class JdbcDriverDAO implements DriverDAO {
     public void deleteDriver(int idDriver) {
         String sql = "DELETE FROM Driver WHERE idPerson = ?";
         jdbcTemplate.update(sql, idDriver);
+    }
+    public Optional<Driver> findDriverById(int idDriver) {
+        String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d.idPerson = ?";
+        List<Driver> drivers = jdbcTemplate.query(sql, new Object[]{idDriver}, driverRowMapper);
+        return drivers.isEmpty() ? Optional.empty() : Optional.of(drivers.get(0));
     }
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
