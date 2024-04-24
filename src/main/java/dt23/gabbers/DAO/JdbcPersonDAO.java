@@ -24,10 +24,12 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
-    }
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person))
+                .intValue();    }
 
     @Override
     public Optional<Person> findPersonById(int idPerson) { return null; }
@@ -38,12 +40,9 @@ public class JdbcPersonDAO implements PersonDAO {
         return null;
     }
 
-    @Override
-    public void updatePerson(int id, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        String sql = "UPDATE Person SET username = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, username, password, firstName, prefix, surname, email, phoneNumber, id);
-
-
+    public void updatePerson(Person person) {
+        String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
     }
 
     public String getSalt(String username) {
@@ -84,23 +83,13 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", username);
-        insertParameters.put("password", password);
-        insertParameters.put("firstName", firstName);
-        insertParameters.put("prefix", prefix);
-        insertParameters.put("surname", surname);
-        insertParameters.put("email", email);
-        insertParameters.put("phoneNumber", phoneNumber);
-        return insertParameters;
-    }
+
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("username", person.getUsername());
         insertParameters.put("hash", person.getHash());
         insertParameters.put("salt", person.getSalt());
-        insertParameters.put("firstName", person.getFirstName());
+        insertParameters.put("firstname", person.getFirstname());
         insertParameters.put("prefix", person.getPrefix());
         insertParameters.put("surname", person.getSurname());
         insertParameters.put("email", person.getEmail());
@@ -108,11 +97,11 @@ public class JdbcPersonDAO implements PersonDAO {
         return insertParameters;
     }
 
-    public int addPerson(Person person) {
+/*    public int addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         return simpleJdbcInsert.withTableName("Person")
                 .usingGeneratedKeyColumns("idPerson")
                 .executeAndReturnKey(mapInsertParameters(person)).intValue();
-    }
+    }*/
 }
 

@@ -30,8 +30,7 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public void addDriver(Driver driver) {
         try {
-            int idPerson = personDAO.addPerson(driver.getUsername(), driver.getFirstName(),
-                    driver.getPrefix(), driver.getSurname(), driver.getEmail(), driver.getPhoneNumber());
+            int idPerson = personDAO.addPerson(driver);
 
             String driverSql = "INSERT INTO Driver (idPerson, licence, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +
@@ -117,11 +116,13 @@ public class JdbcDriverDAO implements DriverDAO {
         }
     }
 
+@Override
     public List<Driver> getDriversByAvailability(String availabilityColumn) {
         String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d." +
                 availabilityColumn + " = ?";
         return jdbcTemplate.query(sql, new Object[]{1}, driverRowMapper);
     }
+
     public Optional<Driver> findDriverById(int idDriver) {
         String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d.idPerson = ?";
         List<Driver> drivers = jdbcTemplate.query(sql, new Object[]{idDriver}, driverRowMapper);
@@ -148,4 +149,3 @@ public class JdbcDriverDAO implements DriverDAO {
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };
 }
-

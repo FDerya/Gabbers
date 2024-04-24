@@ -30,11 +30,11 @@ INSERT INTO Participant VALUES    (101, '7325TB', '1143', 'senioren'),
                                   (105, '1600DK', '16', 'onderbouw');
 
 
-INSERT INTO Bus VALUES              ('12-PLO-45', 200, 12),
-                                    ('12-RTY-21', 201, 24),
-                                    ('13-DRT-45', 202, 12),
-                                    ('13-FTH-22', 203, 24),
-                                    ('13-JKG-45', 204, 12);
+INSERT INTO Bus VALUES              ('12-ABC-45', 200, 12),
+                                    ('12-ACB-21', 201, 24),
+                                    ('13-BAC-45', 202, 12),
+                                    ('13-CAB-22', 203, 24),
+                                    ('13-BCA-45', 204, 12);
 
 INSERT INTO Admin  VALUES           (1,'admin@gabbers.nl','admin','admin', 'hoi'),
                                     (2,'tester@gabbers.com','fb','funcbeh', 'hoi'),
