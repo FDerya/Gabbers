@@ -49,7 +49,7 @@ CREATE TABLE `Person` (
                           `idPerson` int NOT NULL AUTO_INCREMENT,
                           `username` varchar(15) NOT NULL,
                           `password` varchar(15) NOT NULL,
-                          `firstName` varchar(45) NOT NULL,
+                          `firstname` varchar(45) NOT NULL,
                           `prefix` varchar(10) DEFAULT NULL,
                           `surname` varchar(45) NOT NULL,
                           `email` varchar(45) NOT NULL,
@@ -70,7 +70,7 @@ DROP TABLE IF EXISTS `Driver`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Driver` (
                           `idPerson` int NOT NULL,
-                          `licence` tinyint NOT NULL,
+                          license tinyint NOT NULL,
                           `availabilityMonday` tinyint NOT NULL,
                           `availabilityTuesday` tinyint NOT NULL,
                           `availabilityWednesday` tinyint NOT NULL,
