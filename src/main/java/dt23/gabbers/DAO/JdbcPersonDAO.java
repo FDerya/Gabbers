@@ -20,15 +20,10 @@ public class JdbcPersonDAO implements PersonDAO {
         this.dataSource = dataSource;
     }
 
-    @Override
-    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
-    }
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
-            return null;
+        return null;
     }
 
     @Override
@@ -66,6 +61,12 @@ public class JdbcPersonDAO implements PersonDAO {
     public boolean findUsername(String username) {
         String sql = "Select COUNT(*) from Person where username=?;";
         int count = jdbcTemplate.queryForObject(sql, Integer.class, username);
+        return count > 0;
+    }
+
+    public boolean findEmail(String email) {
+        String sql = "Select COUNT(*) from Person where email=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, email);
         return count > 0;
     }
 

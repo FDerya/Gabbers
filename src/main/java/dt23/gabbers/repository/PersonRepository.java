@@ -3,6 +3,7 @@ package dt23.gabbers.repository;
 import dt23.gabbers.DAO.JdbcDriverDAO;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.DAO.JdbcPersonDAO;
+import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import org.springframework.stereotype.Repository;
@@ -26,6 +27,12 @@ public class PersonRepository {
         int id = jdbcPersonDAO.addPerson(participant);
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
+    }
+
+    public void addDriver(Driver driver) {
+        int id = jdbcPersonDAO.addPerson(driver);
+        driver.setIdPerson(id);
+        jdbcDriverDAO.addDriver(driver);
     }
 
     public Optional<Participant> findParticipantById(int participantId){
@@ -76,5 +83,9 @@ public class PersonRepository {
 
     public boolean findUsername(String username) {
         return jdbcPersonDAO.findUsername(username);
+    }
+
+    public boolean findEmail(String email) {
+        return jdbcPersonDAO.findEmail(email);
     }
 }

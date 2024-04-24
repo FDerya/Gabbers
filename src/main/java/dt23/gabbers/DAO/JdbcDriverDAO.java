@@ -20,7 +20,7 @@ public class JdbcDriverDAO implements DriverDAO {
 
     @Override
     public void addDriver(Driver driver) {
-        String sql = "INSERT INTO Driver (license, availabilityMonday, availabilityTuesday, " +
+        String sql = "INSERT INTO Driver (licence, availabilityMonday, availabilityTuesday, " +
                 "availabilityWednesday, availabilityThursday, availabilityFriday, idPerson) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -32,7 +32,7 @@ public class JdbcDriverDAO implements DriverDAO {
 
     @Override
     public void updateDriver(Driver driver) {
-        String sql = "UPDATE Driver SET license = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
+        String sql = "UPDATE Driver SET licence = ?, availabilityMonday = ?, availabilityTuesday = ?, " +
                 "availabilityWednesday = ?, availabilityThursday = ?, availabilityFriday = ? WHERE idPerson = ?";
         jdbcTemplate.update(sql, driver.hasLicense(), driver.hasAvailabilityMonday(), driver.hasAvailabilityTuesday(),
                 driver.hasAvailabilityWednesday(), driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday(),
