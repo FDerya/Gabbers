@@ -34,6 +34,7 @@ public class AdminController {
 
     @PutMapping("/update/{id}")
     ResponseEntity<?> putAdmin(@RequestBody Admin admin, @PathVariable("id") int id) {
+
         Optional<Admin> part = getAdminById(id);
         if (part.isPresent()) {
             admin.setIdAdmin(id);
@@ -47,6 +48,7 @@ public class AdminController {
                     .body(admin);
         }
     }
+
 
     @GetMapping("/{id}")
     public Optional<Admin> getAdminById(@PathVariable int id) {

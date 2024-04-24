@@ -31,6 +31,9 @@ public class JdbcDriverDAO implements DriverDAO {
     public void addDriver(Driver driver) {
         try {
             int idPerson = personDAO.addPerson(driver);
+        String sql = "INSERT INTO Driver (licence, availabilityMonday, availabilityTuesday, " +
+                "availabilityWednesday, availabilityThursday, availabilityFriday, idPerson) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
             String driverSql = "INSERT INTO Driver (idPerson, licence, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +

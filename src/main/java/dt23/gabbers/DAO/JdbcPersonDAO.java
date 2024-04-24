@@ -34,7 +34,6 @@ public class JdbcPersonDAO implements PersonDAO {
     @Override
     public Optional<Person> findPersonById(int idPerson) { return null; }
 
-
     @Override
     public List<Person> findAllPersons() {
         return null;
@@ -70,6 +69,12 @@ public class JdbcPersonDAO implements PersonDAO {
     public boolean findUsername(String username) {
         String sql = "Select COUNT(*) from Person where username=?;";
         int count = jdbcTemplate.queryForObject(sql, Integer.class, username);
+        return count > 0;
+    }
+
+    public boolean findEmail(String email) {
+        String sql = "Select COUNT(*) from Person where email=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, email);
         return count > 0;
     }
 

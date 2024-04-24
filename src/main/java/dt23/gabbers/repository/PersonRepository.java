@@ -30,6 +30,7 @@ public class PersonRepository {
         jdbcParticipantDAO.addParticipant(participant);
     }
 
+
     public Optional<Participant> findParticipantById(int participantId) {
         return jdbcParticipantDAO.findParticipantById(participantId);
     }
@@ -41,7 +42,8 @@ public class PersonRepository {
     public void updatePerson(Person person) {
         jdbcPersonDAO.updatePerson(person);
     }
-    public void updateParticipant(Participant participant){
+
+    public void updateParticipant(Participant participant) {
         jdbcPersonDAO.updatePerson(participant);
         jdbcParticipantDAO.updateParticipant(participant);
     }
@@ -110,7 +112,6 @@ public class PersonRepository {
     }
 
 
-
     public String getSalt(String username) {
         return jdbcPersonDAO.getSalt(username);
     }
@@ -122,4 +123,9 @@ public class PersonRepository {
     public boolean findUsername(String username) {
         return jdbcPersonDAO.findUsername(username);
     }
+
+    public boolean findEmail(String email) {
+        return jdbcPersonDAO.findEmail(email);
+    }
 }
+

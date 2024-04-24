@@ -2,11 +2,19 @@ package dt23.gabbers.model;
 
 import dt23.gabbers.service.Utilities.HashHelper;
 import dt23.gabbers.service.Utilities.SaltMaker;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
 
+@JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Driver.class, name = "chauffeur"),
+        @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
+})
 public abstract class Person {
     protected static int idPerson;
     protected String username;
-    protected String salt;
+    protected String salt = new SaltMaker().generateSalt();
     protected String hash;
     protected String firstname;
     protected String prefix;
@@ -15,11 +23,10 @@ public abstract class Person {
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String hash, String firstname, String prefix, String surname, String email, String phoneNumber) {
+    public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
-        this.salt = new SaltMaker().generateSalt();
-        this.hash = HashHelper.hash(hash, salt);
+        this.hash = HashHelper.hash(password, salt);
         this.firstname = firstname;
         this.prefix = prefix;
         this.surname = surname;
