@@ -1,14 +1,14 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
-import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.repository.ConversationRepository;
 import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +20,7 @@ public class PersonService extends CheckService {
     private ConversationRepository conversationRepository;
 
     public PersonService(PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository) {
-      this.personRepository = personRepository;
+        this.personRepository = personRepository;
         this.workshopRepository = workshopRepository;
         this.conversationRepository = conversationRepository;
     }
@@ -38,7 +38,7 @@ public class PersonService extends CheckService {
     }
     public void updateParticipant(Participant participant) {
         if (checkParticipant(participant)) {
-            personRepository.updateParticipant(participant);;
+            personRepository.updateParticipant(participant);
         }
     }
     public Optional<Person> getPersonById(int idPerson) {
@@ -73,4 +73,36 @@ public class PersonService extends CheckService {
 
 
 
+
+    // Driver
+    @Transactional
+    public void addDriver(Driver driver) {
+        personRepository.addDriver(driver);
+    }
+
+    public Optional<Driver> getDriverById(int idDriver) {
+        return personRepository.getDriverById(idDriver);
+    }
+
+    public List<Driver> getAllDrivers() {
+        return personRepository.getAllDrivers();
+    }
+
+    @Transactional
+    public void updateDriver(Driver driver) {
+        personRepository.updateDriver(driver);
+    }
+
+    @Transactional
+    public void deleteDriver(Driver driver) {
+        personRepository.deleteDriver(driver);
+    }
+
+    public List<Driver> getAvailabilityByIdPerson(int idPerson, boolean availability) {
+        return personRepository.getAvailabilityByIdPerson(idPerson, availability);
+    }
+
+    public List<Driver> getDriversByAvailability(String availabilityColumn) {
+        return personRepository.getDriversByAvailability(availabilityColumn);
+    }
 }

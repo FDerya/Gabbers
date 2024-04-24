@@ -57,3 +57,4 @@ public class ActivityService {
         return workshopRepository.getParticipantsInActivity(activity);
     }
 }
+

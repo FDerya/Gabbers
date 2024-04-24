@@ -1,7 +1,10 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
+import dt23.gabbers.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
@@ -20,11 +23,16 @@ public class JdbcPersonDAO implements PersonDAO {
         this.dataSource = dataSource;
     }
 
+    @Override
+    public int addPerson(Person person) {
+        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person))
+                .intValue();    }
 
     @Override
-    public Optional<Person> findPersonById(int participantId) {
-        return null;
-    }
+    public Optional<Person> findPersonById(int idPerson) { return null; }
 
     @Override
     public List<Person> findAllPersons() {
@@ -80,18 +88,7 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(String username, String password, String firstname
-            , String prefix, String surname, String email, String phoneNumber) {
-        Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", username);
-        insertParameters.put("password", password);
-        insertParameters.put("firstName", firstname);
-        insertParameters.put("prefix", prefix);
-        insertParameters.put("surname", surname);
-        insertParameters.put("email", email);
-        insertParameters.put("phoneNumber", phoneNumber);
-        return insertParameters;
-    }
+
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("username", person.getUsername());
@@ -105,10 +102,11 @@ public class JdbcPersonDAO implements PersonDAO {
         return insertParameters;
     }
 
-    public int addPerson(Person person) {
+/*    public int addPerson(Person person) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         return simpleJdbcInsert.withTableName("Person")
                 .usingGeneratedKeyColumns("idPerson")
                 .executeAndReturnKey(mapInsertParameters(person)).intValue();
-    }
+    }*/
 }
+
