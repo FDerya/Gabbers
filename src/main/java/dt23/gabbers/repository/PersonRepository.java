@@ -2,6 +2,7 @@ package dt23.gabbers.repository;
 
 import dt23.gabbers.DAO.JdbcDriverDAO;
 import dt23.gabbers.DAO.JdbcParticipantDAO;
+import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import org.springframework.stereotype.Repository;
@@ -35,11 +36,11 @@ public class PersonRepository {
     }
 
     public void updateParticipant(Participant participant){
-        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getFirstName(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
+        jdbcPersonDAO.updatePerson(participant.getIdPerson(), participant.getUsername(), participant.getHash(), participant.getFirstname(), participant.getPrefix(), participant.getSurname(), participant.getEmail(), participant.getPhoneNumber());
         jdbcParticipantDAO.updateParticipant(participant);
     }
-    public void updatePerson(int id,String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-             jdbcPersonDAO.updatePerson(id, username, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(int id,String username, String firstname, String prefix, String surname, String email, String phoneNumber) {
+             jdbcPersonDAO.updatePerson(id, username, firstname, prefix, surname, email, phoneNumber);
     }
     public List<Person> getAllPersons() {
         return jdbcPersonDAO.findAllPersons();

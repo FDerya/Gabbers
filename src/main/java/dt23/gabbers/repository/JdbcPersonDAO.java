@@ -1,6 +1,5 @@
-package dt23.gabbers.repository;
+package dt23.gabbers.DAO;
 
-import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -8,10 +7,7 @@ import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class JdbcPersonDAO implements PersonDAO {
@@ -25,11 +21,10 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String username,  String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(new Participant(username,firstName, prefix, surname, email, phoneNumber))).intValue();
+        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstname, prefix, surname, email, phoneNumber)).intValue();
     }
-
 
     @Override
     public Optional<Person> findPersonById(int participantId) {
@@ -41,12 +36,11 @@ public class JdbcPersonDAO implements PersonDAO {
         return null;
     }
 
-
-
     @Override
-    public void updatePerson(int id, String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        String sql = "UPDATE Person SET username = ?, password = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, username,  firstName, prefix, surname, email, phoneNumber, id);
+    public void updatePerson(int id, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
+        String sql = "UPDATE Person SET username = ?, password = ?, firstname = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, username, password, firstname, prefix, surname, email, phoneNumber, id);
+
 
     }
 
@@ -88,11 +82,12 @@ public class JdbcPersonDAO implements PersonDAO {
         String sql = "DELETE FROM Person WHERE idPerson = ?";
         jdbcTemplate.update(sql, idPerson);
     }
-    private Map<String, Object> mapInsertParameters(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    private Map<String, Object> mapInsertParameters(String username, String password, String firstname
+            , String prefix, String surname, String email, String phoneNumber) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("username", username);
         insertParameters.put("password", password);
-        insertParameters.put("firstName", firstName);
+        insertParameters.put("firstName", firstname);
         insertParameters.put("prefix", prefix);
         insertParameters.put("surname", surname);
         insertParameters.put("email", email);
@@ -104,7 +99,7 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("username", person.getUsername());
         insertParameters.put("hash", person.getHash());
         insertParameters.put("salt", person.getSalt());
-        insertParameters.put("firstName", person.getFirstName());
+        insertParameters.put("firstname", person.getFirstname());
         insertParameters.put("prefix", person.getPrefix());
         insertParameters.put("surname", person.getSurname());
         insertParameters.put("email", person.getEmail());
