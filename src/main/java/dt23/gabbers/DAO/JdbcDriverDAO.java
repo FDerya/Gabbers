@@ -1,7 +1,6 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Driver;
-import dt23.gabbers.repository.DriverDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;

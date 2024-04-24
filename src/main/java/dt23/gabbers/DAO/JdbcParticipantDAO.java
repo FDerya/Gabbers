@@ -1,8 +1,6 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.repository.JdbcPersonDAO;
-import dt23.gabbers.repository.ParticipantDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;

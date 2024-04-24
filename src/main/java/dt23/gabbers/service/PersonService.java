@@ -25,20 +25,15 @@ public class PersonService extends CheckService {
         this.conversationRepository = conversationRepository;
     }
 
-    public void addPerson(String username, String firstname, String prefix, String surname, String email, String phoneNumber) {
-        if (checkPerson(username, firstname, prefix, surname, email, phoneNumber)){
-            personRepository.addPerson(username, firstname, prefix, surname, email, phoneNumber);
-        }
-    }
     public void addParticipant(Participant participant) {
         if (checkParticipant(participant)) {
             personRepository.addParticipant(participant);
         }
     }
 
-    public void updatePerson(int id,String username, String firstname, String prefix, String surname, String email, String phoneNumber) {
-        if (checkPerson(username, firstname, prefix, surname, email, phoneNumber)){
-            personRepository.updatePerson(id, username, firstname, prefix, surname, email, phoneNumber);
+    public void updatePerson(Person person) {
+        if (checkPerson(person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber())) {
+            personRepository.updatePerson(person);
         }
     }
     public void updateParticipant(Participant participant) {

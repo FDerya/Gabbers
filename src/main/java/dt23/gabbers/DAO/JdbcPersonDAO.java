@@ -21,9 +21,9 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
+    public int addPerson(String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstname, prefix, surname, email, phoneNumber)).intValue();
+        return simpleJdbcInsert.withTableName("Person").usingGeneratedKeyColumns("idPerson").executeAndReturnKey(mapInsertParameters(username, password, firstName, prefix, surname, email, phoneNumber)).intValue();
     }
 
     @Override
@@ -36,12 +36,9 @@ public class JdbcPersonDAO implements PersonDAO {
         return null;
     }
 
-    @Override
-    public void updatePerson(int id, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
-        String sql = "UPDATE Person SET username = ?, password = ?, firstname = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, username, password, firstname, prefix, surname, email, phoneNumber, id);
-
-
+    public void updatePerson(Person person) {
+        String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
     }
 
     public String getSalt(String username) {
