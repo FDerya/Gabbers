@@ -4,6 +4,7 @@ import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.DAO.JdbcActivityDAO;
+import dt23.gabbers.repository.ActivityRepository;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -19,8 +20,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class ActivityServiceTest {
     private JdbcActivityDAO aDao = Mockito.mock(JdbcActivityDAO.class);
     private JdbcParticipantDAO pDao = Mockito.mock(JdbcParticipantDAO.class);
+    private ActivityRepository aRepo = new ActivityRepository(aDao);
     private WorkshopRepository workshopRepository = new WorkshopRepository(pDao, aDao);
-    private ActivityService activityService = new ActivityService(aDao, workshopRepository);
+    private ActivityService activityService = new ActivityService(aRepo, workshopRepository);
 
     @Test
     void findActivityPerParticipant() {
