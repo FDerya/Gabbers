@@ -1,6 +1,7 @@
 package dt23.gabbers.controller;
 
 
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
 import dt23.gabbers.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,21 +13,21 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/persoon")
 public class PersonController {
-    private final PersonService personService;
+    private PersonService personService;
 
     @Autowired
     public PersonController(PersonService personService) {
         this.personService = personService;
     }
 
-    @PostMapping("/nieuw")
-    public void addPerson(@RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        personService.addPerson(userName, password, firstName, prefix, surname, email, phoneNumber);
-    }
-
+    // Methode is nog niet af. Wat als de optional empty is? Gaan we met ResponseEntity werken?
+    // Waarom gebruiken we eigenlijk updatePerson?
     @PutMapping("/update/{id}")
-    public void updatePerson(@PathVariable int id, @RequestBody String userName, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
-        personService.updatePerson(id, userName, password, firstName, prefix, surname, email, phoneNumber);
+    public void updatePerson(@PathVariable("id") int id, @RequestBody Person person) {
+        Optional<Participant> optionalParticipant = personService.findParticipantById(id);
+        if (optionalParticipant.isPresent()) {
+            personService.updatePerson(person);
+        }
     }
 
     @GetMapping("/{id}")
@@ -41,7 +42,7 @@ public class PersonController {
 
     @GetMapping("/achternaam/{surname}")
     public List<Person> getPersonBySurName(@PathVariable String surname) {
-        return personService.getPersonBySurName(surname);
+        return personService.getPersonBySurname(surname);
     }
     @GetMapping("/verwijder/{id}")
     public void deletePerson(@PathVariable int id) {

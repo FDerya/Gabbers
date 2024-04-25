@@ -1,0 +1,112 @@
+package dt23.gabbers.DAO;
+
+import dt23.gabbers.model.Person;
+import dt23.gabbers.repository.PersonRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.util.*;
+
+@Repository
+public class JdbcPersonDAO implements PersonDAO {
+    JdbcTemplate jdbcTemplate;
+    DataSource dataSource;
+
+    @Autowired
+    public JdbcPersonDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.dataSource = dataSource;
+    }
+
+    @Override
+    public int addPerson(Person person) {
+        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person))
+                .intValue();    }
+
+    @Override
+    public Optional<Person> findPersonById(int idPerson) { return null; }
+
+    @Override
+    public List<Person> findAllPersons() {
+        return null;
+    }
+
+    public void updatePerson(Person person) {
+        String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
+    }
+
+    public String getSalt(String username) {
+        String sql = "SELECT salt FROM Person WHERE username = ?";
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("salt").trim();
+            } else {
+                return null;
+            }
+        });
+    }
+
+    public String getHash(String username) {
+        String sql = "SELECT hash FROM Person WHERE username = ?";
+        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+            if (rs.next()) {
+                return rs.getString("hash").trim();
+            } else {
+                return null;
+            }
+        });
+    }
+
+    public boolean findUsername(String username) {
+        String sql = "Select COUNT(*) from Person where username=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, username);
+        return count > 0;
+    }
+
+    public boolean findEmail(String email) {
+        String sql = "Select COUNT(*) from Person where email=?;";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class, email);
+        return count > 0;
+    }
+
+    @Override
+    public List<Person> findPersonBySurname(String surname) {
+        return null;
+    }
+
+    @Override
+    public void deletePerson(int idPerson) {
+        String sql = "DELETE FROM Person WHERE idPerson = ?";
+        jdbcTemplate.update(sql, idPerson);
+    }
+
+    private Map<String, Object> mapInsertParameters(Person person) {
+        Map<String, Object> insertParameters = new HashMap<>();
+        insertParameters.put("username", person.getUsername());
+        insertParameters.put("hash", person.getHash());
+        insertParameters.put("salt", person.getSalt());
+        insertParameters.put("firstname", person.getFirstname());
+        insertParameters.put("prefix", person.getPrefix());
+        insertParameters.put("surname", person.getSurname());
+        insertParameters.put("email", person.getEmail());
+        insertParameters.put("phoneNumber", person.getPhoneNumber());
+        return insertParameters;
+    }
+
+/*    public int addPerson(Person person) {
+        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
+        return simpleJdbcInsert.withTableName("Person")
+                .usingGeneratedKeyColumns("idPerson")
+                .executeAndReturnKey(mapInsertParameters(person)).intValue();
+    }*/
+}
+

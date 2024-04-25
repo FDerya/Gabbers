@@ -1,11 +1,10 @@
-package dt23.gabbers.repository;
-
+package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Bus;
+import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -29,21 +28,15 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void saveBus(Bus bus) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
-                .withTableName("Bus")
-                .usingGeneratedKeyColumns("id");
-        Map<String, Object> parameters = new HashMap<>();
-        parameters.put("numberPlateBus", bus.getNumberPlateBus());
-        parameters.put("idPerson", bus.getDriver());
-        parameters.put("capacity", bus.getCapacity());
-        simpleJdbcInsert.execute(parameters);
-    }
+            String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
+            jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity());
+        }
 
-    @Override
+        @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
-        List<Bus> buses = jdbcTemplate.query(sql, new Object[]{numberPlateBus}, new BusRowMapper());
-        return buses.isEmpty() ? Optional.empty() : Optional.of(buses.get(0));
+        List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);
+        return resultList.isEmpty() ? Optional.empty() : Optional.of(resultList.get(0));
     }
 
     @Override
@@ -55,7 +48,7 @@ public class JdbcBusDAO implements BusDAO {
     @Override
     public void updateBus(Bus bus) {
         String sql = "UPDATE Bus SET numberPlateBus = ?, idPerson = ?, capacity = ? WHERE numberPlateBus = ?";
-        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver(), bus.getCapacity(), bus.getNumberPlateBus());
+        jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity(), bus.getNumberPlateBus());
     }
 
     @Override
@@ -63,15 +56,28 @@ public class JdbcBusDAO implements BusDAO {
         String sql = "DELETE FROM Bus WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, numberPlateBus);
     }
+    public  List<Bus> getBusPerDriver (int idPerson){
+        String sql = "SELECT * FROM Bus b JOIN Driver d on b.numberPlateBus = WHERE idPerson =?";
+        return jdbcTemplate.query(sql, new BusRowMapper(), idPerson);
 
-    private static class BusRowMapper implements RowMapper<Bus> {
+    }
+
+
+    private Map<String, Object> mapInsertParameters(Bus bus) {
+        Map<String, Object> insertParameters = new HashMap<>();
+        insertParameters.put("numberPlateBus", bus.getNumberPlateBus());
+        insertParameters.put("idPerson", bus.getDriver().getIdPerson());
+        insertParameters.put("capacity", bus.getCapacity());
+        return insertParameters;
+    }
+
+    private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Bus result = new Bus(rs.getString("numberPlateBus"),
-                    rs.getInt("driver"),
-                    rs.getInt("capacity"));
-
-            return result;
+            String numberPlateBus = rs.getString("numberPlateBus");
+            int capacity = rs.getInt("capacity");
+            Driver driver = null;
+            return new Bus(numberPlateBus, driver, capacity);
         }
     }
 }

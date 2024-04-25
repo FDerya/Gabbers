@@ -1,21 +1,33 @@
 package dt23.gabbers.model;
 
+import dt23.gabbers.service.Utilities.HashHelper;
+import dt23.gabbers.service.Utilities.SaltMaker;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
+
+@JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Driver.class, name = "chauffeur"),
+        @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
+})
 public abstract class Person {
     protected static int idPerson;
     protected String username;
-    protected String password;
-    protected String firstName;
+    protected String salt = new SaltMaker().generateSalt();
+    protected String hash;
+    protected String firstname;
     protected String prefix;
 
     protected String surname;
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String password, String firstName, String prefix, String surname, String email, String phoneNumber) {
+    public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
         this.idPerson = ++idPerson;
         this.username = username;
-        this.password = password;
-        this.firstName = firstName;
+        this.hash = HashHelper.hash(password, salt);
+        this.firstname = firstname;
         this.prefix = prefix;
         this.surname = surname;
         this.email = email;
@@ -23,7 +35,6 @@ public abstract class Person {
     }
 
     public Person() {
-        this(0, null, null, null, null, null, null, null);
     }
 
     public int getIdPerson() {
@@ -34,20 +45,24 @@ public abstract class Person {
         this.idPerson = idPerson;
     }
 
-    public String getUserName() {
+    public String getUsername() {
         return username;
     }
 
-    public void setUserName(String userName) {
+    public void setUsername(String userName) {
         this.username = userName;
     }
 
-    public String getPassword() {
-        return password;
+    public String getHash() {
+        return hash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setHash(String password) {
+        this.hash = HashHelper.hash(password, this.salt);
+    }
+
+    public String getSalt() {
+        return salt;
     }
 
     public String getPhoneNumber() {
@@ -58,12 +73,12 @@ public abstract class Person {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFirstname() {
+        return firstname;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
     }
 
     public String getPrefix() {
@@ -74,12 +89,12 @@ public abstract class Person {
         this.prefix = prefix;
     }
 
-    public String getSurName() {
+    public String getSurname() {
         return surname;
     }
 
-    public void setSurName(String surName) {
-        this.surname = surName;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
     public String getEmail() {
@@ -88,5 +103,17 @@ public abstract class Person {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    @Override
+    public String toString() {
+        return "Person{" +
+                "username='" + username + '\'' +
+                ", firstName='" + firstname + '\'' +
+                ", prefix='" + prefix + '\'' +
+                ", surname='" + surname + '\'' +
+                ", email='" + email + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
+                '}';
     }
 }
