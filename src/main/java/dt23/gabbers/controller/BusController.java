@@ -5,9 +5,11 @@ import dt23.gabbers.model.Driver;
 import dt23.gabbers.service.BusService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,8 +24,10 @@ public class BusController {
     }
 
     @PostMapping("/add")
-    public void addBus(@RequestBody Bus bus) {
+    public ResponseEntity<?> addBus(@RequestBody Bus bus) {
         busService.saveBus(bus);
+        URI uri = URI.create(String.format("http://localhost:8080/bus/%s", bus.getNumberPlateBus()));
+        return ResponseEntity.created(uri).body(bus);
     }
 
     @GetMapping("/{numberPlateBus}")
@@ -58,3 +62,5 @@ public class BusController {
 
 
 }
+
+
