@@ -29,7 +29,6 @@ public class BusController {
         URI uri = URI.create(String.format("http://localhost:8080/bus/%s", bus.getNumberPlateBus()));
         return ResponseEntity.created(uri).body(bus);
     }
-
     @GetMapping("/{numberPlateBus}")
     public Bus getBusByNumberPlate(@PathVariable String numberPlateBus) {
         return busService.findBusById(numberPlateBus).orElse(null);
