@@ -49,12 +49,6 @@ public class JdbcAdminDAO implements AdminDAO {
         }
     }
 
-    public boolean findEmail(String email) {
-        String sql = "Select COUNT(*) from Admin where email=?;";
-        int count = jdbcTemplate.queryForObject(sql, Integer.class, email);
-        return count > 0;
-    }
-
     public Optional<Admin> findAdminByEmail(String email) {
         String sql = "Select * From Gabbers.Admin where email = ?;";
         List<Admin> resultList =

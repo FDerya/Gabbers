@@ -33,7 +33,7 @@ public class RegistrationService {
     }
 
     public boolean checkForDuplicatesInDatabase(Person person) {
-        return !personRepository.findUsername(person.getUsername()) && !adminRepository.findUsername(person.getUsername())
-                && !personRepository.findEmail(person.getEmail()) && !adminRepository.findEmail(person.getEmail());
+        return !personRepository.findUsername(person.getUsername()) &&
+                !personRepository.findEmail(person.getEmail()) && adminRepository.findAdminByEmail(person.getEmail()).isEmpty();
     }
 }

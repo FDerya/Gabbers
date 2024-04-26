@@ -38,18 +38,18 @@ public class LoginService {
     }
 
     public String adminLogin(LoginDTO loginDTO) {
-        String username = loginDTO.getUsername();
+        String email = loginDTO.getUsername();
         String password = loginDTO.getPassword();
-        if (adminRepository.findUsername(username)) {
-            String salt = adminRepository.getSalt(username);              // Get the salt from the database
+        if (adminRepository.findAdminByEmail(email).isPresent()) {
+            String salt = adminRepository.getSalt(email);              // Get the salt from the database
             String hashedPassword = hashService.hash(password, salt);   // Hash the given password with the salt
-            String existingHash = adminRepository.getHash(username);      // Check the hash in the database
+            String existingHash = adminRepository.getHash(email);      // Check the hash in the database
 
             if (existingHash == null || !existingHash.equals(hashedPassword)) {
                 return null;
             }
 
-            return jwtTokenService.generateToken(username);
+            return jwtTokenService.generateToken(email);
         }
         return null;
     }

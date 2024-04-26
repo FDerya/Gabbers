@@ -26,14 +26,11 @@ public class AdminRepository {
     public Optional<Admin> findAdminByEmail(String email){
         return jdbcAdminDAO.findAdminByEmail(email);
     }
-    public boolean findEmail(String email) {
-        return jdbcAdminDAO.findEmail(email);
+    public String getSalt(String email){
+        return jdbcAdminDAO.getSalt(email);
     }
-    public String getSalt(String username){
-        return jdbcAdminDAO.getSalt(username);
-    }
-    public String getHash(String username) {
-        return jdbcAdminDAO.getHash(username);
+    public String getHash(String email) {
+        return jdbcAdminDAO.getHash(email);
     }
 
     // UPDATE
