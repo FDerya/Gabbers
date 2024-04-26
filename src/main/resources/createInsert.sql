@@ -67,8 +67,8 @@ CREATE TABLE `Admin` (
                          `firstname` varchar(45) NOT NULL,
                          `prefix` varchar(10) DEFAULT NULL,
                          `lastname` varchar(45) NOT NULL,
-                         `hash` varchar(45) NOT NULL,
-                         `salt` varchar(45) NOT NULL,
+                         `hash` varchar(255) NOT NULL,
+                         `salt` varchar(255) NOT NULL,
                          PRIMARY KEY (`idAdmin`),
                          UNIQUE KEY `email_UNIQUE` (`email`)
 );
