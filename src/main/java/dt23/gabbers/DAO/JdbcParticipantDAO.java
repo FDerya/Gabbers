@@ -89,7 +89,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
     private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
         String username = rs.getString("username");
-        String password = rs.getString("password");
+        String password = rs.getString("hash");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
@@ -107,7 +107,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
                 throws SQLException {
             return new Participant(resultSet.getInt("idPerson"),
                     resultSet.getString("username"),
-                    resultSet.getString("password"),
+                    resultSet.getString("hash"),
                     resultSet.getString("firstName"),
                     resultSet.getString("prefix"),
                     resultSet.getString("surname"),
