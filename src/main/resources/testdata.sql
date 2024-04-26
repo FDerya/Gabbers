@@ -36,8 +36,9 @@ INSERT INTO Bus VALUES              ('12-ABC-45', 200, 12),
                                     ('13-CAB-22', 203, 24),
                                     ('13-BCA-45', 204, 12);
 
-INSERT INTO Admin  VALUES           (1,'admin@gabbers.nl','admin','admin', 'hoi'),
-                                    (2,'tester@gabbers.com','fb','funcbeh', 'hoi'),
-                                    (3,'maka@gabbers.nl','mk','Feerdsredlum', 'hoi'),
-                                    (4,'miho@gabbers.org','mh','miw-team-s', 'hoi'),
-                                    (5,'gabber@gabbers.net','gabber','gabber', 'hoi');
+INSERT INTO Admin VALUES            (1,'admin@gabbers.nl','admin',null, 'admin','52f7483f96156abae6982ec211d0e3b014bf1dfaf1af8a0d020a6c0f0a2fd1f0','406ab46a7d1ec515'),
+                                    (2,'tester@gabbers.com','fb',null, 'fb','1f945cf61fab68a15f4d79acb51db28a1d7e7f72baceac9f3cd2995d00d44adf','171b5381e8f53354'),
+                                    (3,'maka@gabbers.nl','mk',null, 'mk','2436c642aa582708bc8d6907da87f10d10f2859d508ebb3380be681b9e94ca1d','59fe4ffed54bfb7e'),
+                                    (4,'miho@gabbers.org','mh',null, 'mh','ee67e29f14a3ade0a16f84631d0b3fa23f81be4a323b45902812773882d1b1af','31d2f07aafd6d864'),
+                                    (5,'gabber@gabbers.net','gabber',null, 'gabber','4f14a923cb6d6069ef0877ea650db1f00425e01ff4263f79cb48e80b9fb05210','6d26b69a503dd8b4');
+

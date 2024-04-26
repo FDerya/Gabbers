@@ -13,39 +13,40 @@ public class AdminRepository {
     public AdminRepository(JdbcAdminDAO jdbcAdminDAO) {
         this.jdbcAdminDAO = jdbcAdminDAO;
     }
+
+    // CREATE
     public void addAdmin(Admin admin){
         jdbcAdminDAO.addAdmin(admin);
     }
+
+    // READ
     public Optional<Admin> findAdminById(int idAdmin){
         return jdbcAdminDAO.findAdminById(idAdmin);
     }
-    public List<Admin> findAllAdmins(){
-        return jdbcAdminDAO.findAllAdmins();
+    public Optional<Admin> findAdminByEmail(String email){
+        return jdbcAdminDAO.findAdminByEmail(email);
     }
+    public String getSalt(String email){
+        return jdbcAdminDAO.getSalt(email);
+    }
+    public String getHash(String email) {
+        return jdbcAdminDAO.getHash(email);
+    }
+
+    // UPDATE
     public void updateAdmin(Admin admin) {
         jdbcAdminDAO.updateAdmin(admin);
     }
-    public Optional<Admin> findAdminByUsername(String username){
-        return jdbcAdminDAO.findAdminByUsername(username);
-    }
+
+    // DELETE
     public void deleteAdmin(Admin admin){
         jdbcAdminDAO.deleteAdmin(admin);
     }
 
-    public String getSalt(String username){
-        return jdbcAdminDAO.getSalt(username);
+    // LIST
+    public List<Admin> findAllAdmins(){
+        return jdbcAdminDAO.findAllAdmins();
     }
 
-    public String getHash(String username) {
-        return jdbcAdminDAO.getHash(username);
-    }
-
-    public boolean findUsername(String username) {
-        return jdbcAdminDAO.findUsername(username);
-    }
-
-    public boolean findEmail(String email) {
-        return jdbcAdminDAO.findEmail(email);
-    }
 }
 
