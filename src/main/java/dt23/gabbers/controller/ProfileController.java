@@ -12,13 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProfileController {
     private PersonService personService;
     private ActivityService activityService;
-    private ConversationService conversationService;
 
     @Autowired
-    public ProfileController(PersonService personService, ActivityService activityService, ConversationService conversationService) {
+    public ProfileController(PersonService personService, ActivityService activityService) {
         this.personService = personService;
         this.activityService = activityService;
-        this.conversationService = conversationService;
     }
 
     // Participant
