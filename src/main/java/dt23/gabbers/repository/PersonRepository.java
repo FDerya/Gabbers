@@ -112,16 +112,12 @@ public class PersonRepository {
     }
 
 
-    public String getSalt(String username) {
-        return jdbcPersonDAO.getSalt(username);
+    public String getSalt(String email) {
+        return jdbcPersonDAO.getSalt(email);
     }
 
-    public String getHash(String username) {
-        return jdbcPersonDAO.getHash(username);
-    }
-
-    public boolean findUsername(String username) {
-        return jdbcPersonDAO.findUsername(username);
+    public String getHash(String email) {
+        return jdbcPersonDAO.getHash(email);
     }
 
     public boolean findEmail(String email) {

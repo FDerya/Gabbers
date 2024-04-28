@@ -16,13 +16,13 @@ public class JwtTokenService {
     public JwtTokenService() {
     }
 
-    public String generateToken(String username) {
+    public String generateToken(String email) {
         Date now = new Date();
         Date expiration = new Date(now.getTime() + EXPIRATION_TIME);
 
         Algorithm algorithm = Algorithm.HMAC256(SECRET_KEY);
         String token = JWT.create()
-                .withSubject(username)
+                .withSubject(email)
                 .withClaim("role", "deelnemer")
                 .withIssuedAt(now)
                 .withExpiresAt(expiration)
@@ -30,13 +30,13 @@ public class JwtTokenService {
         return token;
     }
 
-    public String generateToken(String username, String role) {
+    public String generateToken(String email, String role) {
         Date now = new Date();
         Date expiration = new Date(now.getTime() + EXPIRATION_TIME);
 
         Algorithm algorithm = Algorithm.HMAC256(SECRET_KEY);
         String token = JWT.create()
-                .withSubject(username)
+                .withSubject(email)
                 .withClaim("role", role)
                 .withIssuedAt(now)
                 .withExpiresAt(expiration)
