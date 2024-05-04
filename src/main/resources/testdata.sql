@@ -6,16 +6,16 @@ INSERT INTO `Activity` VALUES       (1,'Op de boerderij',5,10,'1723CP','16',0,'2
                                     (4,'Kleuters koken',2,30,'1234DE','1',0,'2024-04-09 21:21:46','2024-04-09 21:21:46','onderbouw,senioren'),
                                     (5,'Naar de manege',5,15,'9999AA','5',0,'2024-04-09 21:21:46','2024-04-09 21:21:46','bovenbouw');
 
-INSERT INTO `Person` VALUES      	(101, 'TomvanB', 'MIW1', 'hoi', 'Tom', 'van', 'Beek', 'tom@gabbers.nl', '0612345678'),
-                                    (102, 'BiancaD', 'MIW2', 'hoi','Bianca', null, 'Duijvensteijn', 'bianca@gabbers.nl', '0687654321'),
-                                    (103, 'ElinevanT', 'MIW3','hoi', 'Eline', 'van', 'Tunen', 'eline@gabbers.nl', '0621436587'),
-                                    (104, 'FatmaT', 'MIW4', 'hoi','Fatma', null, 'Tatar', 'fatma@gabbers.nl', '0678563412'),
-                                    (105, 'DennisK', 'MIW5', 'hoi','Dennis', null, 'Koelemeijer', 'dennis@gabbers.nl', '0612783456'),
-                                    (200, 'LunaMagic', 'Sterren123!', 'hoi', 'Luna', '', 'van Dijk', 'luna.magic@email.nl', '0612345678'),
-                                    (201, 'Skywalker23', 'TheForce456!', 'hoi','Luke', '', 'de Boer', 'luke.skywalker@email.nl', '0623456789'),
-                                    (202, 'AureliaAqua', 'Ocean789!', 'hoi','Aurelia', 'van den', 'Berg', 'aurelia.aqua@email.nl', '0634567890'),
-                                    (203, 'PhoenixFire', 'Blaze432!', 'hoi','Phoenix', 'van der', 'Linden', 'phoenix.fire@email.nl', '0645678901'),
-                                    (204, 'ZephyrWind', 'Breeze987!', 'hoi', 'Zephyr', 'van', 'Leeuwen', 'zephyr.wind@email.nl', '0656789012');
+INSERT INTO `Person` VALUES      	(101, 'e031421461fa9ab9ec3924c5c755e36bee14d5fef2e2bc724d27a63ec367c53a', 'c6dd4a9cf034be6a', 'Tom', 'van', 'Beek', 'tom@gabbers.nl', '0612345678'),
+                                    (102, '212abace67fc1e474361313cfb11ea5e1f7187464f0e8cf3acc2cb1fc1a7faeb', '553b993b1111871b','Bianca', null, 'Duijvensteijn', 'bianca@gabbers.nl', '0687654321'),
+                                    (103, '524c18eba8d3b43b2bebecc86b4fd3420da6ad8e14a7dcae5fd9a608fdc706e9', '9c5a5973d6a84dbb', 'Eline', 'van', 'Tunen', 'eline@gabbers.nl', '0621436587'),
+                                    (104, 'ecf3affc3d42dd30837f37de295f39c4a21340ac0ab800af6eccb970668730f5', '17d1ed9e39836714','Fatma', null, 'Tatar', 'fatma@gabbers.nl', '0678563412'),
+                                    (105, 'b1241e33a69b5a85d3688f21754ef5fe03cf56b0c6e6303ae85262fe9fee4740', '20c6488500df0a97','Dennis', null, 'Koelemeijer', 'dennis@gabbers.nl', '0612783456'),
+                                    (200, 'def874977af9c444836c87ed33163c1585f1d3280d23ba5a5e05a012f584c515', 'df4bab76a7259da0', 'Luna', '', 'van Dijk', 'luna.magic@email.nl', '0612345678'),
+                                    (201, 'cc75a65e0ed77b92710e3db979e74f929319215bb3473a7698098bb9af5d19cf', 'f8d8c7757e7e16d9','Luke', '', 'de Boer', 'luke.skywalker@email.nl', '0623456789'),
+                                    (202, '5dda0b8ebb2b17daa969dc3a98f2bfaec819a9e750b4e21ed437c6c914965cb2', 'af9f74a1bc4de68b','Aurelia', 'van den', 'Berg', 'aurelia.aqua@email.nl', '0634567890'),
+                                    (203, '7bf5e74c36406f106cd0c87c4659937ef678c5e07ace59537051ee3c65a0e2a8', '7c9dcf30d68ef6b5','Phoenix', 'van der', 'Linden', 'phoenix.fire@email.nl', '0645678901'),
+                                    (204, '7e4043c1e84220f029b8cc923f1aaeb0c15fa156ede35d057d2e06c89fa828fc', 'fcfee2437d116586', 'Zephyr', 'van', 'Leeuwen', 'zephyr.wind@email.nl', '0656789012');
 
 INSERT INTO Driver VALUES           (200, 1, 1, 1, 0, 0, 1),
                                     (201, 1, 1, 1, 0, 1, 1),

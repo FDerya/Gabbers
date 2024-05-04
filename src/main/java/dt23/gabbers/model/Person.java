@@ -12,8 +12,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
         @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
 })
 public abstract class Person {
-    protected static int idPerson;
-    protected String username;
+    protected int idPerson;
     protected String salt = new SaltMaker().generateSalt();
     protected String hash;
     protected String firstname;
@@ -23,9 +22,8 @@ public abstract class Person {
     protected String email;
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
-        this.idPerson = ++idPerson;
-        this.username = username;
+    public Person(int idPerson, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
+        this.idPerson = idPerson;
         this.hash = HashHelper.hash(password, salt);
         this.firstname = firstname;
         this.prefix = prefix;
@@ -43,14 +41,6 @@ public abstract class Person {
 
     public void setIdPerson(int idPerson) {
         this.idPerson = idPerson;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String userName) {
-        this.username = userName;
     }
 
     public String getHash() {
@@ -108,7 +98,6 @@ public abstract class Person {
     @Override
     public String toString() {
         return "Person{" +
-                "username='" + username + '\'' +
                 ", firstName='" + firstname + '\'' +
                 ", prefix='" + prefix + '\'' +
                 ", surname='" + surname + '\'' +

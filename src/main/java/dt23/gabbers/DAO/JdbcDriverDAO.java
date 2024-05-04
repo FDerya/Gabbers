@@ -51,7 +51,7 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public Optional<Driver> getDriverById(int idPerson) {
         try {
-            String sql = "SELECT p.idPerson, p.username, p.firstName, p.prefix, p.surname, p.email, p.phoneNumber, " +
+            String sql = "SELECT p.idPerson, p.firstName, p.prefix, p.surname, p.email, p.phoneNumber, " +
                     "d.licence, d.availabilityMonday, d.availabilityTuesday, d.availabilityWednesday, " +
                     "d.availabilityThursday, d.availabilityFriday FROM Driver d INNER JOIN Person p ON d.idPerson " +
                     "= p.idPerson WHERE d.idPerson = ? LIMIT 1";
@@ -134,7 +134,6 @@ public class JdbcDriverDAO implements DriverDAO {
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
-        String userName = rs.getString("userName");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
@@ -147,7 +146,7 @@ public class JdbcDriverDAO implements DriverDAO {
         boolean availabilityThursday = rs.getBoolean("availabilityThursday");
         boolean availabilityFriday = rs.getBoolean("availabilityFriday");
 
-        return new Driver(idPerson, userName, firstName, prefix, surname,
+        return new Driver(idPerson, firstName, prefix, surname,
                 email, phoneNumber, license, availabilityMonday, availabilityTuesday,
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };

@@ -60,9 +60,9 @@ public class JdbcAdminDAO implements AdminDAO {
         }
     }
 
-    public String getSalt(String username) {
-        String sql = "SELECT salt FROM Admin WHERE userName = ?";
-        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+    public String getSalt(String email) {
+        String sql = "SELECT salt FROM Admin WHERE email = ?";
+        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
             if (rs.next()) {
                 return rs.getString("salt").trim();
             } else {
@@ -71,9 +71,9 @@ public class JdbcAdminDAO implements AdminDAO {
         });
     }
 
-    public String getHash(String username) {
+    public String getHash(String email) {
         String sql = "SELECT hash FROM Admin WHERE email = ?";
-        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
             if (rs.next()) {
                 return rs.getString("hash").trim();
             } else {

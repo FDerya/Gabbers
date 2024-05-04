@@ -16,11 +16,11 @@ public class Driver extends Person {
     @JsonProperty("availabilityFriday")
     private boolean availabilityFriday;
 
-    public Driver(int idPerson, String username, String firstname, String prefix, String surname,
+    public Driver(int idPerson, String firstname, String prefix, String surname,
                   String email, String phoneNumber, boolean license, boolean availabilityMonday,
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
-        super(idPerson, username, null, firstname, prefix, surname, email, phoneNumber);
+        super(idPerson, null, firstname, prefix, surname, email, phoneNumber);
 
             this.license = license;
             this.availabilityMonday = availabilityMonday;
@@ -32,7 +32,7 @@ public class Driver extends Person {
 
 
     public Driver() {
-            this(0, null, null, null, null, null,
+            this(0, null, null, null, null,
                     null, true, false, false, false,
                     false, false);
         }
