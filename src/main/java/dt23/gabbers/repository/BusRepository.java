@@ -48,11 +48,5 @@ public class BusRepository {
         jdbcBusDAO.deleteBus(numberPlateBus);
     }
 
-    public List<Bus> getBusPerDriver(int idPerson) {
-        return jdbcBusDAO.getBusPerDriver(idPerson);
-    }
 
-    public Optional<Driver> findDriverById(int idDriver) {
-        return jdbcDriverDAO.findDriverById(idDriver);
-    }
 }
