@@ -1,6 +1,7 @@
 package dt23.gabbers.controller;
 
 import dt23.gabbers.model.Driver;
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.PersonService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,7 +111,7 @@ public class AdminController {
     public ResponseEntity<?> deleteDriver(@PathVariable int id) {
         try {
             Optional<Driver> driver = personService.getDriverById(id);
-            logger.error("driver is opgehaald");
+            logger.error("Driver is opgehaald");
             if (driver.isPresent()) {
                 personService.deleteDriver(driver.get());
                 logger.error("Driver is verwijderd");
@@ -177,5 +178,28 @@ public class AdminController {
     private URI getDriverOrParticipantUri(HttpServletRequest request, int idPerson) {
         URI baseUri = getBaseUri(request);
         return baseUri.resolve(String.valueOf(idPerson));
+    }
+
+    @GetMapping("/deelnemer/all")
+    public List<Participant> getAllParticipants() {
+        return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/verwijderen/{id}")
+    public ResponseEntity<?> deleteParticipant(@PathVariable int id) {
+        try {
+            Optional<Participant> participant = personService.findParticipantById(id);
+            logger.error("Deelnemer wordt opgehaald");
+            if (participant.isPresent()) {
+                personService.deleteParticipant(participant.get());
+                logger.error("Deelnemer is verwijderd");
+                return ResponseEntity.noContent().build();
+            } else {
+                logger.error("Deelnemer is niet gevonden");
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 }

@@ -1,9 +1,9 @@
 package dt23.gabbers.controller;
 
+
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ActivityService;
-import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -54,34 +54,22 @@ public class ProfileController {
                     .body(participant);
         }
     }
-
-
     // Delete
-    @GetMapping("/verwijder/{id}")
-    public void deleteParticipant(@PathVariable int id, @RequestBody Participant participant) {
-        participant.setIdPerson(id);
-        personService.deleteParticipant(participant);
-    }
+
     // List
     @GetMapping("/{id}")
     public Optional<Participant> getParticipantById(@PathVariable int id) {
         return personService.findParticipantById(id);
     }
-
-    @GetMapping("/{id}/activiteiten")
+    @GetMapping("/deelnemer/{id}/activiteiten")
     public List<Activity> getAllActivities(@PathVariable int id) {
-        Optional<Participant> result = getParticipantById(id);
+        Optional<Participant> result = personService.findParticipantById(id);
         if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Geen gebruiker gevonden");
         } else {
             return activityService.findActivityPerParticipant(result.get());
         }
     }
-    @GetMapping("/all")
-    public List<Participant>getAllParticipants() {
-        return personService.findAllParticipants();
-    }
-
     @GetMapping("/achternaam/{surname}")
     public List<Participant> findParticipantsBySurname(@PathVariable String surname) {
         return personService.findParticipantBySurname(surname);
