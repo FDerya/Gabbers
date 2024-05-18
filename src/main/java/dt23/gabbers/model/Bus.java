@@ -5,9 +5,9 @@ public class Bus {
     private int capacity;
 
     // Constructor
-    public Bus(String numberPlateBus, Driver driver, int capacity) {
+    public Bus(String numberPlateBus, int capacity, Driver driver) {
         this.numberPlateBus = numberPlateBus;
-        this.driver = driver;
+         this.driver = driver;
         this.capacity = capacity;
     }
 
@@ -37,15 +37,26 @@ public class Bus {
         this.capacity = capacity;
     }
 
-    // Method
+   //  Method
+
+
     @Override
     public String toString() {
         return "Bus{" +
                 "numberPlateBus='" + numberPlateBus + '\'' +
-                ", driver=" + driver +
                 ", capacity=" + capacity +
+                ", driver=" + (driver != null ? driver.toString() : "null") +
                 '}';
+//    @Override
+//    public String toString() {
+//        return "Bus{" +
+//                "numberPlateBus='" + numberPlateBus + '\'' +
+//                ", driver=" + driver +
+//                ", capacity=" + capacity +
+//                '}';
     }
+
+
 }
 
 
