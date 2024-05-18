@@ -21,6 +21,7 @@ public class RegistrationService {
     }
 
     public String register(Person person) {
+        person.setHash(person.getHash());
         if (checkForDuplicatesInDatabase(person)) {
             if (person instanceof Driver) {
                 personRepository.addDriver((Driver) person);

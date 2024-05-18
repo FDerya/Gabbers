@@ -96,6 +96,12 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         return new Participant(idPerson, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
     };
 
+    // Checks if the given idPerson is in the database
+    public boolean isIdInDatabase(int idPerson) {
+        String sql = "SELECT idPerson FROM Participant WHERE idPerson = ?";
+        return jdbcTemplate.queryForObject(sql, Integer.class, idPerson) == null;
+    }
+
     private class ParticipantRowMapper implements RowMapper<Participant> {
         @Override
         public Participant mapRow(ResultSet resultSet, int rowNumber)

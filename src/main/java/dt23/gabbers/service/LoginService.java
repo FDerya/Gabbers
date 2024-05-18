@@ -32,7 +32,7 @@ public class LoginService {
             if (existingHash == null || !existingHash.equals(hashedPassword)) {
                 return null;
             }
-            return jwtTokenService.generateToken(email);
+            return jwtTokenService.generateToken(email, getRole(email));
         }
         return null;
     }
@@ -49,7 +49,18 @@ public class LoginService {
                 return null;
             }
 
-            return jwtTokenService.generateToken(email);
+            return jwtTokenService.generateToken(email, "admin");
+        }
+        return null;
+    }
+
+    // Method retrieves role of logged in user for the JWT. First checks if email exists in person database, then
+    // gets the id belonging to emailaddress. Then checks if user is in the participant database.
+    // If it is: returns participant, else returns driver
+    public String getRole(String email) {
+        if (personRepository.findEmail(email)) {
+            int id = personRepository.getIdPerson(email);
+            return personRepository.getRole(id);
         }
         return null;
     }

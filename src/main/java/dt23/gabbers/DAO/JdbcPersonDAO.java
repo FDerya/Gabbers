@@ -94,5 +94,10 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("phoneNumber", person.getPhoneNumber());
         return insertParameters;
     }
+
+    public int getIdPerson(String email) {
+        String sql = "SELECT idPerson FROM Person WHERE email = ?";
+        return jdbcTemplate.queryForObject(sql, new Object[]{email}, Integer.class);
+    }
 }
 

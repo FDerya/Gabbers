@@ -13,7 +13,9 @@ public class AuthenticationService {
         this.jwtTokenService = jwtTokenService;
     }
 
-    public boolean authenticate(String token) {
+    // TODO
+    // De token moet uit de request header gehaald worden
+    public boolean authenticate( String token) {
         return jwtTokenService.isTokenValid(token);
     }
 

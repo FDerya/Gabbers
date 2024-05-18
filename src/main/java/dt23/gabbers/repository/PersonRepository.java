@@ -6,7 +6,6 @@ import dt23.gabbers.DAO.JdbcPersonDAO;
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.model.Person;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -122,6 +121,14 @@ public class PersonRepository {
 
     public boolean findEmail(String email) {
         return jdbcPersonDAO.findEmail(email);
+    }
+
+    public int getIdPerson(String email) {
+        return jdbcPersonDAO.getIdPerson(email);
+    }
+
+    public String getRole(int idPerson) {
+        return jdbcParticipantDAO.isIdInDatabase(idPerson) ? "deelnemer" : "chauffeur";
     }
 }
 
