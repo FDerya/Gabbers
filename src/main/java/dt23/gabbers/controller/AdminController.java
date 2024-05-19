@@ -1,8 +1,12 @@
 package dt23.gabbers.controller;
 
+import dt23.gabbers.DAO.JdbcPersonDAO;
+import dt23.gabbers.model.Conversation;
 import dt23.gabbers.model.Driver;
+import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import jakarta.servlet.http.HttpServletRequest;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,13 +27,17 @@ public class AdminController {
     private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
     private AdminService adminService;
     private PersonService personService;
-    private final HttpServletRequest request;
+    private ConversationService conversationService;
+    private HttpServletRequest request;
 
     @Autowired
-    public AdminController(AdminService adminService, PersonService personService, HttpServletRequest request) {
+    public AdminController(AdminService adminService, PersonService personService, HttpServletRequest request,
+                           ConversationService conversationService) {
         this.adminService = adminService;
         this.personService = personService;
+        this.conversationService = conversationService;
         this.request = request;
+
     }
 
     @PutMapping("/update/{id}")
@@ -148,7 +156,6 @@ public class AdminController {
         }
     }
 
-
     private String mapDayToColumn(String day) {
         switch (day.toLowerCase()) {
             case "maandag":
@@ -167,7 +174,6 @@ public class AdminController {
     }
 
     // Voor de Uri's. Misschien hiervoor ook een aparte klasse maken??
-
     private URI getBaseUri(HttpServletRequest request) {
         String requestUri = request.getRequestURI();
         String baseUriString = request.getScheme() + "://" + request.getServerName() + ":" +
@@ -178,5 +184,11 @@ public class AdminController {
     private URI getDriverOrParticipantUri(HttpServletRequest request, int idPerson) {
         URI baseUri = getBaseUri(request);
         return baseUri.resolve(String.valueOf(idPerson));
+    }
+}
+
+class ConversationNotFoundException extends RuntimeException {
+    public ConversationNotFoundException(String message) {
+        super(message);
     }
 }

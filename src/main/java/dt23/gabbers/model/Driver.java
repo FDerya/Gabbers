@@ -1,6 +1,8 @@
 package dt23.gabbers.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 public class Driver extends Person {
     @JsonProperty("license")
@@ -16,25 +18,23 @@ public class Driver extends Person {
     @JsonProperty("availabilityFriday")
     private boolean availabilityFriday;
 
-    public Driver(int idPerson, String username, String firstname, String prefix, String surname,
+    public Driver(int idPerson, String username, String password, String firstname, String prefix, String surname,
                   String email, String phoneNumber, boolean license, boolean availabilityMonday,
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
-        super(idPerson, username, null, firstname, prefix, surname, email, phoneNumber);
+        super(idPerson, username, password, firstname, prefix, surname, email, phoneNumber);
 
-            this.license = license;
-            this.availabilityMonday = availabilityMonday;
-            this.availabilityTuesday = availabilityTuesday;
-            this.availabilityWednesday = availabilityWednesday;
-            this.availabilityThursday = availabilityThursday;
-            this.availabilityFriday = availabilityFriday;
-        }
+        this.license = license;
+        this.availabilityMonday = availabilityMonday;
+        this.availabilityTuesday = availabilityTuesday;
+        this.availabilityWednesday = availabilityWednesday;
+        this.availabilityThursday = availabilityThursday;
+        this.availabilityFriday = availabilityFriday;
+    }
 
 
     public Driver() {
-            this(0, null, null, null, null, null,
-                    null, true, false, false, false,
-                    false, false);
+
         }
 
         @Override

@@ -23,6 +23,7 @@ public class AdminService {
     public Optional<Admin> findAdminById(int idAdmin){
         return adminRepository.findAdminById(idAdmin);
     }
+
     public List<Admin> findAllAdmins(){
         return adminRepository.findAllAdmins();
     }

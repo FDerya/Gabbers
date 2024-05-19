@@ -135,6 +135,7 @@ public class JdbcDriverDAO implements DriverDAO {
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
         String userName = rs.getString("userName");
+        String password = rs.getString("password");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
@@ -147,7 +148,7 @@ public class JdbcDriverDAO implements DriverDAO {
         boolean availabilityThursday = rs.getBoolean("availabilityThursday");
         boolean availabilityFriday = rs.getBoolean("availabilityFriday");
 
-        return new Driver(idPerson, userName, firstName, prefix, surname,
+        return new Driver(idPerson, userName, password, firstName, prefix, surname,
                 email, phoneNumber, license, availabilityMonday, availabilityTuesday,
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };

@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface AdminDAO {
     public void addAdmin(Admin admin);
-    public Optional<Admin> findAdminById(int idAdmin);
+    public Admin findAdminById(int idAdmin);
     public List<Admin> findAllAdmins();
     public void updateAdmin(Admin admin);
     public Optional<Admin> findAdminByUsername(String username);

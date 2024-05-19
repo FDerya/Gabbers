@@ -1,19 +1,27 @@
-
-
 package dt23.gabbers.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
 public class Admin {
+    @JsonProperty("idAdmin")
     private int idAdmin;
+    @JsonProperty("email")
     private String email;
+    @JsonProperty("username")
     private String username;
+    @JsonProperty("hash")
+    private String hash;
+    @JsonProperty("salt")
+    private String salt;
 
-    private String password;
-
-    public Admin(int idAdmin, String email, String username, String password) {
+    public Admin(int idAdmin,String email, String username, String hash, String salt) {
         this.idAdmin = idAdmin;
         this.email = email;
         this.username = username;
-        this.password = password;
+        this.hash = hash;
+        this.salt = salt;
     }
 
     public int getIdAdmin() {
@@ -40,12 +48,27 @@ public class Admin {
         this.username = username;
     }
 
-    public String getPassword() {
-        return password;
+    public String getHash() {
+        return hash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setHash(String hash) {
+        this.hash = hash;
+    }
+
+    public String getSalt() {
+        return salt;
+    }
+
+    public void setSalt(String salt) {
+        this.salt = salt;
+    }
+
+    @Override
+    public String toString() {
+        return "Admin{" +
+                "idAdmin=" + idAdmin +
+                ", email='" + email + '\'' +
+                ", username='" + username;
     }
 }
-

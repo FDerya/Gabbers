@@ -17,7 +17,7 @@ public class AdminRepository {
         jdbcAdminDAO.addAdmin(admin);
     }
     public Optional<Admin> findAdminById(int idAdmin){
-        return jdbcAdminDAO.findAdminById(idAdmin);
+        return Optional.ofNullable(jdbcAdminDAO.findAdminById(idAdmin));
     }
     public List<Admin> findAllAdmins(){
         return jdbcAdminDAO.findAllAdmins();

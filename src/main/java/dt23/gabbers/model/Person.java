@@ -1,26 +1,37 @@
 package dt23.gabbers.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import dt23.gabbers.service.Utilities.HashHelper;
 import dt23.gabbers.service.Utilities.SaltMaker;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
+import org.springframework.stereotype.Component;
 
 @JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type")
 @JsonSubTypes({
         @JsonSubTypes.Type(value = Driver.class, name = "chauffeur"),
         @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
 })
+@Component
 public abstract class Person {
+    @JsonProperty("idPerson")
     protected static int idPerson;
+    @JsonProperty("username")
     protected String username;
-    protected String salt = new SaltMaker().generateSalt();
+    @JsonProperty("hash")
     protected String hash;
+    @JsonProperty("salt")
+    protected String salt = new SaltMaker().generateSalt();
+    @JsonProperty("firstname")
     protected String firstname;
+    @JsonProperty("prefix")
     protected String prefix;
-
+    @JsonProperty("surname")
     protected String surname;
+    @JsonProperty("email")
     protected String email;
+    @JsonProperty("phoneNumber")
     protected String phoneNumber;
 
     public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
