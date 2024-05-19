@@ -26,30 +26,30 @@ public class ParticipantController {
         this.activityService = activityService;
     }
 
-    @PostMapping("/nieuw")
-    ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
-        personService.addParticipant(participant);
-        URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
-        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
-        return ResponseEntity.created(uri).body(responseMessage);
-    }
+//    @PostMapping("/nieuw")
+//    ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
+//        personService.addParticipant(participant);
+//        URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
+//        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
+//        return ResponseEntity.created(uri).body(responseMessage);
+//    }
 
-    @PutMapping("/update/{id}")
-    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
-        Optional<Participant> part = getParticipantById(id);
-        if (part.isPresent()) {
-            participant.setIdPerson(id);
-            personService.updateParticipant(participant);
-            return ResponseEntity.ok().body(participant);
-
-        }else{
-            personService.addParticipant(participant);
-            URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
-                    id));
-            return ResponseEntity.created(uri)
-                    .body(participant);
-        }
-    }
+//    @PutMapping("/update/{id}")
+//    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
+//        Optional<Participant> part = getParticipantById(id);
+//        if (part.isPresent()) {
+//            participant.setIdPerson(id);
+//            personService.updateParticipant(participant);
+//            return ResponseEntity.ok().body(participant);
+//
+//        }else{
+//            personService.addParticipant(participant);
+//            URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
+//                    id));
+//            return ResponseEntity.created(uri)
+//                    .body(participant);
+//        }
+//    }
 
     @GetMapping("/{id}")
     public Optional<Participant> getParticipantById(@PathVariable int id) {

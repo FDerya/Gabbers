@@ -23,8 +23,8 @@ public class PersonRepository {
         this.jdbcDriverDAO = jdbcDriverDAO;
     }
 
-    public void addParticipant(Participant participant) {
-        int id = jdbcPersonDAO.addPerson(participant);
+    public void addParticipant(Participant participant, String salt, String hashedPassword) {
+        int id = jdbcPersonDAO.addPerson(participant, salt, hashedPassword);
         participant.setIdPerson(id);
         jdbcParticipantDAO.addParticipant(participant);
     }
@@ -74,8 +74,8 @@ public class PersonRepository {
 
 
     // Driver
-    public void addDriver(Driver driver) {
-        int id = jdbcPersonDAO.addPerson(driver);
+    public void addDriver(Driver driver, String salt, String hashedPassword) {
+        int id = jdbcPersonDAO.addPerson(driver, salt, hashedPassword);
         driver.setIdPerson(id);
         jdbcDriverDAO.addDriver(driver);
     }

@@ -22,11 +22,11 @@ public class JdbcPersonDAO implements PersonDAO {
     }
 
     @Override
-    public int addPerson(Person person) {
+    public int addPerson(Person person, String salt, String hashedPassword) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         return simpleJdbcInsert.withTableName("Person")
                 .usingGeneratedKeyColumns("idPerson")
-                .executeAndReturnKey(mapInsertParameters(person))
+                .executeAndReturnKey(mapInsertParameters(person, salt, hashedPassword))
                 .intValue();    }
 
     @Override
@@ -53,24 +53,12 @@ public class JdbcPersonDAO implements PersonDAO {
 
     public String getSalt(String email) {
         String sql = "SELECT salt FROM Person WHERE email = ?";
-        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
-            if (rs.next()) {
-                return rs.getString("salt").trim();
-            } else {
-                return null;
-            }
-        });
+        return jdbcTemplate.queryForObject(sql, String.class, email);
     }
 
     public String getHash(String email) {
         String sql = "SELECT hash FROM Person WHERE email = ?";
-        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
-            if (rs.next()) {
-                return rs.getString("hash").trim();
-            } else {
-                return null;
-            }
-        });
+        return jdbcTemplate.queryForObject(sql, String.class, email);
     }
 
     public boolean findEmail(String email) {
@@ -90,21 +78,21 @@ public class JdbcPersonDAO implements PersonDAO {
         jdbcTemplate.update(sql, idPerson);
     }
 
-    private Map<String, Object> mapInsertParameters(Person person) {
+    private Map<String, Object> mapInsertParameters(Person person, String salt, String hashedPassword) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("hash", person.getHash());
-        insertParameters.put("salt", person.getSalt());
         insertParameters.put("firstname", person.getFirstname());
         insertParameters.put("prefix", person.getPrefix());
         insertParameters.put("surname", person.getSurname());
         insertParameters.put("email", person.getEmail());
         insertParameters.put("phoneNumber", person.getPhoneNumber());
+        insertParameters.put("salt", salt);
+        insertParameters.put("hash", hashedPassword);
         return insertParameters;
     }
 
     public int getIdPerson(String email) {
         String sql = "SELECT idPerson FROM Person WHERE email = ?";
-        return jdbcTemplate.queryForObject(sql, new Object[]{email}, Integer.class);
+        return jdbcTemplate.queryForObject(sql, Integer.class, email);
     }
 }
 
