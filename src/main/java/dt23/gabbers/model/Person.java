@@ -1,42 +1,30 @@
 package dt23.gabbers.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import dt23.gabbers.service.Utilities.HashHelper;
-import dt23.gabbers.service.Utilities.SaltMaker;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonTypeInfo.*;
-import org.springframework.stereotype.Component;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
+import dt23.gabbers.service.Utilities.HashHelper;
+import dt23.gabbers.service.Utilities.SaltMaker;
 
 @JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type")
 @JsonSubTypes({
         @JsonSubTypes.Type(value = Driver.class, name = "chauffeur"),
         @JsonSubTypes.Type(value = Participant.class, name = "deelnemer")
 })
-@Component
 public abstract class Person {
-    @JsonProperty("idPerson")
-    protected static int idPerson;
-    @JsonProperty("username")
-    protected String username;
-    @JsonProperty("hash")
-    protected String hash;
-    @JsonProperty("salt")
+    protected int idPerson;
     protected String salt = new SaltMaker().generateSalt();
-    @JsonProperty("firstname")
+    protected String hash;
     protected String firstname;
-    @JsonProperty("prefix")
     protected String prefix;
-    @JsonProperty("surname")
+
     protected String surname;
-    @JsonProperty("email")
     protected String email;
-    @JsonProperty("phoneNumber")
     protected String phoneNumber;
 
-    public Person(int idPerson, String username, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
-        this.idPerson = ++idPerson;
-        this.username = username;
+    public Person(int idPerson, String password, String firstname, String prefix, String surname, String email, String phoneNumber) {
+        this.idPerson = idPerson;
         this.hash = HashHelper.hash(password, salt);
         this.firstname = firstname;
         this.prefix = prefix;
@@ -54,14 +42,6 @@ public abstract class Person {
 
     public void setIdPerson(int idPerson) {
         this.idPerson = idPerson;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String userName) {
-        this.username = userName;
     }
 
     public String getHash() {
@@ -119,7 +99,6 @@ public abstract class Person {
     @Override
     public String toString() {
         return "Person{" +
-                "username='" + username + '\'' +
                 ", firstName='" + firstname + '\'' +
                 ", prefix='" + prefix + '\'' +
                 ", surname='" + surname + '\'' +

@@ -17,11 +17,12 @@ public class BusRepository {
     private JdbcDriverDAO jdbcDriverDAO;
 
     @Autowired
-    public BusRepository(JdbcBusDAO jdbcBusDAO, JdbcDriverDAO jdbcDriverDAO){
+    public BusRepository(JdbcBusDAO jdbcBusDAO, JdbcDriverDAO jdbcDriverDAO) {
         this.jdbcBusDAO = jdbcBusDAO;
         this.jdbcDriverDAO = jdbcDriverDAO;
 
     }
+
     public void saveBus(Bus bus) {
         jdbcBusDAO.saveBus(bus);
     }
@@ -30,8 +31,11 @@ public class BusRepository {
     public Optional<Bus> findBusById(String numberPlateBus) {
         Optional<Bus> optionalBus = jdbcBusDAO.findBusById(numberPlateBus);
         optionalBus.ifPresent(bus -> {
-            Optional<Driver> optionalDriver = jdbcDriverDAO.findDriverById(bus.getDriver().getIdPerson());
-            optionalDriver.ifPresent(bus::setDriver);
+            int driverId = jdbcBusDAO.getDriverId(bus.getNumberPlateBus());
+            System.out.println("Driver id van de bus: " + driverId);
+            Optional<Driver> optionalDriver = jdbcDriverDAO.getDriverById(driverId);
+            System.out.println(optionalDriver.get());
+            bus.setDriver(optionalDriver.get());
         });
         return optionalBus;
     }
@@ -48,11 +52,5 @@ public class BusRepository {
         jdbcBusDAO.deleteBus(numberPlateBus);
     }
 
-    public List<Bus> getBusPerDriver(int idPerson) {
-        return jdbcBusDAO.getBusPerDriver(idPerson);
-    }
 
-    public Optional<Driver> findDriverById(int idDriver) {
-        return jdbcDriverDAO.findDriverById(idDriver);
-    }
 }

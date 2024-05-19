@@ -5,17 +5,12 @@ import dt23.gabbers.model.Participant;
 public class CheckService {
    private final int MAX_LENGTH = 45;
 
-   protected boolean checkPerson (String username, String firstName, String prefix, String surname, String email, String phoneNumber) {
-       return (checkUsername(username) && checkFirstName(firstName) && checkPrefix(prefix) && checkSurname(surname) && checkEmail(email) && checkPhoneNumber(phoneNumber));
+   protected boolean checkPerson (String firstName, String prefix, String surname, String email, String phoneNumber) {
+       return (checkFirstName(firstName) && checkPrefix(prefix) && checkSurname(surname) && checkEmail(email) && checkPhoneNumber(phoneNumber));
    }
    boolean checkParticipant(Participant participant) {
         return (checkZipCode(participant) && checkHouseNumber(participant) && checkAgeCategory(participant));
     }
-    protected boolean checkUsername(String username) {
-        return (username.matches("[a-zA-Z]{45}"));
-    }
-
-
 
     private boolean checkFirstName(String firstName) {
         if (firstName.matches("[a-zA-Z]*")) {
@@ -26,7 +21,7 @@ public class CheckService {
 
     protected boolean checkPrefix(String prefix) {
         if (prefix.matches("[a-zA-Z]*")) {
-            return (prefix.length() <= 10);
+            return (prefix.length() <= 10); //
         }
         return false;
     }

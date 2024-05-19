@@ -40,6 +40,8 @@ public class ParticipantController {
         if (part.isPresent()) {
             participant.setIdPerson(id);
             personService.updateParticipant(participant);
+            return ResponseEntity.ok().body(participant);
+
         }else{
             personService.addParticipant(participant);
             URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
@@ -47,8 +49,8 @@ public class ParticipantController {
             return ResponseEntity.created(uri)
                     .body(participant);
         }
-    return (ResponseEntity<?>) ResponseEntity.notFound();
     }
+
     @GetMapping("/{id}")
     public Optional<Participant> getParticipantById(@PathVariable int id) {
         return personService.findParticipantById(id);

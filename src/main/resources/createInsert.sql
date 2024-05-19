@@ -26,7 +26,6 @@ CREATE TABLE `Activity` (
 DROP TABLE IF EXISTS `Person`;
 CREATE TABLE `Person` (
                           `idPerson` int NOT NULL AUTO_INCREMENT,
-                          `username` varchar(45) NOT NULL,
                           `hash` varchar(255) NOT NULL,
                           `salt` varchar(255) NOT NULL,
                           `firstname` varchar(45) NOT NULL,
@@ -35,7 +34,6 @@ CREATE TABLE `Person` (
                           `email` varchar(45) NOT NULL,
                           `phoneNumber` varchar(10) NOT NULL,
                           PRIMARY KEY (`idPerson`),
-                          UNIQUE KEY `Username_UNIQUE` (`username`),
                           UNIQUE KEY `Email_UNIQUE` (`email`),
                           UNIQUE KEY `idPerson_UNIQUE` (`idPerson`)
 );
@@ -66,11 +64,13 @@ DROP TABLE IF EXISTS `Admin`;
 CREATE TABLE `Admin` (
                          `idAdmin` int NOT NULL AUTO_INCREMENT,
                          `email` varchar(45) NOT NULL,
-                         `username` varchar(45) NOT NULL,
-                         `hash` varchar(45) NOT NULL,
-                         `salt` varchar(45) NOT NULL,
+                         `firstname` varchar(45) NOT NULL,
+                         `prefix` varchar(10) DEFAULT NULL,
+                         `lastname` varchar(45) NOT NULL,
+                         `hash` varchar(255) NOT NULL,
+                         `salt` varchar(255) NOT NULL,
                          PRIMARY KEY (`idAdmin`),
-                         UNIQUE KEY `username_UNIQUE` (`username`)
+                         UNIQUE KEY `email_UNIQUE` (`email`)
 );
 
 --

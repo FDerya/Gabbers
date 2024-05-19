@@ -1,25 +1,22 @@
 package dt23.gabbers.controller;
 
-import dt23.gabbers.DAO.JdbcPersonDAO;
-import dt23.gabbers.model.Conversation;
+import dt23.gabbers.model.Admin;
 import dt23.gabbers.model.Driver;
+import dt23.gabbers.model.Participant;
+import dt23.gabbers.service.AdminService;
 import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import jakarta.servlet.http.HttpServletRequest;
-import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import dt23.gabbers.model.Admin;
-import dt23.gabbers.service.AdminService;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/admin")
@@ -42,7 +39,6 @@ public class AdminController {
 
     @PutMapping("/update/{id}")
     ResponseEntity<?> putAdmin(@RequestBody Admin admin, @PathVariable("id") int id) {
-
         Optional<Admin> part = getAdminById(id);
         if (part.isPresent()) {
             admin.setIdAdmin(id);
@@ -56,7 +52,7 @@ public class AdminController {
                     .body(admin);
         }
     }
-
+// ja moet here Bus Controller
 
     @GetMapping("/{id}")
     public Optional<Admin> getAdminById(@PathVariable int id) {
@@ -69,8 +65,8 @@ public class AdminController {
     }
 
     @GetMapping("/username")
-    public Optional<Admin> findAdminsByUsername(@RequestParam String username) {
-        return adminService.findAdminByUsername(username);
+    public Optional<Admin> findAdminByEmail(@RequestParam String email) {
+        return adminService.findAdminByEmail(email);
     }
 
     @GetMapping("/verwijder/{id}")
@@ -119,7 +115,7 @@ public class AdminController {
     public ResponseEntity<?> deleteDriver(@PathVariable int id) {
         try {
             Optional<Driver> driver = personService.getDriverById(id);
-            logger.error("driver is opgehaald");
+            logger.error("Driver is opgehaald");
             if (driver.isPresent()) {
                 personService.deleteDriver(driver.get());
                 logger.error("Driver is verwijderd");
@@ -185,10 +181,28 @@ public class AdminController {
         URI baseUri = getBaseUri(request);
         return baseUri.resolve(String.valueOf(idPerson));
     }
-}
 
-class ConversationNotFoundException extends RuntimeException {
-    public ConversationNotFoundException(String message) {
-        super(message);
+    @GetMapping("/deelnemer/all")
+    public List<Participant> getAllParticipants() {
+        return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/verwijderen/{id}")
+    public ResponseEntity<?> deleteParticipant(@PathVariable int id) {
+        try {
+            Optional<Participant> participant = personService.findParticipantById(id);
+            logger.error("Deelnemer wordt opgehaald");
+            if (participant.isPresent()) {
+                personService.deleteParticipant(participant.get());
+                logger.error("Deelnemer is verwijderd");
+                return ResponseEntity.noContent().build();
+            } else {
+                logger.error("Deelnemer is niet gevonden");
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 }
+

@@ -1,8 +1,6 @@
 package dt23.gabbers.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 public class Driver extends Person {
     @JsonProperty("license")
@@ -18,12 +16,11 @@ public class Driver extends Person {
     @JsonProperty("availabilityFriday")
     private boolean availabilityFriday;
 
-    public Driver(int idPerson, String username, String password, String firstname, String prefix, String surname,
+    public Driver(int idPerson, String firstname, String prefix, String surname, String password,
                   String email, String phoneNumber, boolean license, boolean availabilityMonday,
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
-        super(idPerson, username, password, firstname, prefix, surname, email, phoneNumber);
-
+        super(idPerson, password, firstname, prefix, surname, email, phoneNumber);
         this.license = license;
         this.availabilityMonday = availabilityMonday;
         this.availabilityTuesday = availabilityTuesday;
@@ -32,12 +29,7 @@ public class Driver extends Person {
         this.availabilityFriday = availabilityFriday;
     }
 
-
-    public Driver() {
-
-        }
-
-        @Override
+    @Override
         public String toString () {
             String personInfo = super.toString();
             return "Driver{" +

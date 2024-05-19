@@ -116,5 +116,10 @@ public class ConversationController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+    static class ConversationNotFoundException extends RuntimeException {
+        public ConversationNotFoundException(String message) {
+            super(message);
+        }
+    }
 }
 

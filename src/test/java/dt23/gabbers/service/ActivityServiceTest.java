@@ -4,6 +4,7 @@ import dt23.gabbers.DAO.JdbcParticipantDAO;
 import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.DAO.JdbcActivityDAO;
+import dt23.gabbers.repository.ActivityRepository;
 import dt23.gabbers.repository.WorkshopRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -19,14 +20,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class ActivityServiceTest {
     private JdbcActivityDAO aDao = Mockito.mock(JdbcActivityDAO.class);
     private JdbcParticipantDAO pDao = Mockito.mock(JdbcParticipantDAO.class);
+    private ActivityRepository aRepo = new ActivityRepository(aDao);
     private WorkshopRepository workshopRepository = new WorkshopRepository(pDao, aDao);
-    private ActivityService activityService = new ActivityService(aDao, workshopRepository);
+    private ActivityService activityService = new ActivityService(aRepo, workshopRepository);
 
     @Test
     void findActivityPerParticipant() {
         // Arrange
         List<Activity> mockingList = new ArrayList<>();
-        Participant testParticpant = new Participant(1, "Test", "Test", "T", null, "T", "T@T.nl", "06gaatjeniksaan", "1723CP", "16", "bovenbouw", null);
+        Participant testParticpant = new Participant(1, "Test",  "T", null, "T", "T@T.nl", "06gaatjeniksaan", "1723CP", "16", "bovenbouw", null);
         mockingList.add(new Activity(1, "Test", 1, 2, "1723CP", "16", 0.0, LocalDateTime.MIN, LocalDateTime.MAX, "bovenbouw", null));
         mockingList.add(new Activity(2, "Test2", 1, 2, "9999AB", "1", 125.0, LocalDateTime.MIN, LocalDateTime.MAX, "bovenbouw", null));
 
@@ -44,8 +46,8 @@ class ActivityServiceTest {
         // Arrange
         List<Participant> mockingList = new ArrayList<>();
         Activity testActivity = new Activity(1, "Test", 1, 2, "9999AB", "23", 0.0, LocalDateTime.MIN, LocalDateTime.MAX, "senioren", null);
-        mockingList.add(new Participant(1, "Test", "test", "test", "test", "test", "test", "test", "test", "test", "test", null));
-        mockingList.add(new Participant(2, "Test", "test", "test", "test", "test", "test", "test", "test", "test", "test", null));
+        mockingList.add(new Participant(1,  "test", "test", "test", "test", "test", "test", "test", "test", "test", null));
+        mockingList.add(new Participant(2,  "test", "test", "test", "test", "test", "test", "test", "test", "test", null));
 
         Mockito.when(pDao.getParticipantByActivityId(1)).thenReturn(mockingList);
 

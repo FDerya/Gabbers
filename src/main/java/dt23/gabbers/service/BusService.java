@@ -1,7 +1,6 @@
 package dt23.gabbers.service;
 
 import dt23.gabbers.model.Bus;
-import dt23.gabbers.model.Driver;
 import dt23.gabbers.repository.BusRepository;
 import dt23.gabbers.DAO.JdbcBusDAO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,15 +15,14 @@ public class BusService {
     private BusRepository busRepository;
 
     @Autowired
-    public BusService(JdbcBusDAO jdbcBusDAO, BusRepository busRepository) {
+    public BusService(BusRepository busRepository) {
         this.jdbcBusDAO = jdbcBusDAO;
         this.busRepository = busRepository;
     }
 
     public void saveBus(Bus bus) {
-        busRepository.saveBus(bus);
+        busRepository.saveBus(bus);}
 
-    }
 
     public Optional<Bus> findBusById(String numberPlateBus) {
         return busRepository.findBusById(numberPlateBus);
@@ -43,12 +41,6 @@ public class BusService {
 
     }
 
-    public List<Bus > findBusPerDriver (Driver driver){
-        return busRepository.getBusPerDriver(driver.getIdPerson());
-    }
 
-    public Optional<Driver> findDriverById(Bus bus) {
-        return busRepository.findDriverById(bus.getDriver().getIdPerson());
-    }
 
 }
