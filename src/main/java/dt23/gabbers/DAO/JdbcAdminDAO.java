@@ -126,7 +126,8 @@ public class JdbcAdminDAO implements AdminDAO {
                     resultSet.getString("lastname"),
                     resultSet.getString("hash"),
                     resultSet.getString("salt")
-                    );
+            );
         }
     }
 }
+

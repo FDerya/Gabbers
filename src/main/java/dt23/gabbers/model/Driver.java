@@ -21,24 +21,13 @@ public class Driver extends Person {
                   boolean availabilityTuesday, boolean availabilityWednesday, boolean availabilityThursday,
                   boolean availabilityFriday) {
         super(idPerson, password, firstname, prefix, surname, email, phoneNumber);
-
-            this.license = license;
-            this.availabilityMonday = availabilityMonday;
-            this.availabilityTuesday = availabilityTuesday;
-            this.availabilityWednesday = availabilityWednesday;
-            this.availabilityThursday = availabilityThursday;
-            this.availabilityFriday = availabilityFriday;
-        }
-
-
-//            public Driver() {
-//                    this(0, null, null, null, null,
-//                            null, true, false, false, false,
-//                            false, false);
-//                }
-//
-//            public Driver(int i, Object o, Object o1, Object o2, Object o3, Object o4, boolean b, boolean b1, boolean b2, boolean b3, boolean b4, boolean b5) {
-//            }
+        this.license = license;
+        this.availabilityMonday = availabilityMonday;
+        this.availabilityTuesday = availabilityTuesday;
+        this.availabilityWednesday = availabilityWednesday;
+        this.availabilityThursday = availabilityThursday;
+        this.availabilityFriday = availabilityFriday;
+    }
 
     @Override
         public String toString () {
