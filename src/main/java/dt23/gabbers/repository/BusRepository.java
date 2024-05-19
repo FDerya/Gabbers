@@ -11,7 +11,6 @@ import java.util.Optional;
 
 @Repository
 public class BusRepository {
-
     private JdbcBusDAO jdbcBusDAO;
     private JdbcDriverDAO jdbcDriverDAO;
 
@@ -25,6 +24,7 @@ public class BusRepository {
     public void saveBus(Bus bus) {
         jdbcBusDAO.saveBus(bus);
     }
+
 
     /*
     Finds bus through numberPlateBus, if it exists,

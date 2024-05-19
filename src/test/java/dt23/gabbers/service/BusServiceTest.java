@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
  class BusServiceTest {
 
-
     private final JdbcBusDAO bDao = Mockito.mock(JdbcBusDAO.class);
     private final JdbcDriverDAO dDao = Mockito.mock(JdbcDriverDAO.class);
     private final BusRepository busRepository = new BusRepository(bDao, dDao);
@@ -43,7 +42,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
         // Assert
         assertEquals(expected, actual);
-
     }
 
 }

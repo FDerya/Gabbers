@@ -57,7 +57,6 @@ public class AdminController {
         }
     }
 
-
     @GetMapping("/{id}")
     public Optional<Admin> getAdminById(@PathVariable int id) {
         return adminService.findAdminById(id);
@@ -209,6 +208,7 @@ public class AdminController {
         }
 
     }
+
         // Bus
     @PutMapping("/bus/createUpdate/{numberPlateBus}")
     ResponseEntity<?> updateCreateBus(@RequestBody Bus bus, @PathVariable("numberPlateBus") String numberPlateBus) {

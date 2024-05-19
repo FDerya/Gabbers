@@ -66,6 +66,7 @@ public class JdbcBusDAO implements BusDAO {
         String sql = "DELETE FROM Bus WHERE numberPlateBus = ?";
         jdbcTemplate.update(sql, numberPlateBus);
     }
+
     // RowMapper is used to read each row in the ResultSet and convert it into a Bus object.
     private class BusRowMapper implements RowMapper<Bus> {
         @Override
