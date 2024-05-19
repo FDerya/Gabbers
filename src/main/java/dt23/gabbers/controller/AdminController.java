@@ -1,23 +1,24 @@
 package dt23.gabbers.controller;
 
+import dt23.gabbers.model.Admin;
 import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
+import dt23.gabbers.model.Participant;
+import dt23.gabbers.service.AdminService;
 import dt23.gabbers.service.BusService;
+import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import dt23.gabbers.model.Admin;
-import dt23.gabbers.service.AdminService;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/admin")
@@ -26,14 +27,18 @@ public class AdminController {
     private AdminService adminService;
     private PersonService personService;
     private BusService busService;
-    private final HttpServletRequest request;
+    private ConversationService conversationService;
+    private HttpServletRequest request;
 
     @Autowired
-    public AdminController(AdminService adminService, PersonService personService,BusService busService, HttpServletRequest request) {
+    public AdminController(AdminService adminService, PersonService personService,BusService busService, HttpServletRequest request,
+                           ConversationService conversationService) {
         this.adminService = adminService;
         this.personService = personService;
         this.busService = busService;
+        this.conversationService = conversationService;
         this.request = request;
+
     }
 
     @PutMapping("/update/{id}")
@@ -51,7 +56,6 @@ public class AdminController {
                     .body(admin);
         }
     }
-
 
 
     @GetMapping("/{id}")
@@ -115,7 +119,7 @@ public class AdminController {
     public ResponseEntity<?> deleteDriver(@PathVariable int id) {
         try {
             Optional<Driver> driver = personService.getDriverById(id);
-            logger.error("driver is opgehaald");
+            logger.error("Driver is opgehaald");
             if (driver.isPresent()) {
                 personService.deleteDriver(driver.get());
                 logger.error("Driver is verwijderd");
@@ -152,7 +156,6 @@ public class AdminController {
         }
     }
 
-
     private String mapDayToColumn(String day) {
         switch (day.toLowerCase()) {
             case "maandag":
@@ -171,7 +174,6 @@ public class AdminController {
     }
 
     // Voor de Uri's. Misschien hiervoor ook een aparte klasse maken??
-
     private URI getBaseUri(HttpServletRequest request) {
         String requestUri = request.getRequestURI();
         String baseUriString = request.getScheme() + "://" + request.getServerName() + ":" +
@@ -184,7 +186,30 @@ public class AdminController {
         return baseUri.resolve(String.valueOf(idPerson));
     }
 
-    // Bus
+    @GetMapping("/deelnemer/all")
+    public List<Participant> getAllParticipants() {
+        return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/verwijderen/{id}")
+    public ResponseEntity<?> deleteParticipant(@PathVariable int id) {
+        try {
+            Optional<Participant> participant = personService.findParticipantById(id);
+            logger.error("Deelnemer wordt opgehaald");
+            if (participant.isPresent()) {
+                personService.deleteParticipant(participant.get());
+                logger.error("Deelnemer is verwijderd");
+                return ResponseEntity.noContent().build();
+            } else {
+                logger.error("Deelnemer is niet gevonden");
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+
+    }
+        // Bus
     @PutMapping("/bus/createUpdate/{numberPlateBus}")
     ResponseEntity<?> updateCreateBus(@RequestBody Bus bus, @PathVariable("numberPlateBus") String numberPlateBus) {
         Optional<Bus> optionalBus = busService.findBusById(numberPlateBus);
