@@ -33,6 +33,10 @@ public class Conversation {
         this.response = response;
     }
 
+    public Conversation(){
+
+    }
+
     @Override
     public String toString() {
         return "Conversation{" +

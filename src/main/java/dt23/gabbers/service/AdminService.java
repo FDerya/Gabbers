@@ -25,6 +25,7 @@ public class AdminService {
     public Optional<Admin> findAdminById(int id){
         return adminRepository.findAdminById(id);
     }
+
     // TODO check toevoegen of admin klopt
     public Optional<Admin> findAdminByEmail(String email){
         return adminRepository.findAdminByEmail(email);
@@ -45,4 +46,5 @@ public class AdminService {
         return adminRepository.findAllAdmins();
     }
 }
+
 

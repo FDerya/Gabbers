@@ -20,8 +20,8 @@ public class AdminRepository {
     }
 
     // READ
-    public Optional<Optional<Admin>> findAdminById(int idAdmin){
-        return Optional.ofNullable(jdbcAdminDAO.findAdminById(idAdmin));
+    public Optional<Admin> findAdminById(int idAdmin){
+        return jdbcAdminDAO.findAdminById(idAdmin);
     }
     public Optional<Admin> findAdminByEmail(String email){
         return jdbcAdminDAO.findAdminByEmail(email);
@@ -49,4 +49,6 @@ public class AdminRepository {
     }
 
 }
+
+
 
