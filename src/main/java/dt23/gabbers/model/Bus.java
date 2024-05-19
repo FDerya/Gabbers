@@ -38,8 +38,6 @@ public class Bus {
     }
 
    //  Method
-
-
     @Override
     public String toString() {
         return "Bus{" +
@@ -47,13 +45,8 @@ public class Bus {
                 ", capacity=" + capacity +
                 ", driver=" + (driver != null ? driver.toString() : "null") +
                 '}';
-//    @Override
-//    public String toString() {
-//        return "Bus{" +
-//                "numberPlateBus='" + numberPlateBus + '\'' +
-//                ", driver=" + driver +
-//                ", capacity=" + capacity +
-//                '}';
+
+
     }
 
 

@@ -6,7 +6,6 @@ import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -27,7 +26,10 @@ public class BusRepository {
         jdbcBusDAO.saveBus(bus);
     }
 
-
+    /*
+    Finds bus through numberPlateBus, if it exists,
+    it will find driver assigned to it by numberPlateBus and make it optional driver and set it for the bus.
+    */
     public Optional<Bus> findBusById(String numberPlateBus) {
         Optional<Bus> optionalBus = jdbcBusDAO.findBusById(numberPlateBus);
         optionalBus.ifPresent(bus -> {
