@@ -1,8 +1,10 @@
 package dt23.gabbers.model;
 
+import org.springframework.stereotype.Component;
+
 import java.util.ArrayList;
 import java.util.List;
-
+@Component
 public class Participant extends Person {
     private String zipCode;
     private String houseNumber;
