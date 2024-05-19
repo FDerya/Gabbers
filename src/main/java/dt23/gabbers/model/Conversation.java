@@ -23,8 +23,8 @@ public class Conversation {
     @JsonProperty("response")
     private String response;
 
-    public Conversation(int idConversation, int idPerson, int idAdmin, LocalDateTime timeStamp, String message,
-                        String response) {
+    public Conversation(int idConversation, int idPerson, int idAdmin, LocalDateTime timeStamp,
+                        String message, String response) {
         this.idConversation = idConversation;
         this.idPerson = idPerson;
         this.idAdmin = idAdmin;
@@ -45,6 +45,7 @@ public class Conversation {
                 '}';
     }
 
+    // Getters en Setters
     public int getIdConversation() {
         return idConversation;
     }

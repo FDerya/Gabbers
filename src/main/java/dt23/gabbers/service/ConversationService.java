@@ -43,7 +43,6 @@ public class ConversationService {
         }
     }
 
-
     public Conversation getConversationById(int idConversation) {
         return conversationRepository.getConversationById(idConversation);
     }
@@ -63,3 +62,4 @@ public class ConversationService {
         return conversationRepository.getAllConversations();
     }
 }
+

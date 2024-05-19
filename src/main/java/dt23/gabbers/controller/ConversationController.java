@@ -13,14 +13,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/gesprek")
 public class ConversationController {
     private static final Logger logger = LoggerFactory.getLogger(ConversationController.class);
-    private AdminService adminService;
-    private PersonService personService;
-    private ConversationService conversationService;
+    private final AdminService adminService;
+    private final PersonService personService;
+    private final ConversationService conversationService;
 
     @Autowired
     public ConversationController(AdminService adminService, PersonService personService,
@@ -37,7 +38,7 @@ public class ConversationController {
             conversationService.addConversation(conversation);
             return ResponseEntity.status(HttpStatus.CREATED).build();
         } catch (Exception e) {
-            logger.error("Er is een fout opgetreden tijdens het opslaan van het gesprek" + e.getMessage());
+            logger.error("Er is een fout opgetreden tijdens het opslaan van het gesprek", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -47,12 +48,21 @@ public class ConversationController {
     public ResponseEntity<Conversation> getConversationById(@PathVariable int idGesprek) {
         try {
             Conversation conversation = conversationService.getConversationById(idGesprek);
-            if (conversation != null) {
-                return ResponseEntity.ok(conversation);
-            } else {
-                return ResponseEntity.notFound().build();
-            }
+            return ResponseEntity.of(Optional.ofNullable(conversation));
+        } catch (ConversationNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/allemaal")
+    public ResponseEntity<List<Conversation>> getAllConversations() {
+        try {
+            List<Conversation> conversations = conversationService.getAllConversations();
+            return ResponseEntity.ok(conversations);
+        } catch (Exception e) {
+            logger.error("Failed to retrieve conversations", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -63,6 +73,7 @@ public class ConversationController {
             List<Conversation> conversations = conversationService.getConversationByIdAdmin(idAdmin);
             return ResponseEntity.ok(conversations);
         } catch (Exception e) {
+            logger.error("Failed to retrieve conversations for admin id: " + idAdmin, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -73,13 +84,15 @@ public class ConversationController {
             List<Conversation> conversations = conversationService.getConversationByIdPerson(idPersoon);
             return ResponseEntity.ok(conversations);
         } catch (Exception e) {
+            logger.error("Failed to retrieve conversations for person id: " + idPersoon, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     // Update
     @PutMapping("/bijwerken/{idGesprek}")
-    public ResponseEntity<?> updateConversation(@PathVariable int idGesprek, @RequestBody Conversation conversation) {
+    public ResponseEntity<?> updateConversation(@PathVariable int idGesprek,
+                                                @RequestBody Conversation conversation) {
         try {
             conversation.setIdConversation(idGesprek);
             conversationService.updateConversation(conversation);
@@ -105,21 +118,9 @@ public class ConversationController {
         }
     }
 
-    // List
-    @GetMapping("/allemaal")
-    public ResponseEntity<List<Conversation>> getAllConversations() {
-        try {
-            List<Conversation> conversations = conversationService.getAllConversations();
-            return ResponseEntity.ok(conversations);
-        } catch (Exception e) {
-            logger.error("Failed to retrieve conversations", e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
     static class ConversationNotFoundException extends RuntimeException {
         public ConversationNotFoundException(String message) {
             super(message);
         }
     }
 }
-
