@@ -115,7 +115,7 @@ public class AdminController {
     public ResponseEntity<?> deleteDriver(@PathVariable int id) {
         try {
             Optional<Driver> driver = personService.getDriverById(id);
-            logger.error("driver is opgehaald");
+            logger.error("Driver is opgehaald");
             if (driver.isPresent()) {
                 personService.deleteDriver(driver.get());
                 logger.error("Driver is verwijderd");
