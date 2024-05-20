@@ -15,43 +15,36 @@ public class AdminService {
         this.adminRepository = adminRepository;
     }
 
+    // CREATE
     public void addAdmin(Admin admin) {
-        if (checkAdmin(admin)) {
-            adminRepository.addAdmin(admin);
-        }
+        adminRepository.addAdmin(admin);
     }
-    public Optional<Admin> findAdminById(int idAdmin){
-        return adminRepository.findAdminById(idAdmin);
+
+    // READ
+    // TODO check toevoegen of admin klopt
+    public Optional<Admin> findAdminById(int id){
+        return adminRepository.findAdminById(id);
     }
-    public List<Admin> findAllAdmins(){
-        return adminRepository.findAllAdmins();
+
+    // TODO check toevoegen of admin klopt
+    public Optional<Admin> findAdminByEmail(String email){
+        return adminRepository.findAdminByEmail(email);
     }
+
+    // UPDATE
     public void updateAdmin(Admin admin) {
-        if (checkAdmin(admin)) {
-            adminRepository.updateAdmin(admin);
-        }
+        adminRepository.updateAdmin(admin);
     }
-    public Optional<Admin> findAdminByUsername(String username){
-        return adminRepository.findAdminByUsername(username);
-    }
+
+    // DELETE
     public void deleteAdmin(Admin admin){
         adminRepository.deleteAdmin(admin);
     }
 
-    boolean checkAdmin(Admin admin){
-        return (checkUsername(admin));
-    }
-    private boolean checkEmail(Admin admin) {
-        if (admin.getEmail().matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*(\\\\.[A-Za-z]{2,3})$")) {
-            System.out.println("perfect");
-            return true;
-        }
-        return false;
-
-    }
-    private boolean checkUsername(Admin admin) {
-        if (admin.getUsername().matches("[a-zA-Z]{1,45}")) {
-            return (admin.getUsername().length() <= 45);
-        }return false;
+    // LIST
+    public List<Admin> findAllAdmins(){
+        return adminRepository.findAllAdmins();
     }
 }
+
+

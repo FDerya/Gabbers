@@ -27,13 +27,12 @@ public class RegistrationService {
             } else {
                 personRepository.addParticipant((Participant) person);
             }
-            return person.getUsername() + " toegevoegd";
+            return person.getEmail() + " toegevoegd";
         }
         return ERROR_REGISTRATING;
     }
 
     public boolean checkForDuplicatesInDatabase(Person person) {
-        return !personRepository.findUsername(person.getUsername()) && !adminRepository.findUsername(person.getUsername())
-                && !personRepository.findEmail(person.getEmail()) && !adminRepository.findEmail(person.getEmail());
+        return !personRepository.findEmail(person.getEmail()) && adminRepository.findAdminByEmail(person.getEmail()).isEmpty();
     }
 }

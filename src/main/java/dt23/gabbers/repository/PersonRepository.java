@@ -83,7 +83,6 @@ public class PersonRepository {
 
     public Optional<Driver> getDriverById(int idPerson) {
         return jdbcDriverDAO.getDriverById(idPerson);
-
     }
 
     public List<Driver> getAllDrivers() {
@@ -98,30 +97,23 @@ public class PersonRepository {
     public void deleteDriver(Driver driver) {
         jdbcDriverDAO.deleteDriver(driver);
         jdbcPersonDAO.deletePerson(driver.getIdPerson());
-
     }
 
     public List<Driver> getDriversByAvailability(String availabilityColumn) {
         return jdbcDriverDAO.getDriversByAvailability(availabilityColumn);
-
     }
 
     public List<Driver> getAvailabilityByIdPerson(int idPerson, boolean availability) {
         return jdbcDriverDAO.getAvailabilityByIdPerson(idPerson, availability);
-
     }
 
 
-    public String getSalt(String username) {
-        return jdbcPersonDAO.getSalt(username);
+    public String getSalt(String email) {
+        return jdbcPersonDAO.getSalt(email);
     }
 
-    public String getHash(String username) {
-        return jdbcPersonDAO.getHash(username);
-    }
-
-    public boolean findUsername(String username) {
-        return jdbcPersonDAO.findUsername(username);
+    public String getHash(String email) {
+        return jdbcPersonDAO.getHash(email);
     }
 
     public boolean findEmail(String email) {

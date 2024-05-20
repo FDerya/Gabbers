@@ -1,10 +1,8 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
-import dt23.gabbers.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
@@ -32,21 +30,30 @@ public class JdbcPersonDAO implements PersonDAO {
                 .intValue();    }
 
     @Override
-    public Optional<Person> findPersonById(int idPerson) { return null; }
+    public Optional<Person> findPersonById(int idPerson) {
+        String sql = "SELECT * FROM Person WHERE idPerson = ?";
+        try {
+            return Optional.ofNullable(jdbcTemplate.queryForObject(sql, new Object[]{idPerson}, Person.class));
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
+    }
+
 
     @Override
-    public List<Person> findAllPersons() {
-        return null;
+    public List<Person> findAllPersons() { return null;
+        /*String sql = "SELECT * FROM Person";
+        return jdbcTemplate.query(sql, );*/
     }
 
     public void updatePerson(Person person) {
-        String sql = "UPDATE Person SET username = ?, firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
-        jdbcTemplate.update(sql, person.getUsername(), person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
+        String sql = "UPDATE Person SET firstName = ?, prefix = ?, surname = ?, email = ?, phoneNumber = ? WHERE idPerson = ?";
+        jdbcTemplate.update(sql, person.getFirstname(), person.getPrefix(), person.getSurname(), person.getEmail(), person.getPhoneNumber(), person.getIdPerson());
     }
 
-    public String getSalt(String username) {
-        String sql = "SELECT salt FROM Person WHERE username = ?";
-        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+    public String getSalt(String email) {
+        String sql = "SELECT salt FROM Person WHERE email = ?";
+        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
             if (rs.next()) {
                 return rs.getString("salt").trim();
             } else {
@@ -55,21 +62,15 @@ public class JdbcPersonDAO implements PersonDAO {
         });
     }
 
-    public String getHash(String username) {
-        String sql = "SELECT hash FROM Person WHERE username = ?";
-        return jdbcTemplate.query(sql, new Object[]{username}, rs -> {
+    public String getHash(String email) {
+        String sql = "SELECT hash FROM Person WHERE email = ?";
+        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
             if (rs.next()) {
                 return rs.getString("hash").trim();
             } else {
                 return null;
             }
         });
-    }
-
-    public boolean findUsername(String username) {
-        String sql = "Select COUNT(*) from Person where username=?;";
-        int count = jdbcTemplate.queryForObject(sql, Integer.class, username);
-        return count > 0;
     }
 
     public boolean findEmail(String email) {
@@ -91,7 +92,6 @@ public class JdbcPersonDAO implements PersonDAO {
 
     private Map<String, Object> mapInsertParameters(Person person) {
         Map<String, Object> insertParameters = new HashMap<>();
-        insertParameters.put("username", person.getUsername());
         insertParameters.put("hash", person.getHash());
         insertParameters.put("salt", person.getSalt());
         insertParameters.put("firstname", person.getFirstname());
@@ -101,12 +101,5 @@ public class JdbcPersonDAO implements PersonDAO {
         insertParameters.put("phoneNumber", person.getPhoneNumber());
         return insertParameters;
     }
-
-/*    public int addPerson(Person person) {
-        SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
-        return simpleJdbcInsert.withTableName("Person")
-                .usingGeneratedKeyColumns("idPerson")
-                .executeAndReturnKey(mapInsertParameters(person)).intValue();
-    }*/
 }
 

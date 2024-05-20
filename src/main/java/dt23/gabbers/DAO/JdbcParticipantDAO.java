@@ -4,15 +4,11 @@ import dt23.gabbers.model.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.*;
 
 @Repository
@@ -88,7 +84,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
     private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
-        String username = rs.getString("username");
         String password = rs.getString("hash");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
@@ -98,7 +93,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         String zipCode = rs.getString("zipCode");
         String houseNumber = rs.getString("houseNumber");
         String ageCategory = rs.getString("ageCategory");
-        return new Participant(idPerson, username, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
+        return new Participant(idPerson, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
     };
 
     private class ParticipantRowMapper implements RowMapper<Participant> {
@@ -106,7 +101,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         public Participant mapRow(ResultSet resultSet, int rowNumber)
                 throws SQLException {
             return new Participant(resultSet.getInt("idPerson"),
-                    resultSet.getString("username"),
                     resultSet.getString("hash"),
                     resultSet.getString("firstName"),
                     resultSet.getString("prefix"),
@@ -152,7 +146,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
         private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
             int idPerson = rs.getInt("idPerson");
-            String username = rs.getString("username");
             String password = rs.getString("password");
             String firstName = rs.getString("firstName");
             String prefix = rs.getString("prefix");
@@ -162,10 +155,11 @@ public class JdbcParticipantDAO implements ParticipantDAO {
             String zipCode = rs.getString("zipCode");
             String houseNumber = rs.getString("houseNumber");
             String ageCategory = rs.getString("ageCategory");
-            return new Participant(idPerson, username, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
+            return new Participant(idPerson, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
         };
 
 
     }
 }
+
 

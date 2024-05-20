@@ -31,9 +31,9 @@ public class JdbcDriverDAO implements DriverDAO {
     public void addDriver(Driver driver) {
         try {
             int idPerson = personDAO.addPerson(driver);
-        String sql = "INSERT INTO Driver (licence, availabilityMonday, availabilityTuesday, " +
-                "availabilityWednesday, availabilityThursday, availabilityFriday, idPerson) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO Driver (licence, availabilityMonday, availabilityTuesday, " +
+                    "availabilityWednesday, availabilityThursday, availabilityFriday, idPerson) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
             String driverSql = "INSERT INTO Driver (idPerson, licence, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +
@@ -51,10 +51,10 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public Optional<Driver> getDriverById(int idPerson) {
         try {
-            String sql = "SELECT p.idPerson, p.username, p.firstName, p.prefix, p.surname, p.email, p.phoneNumber, " +
+            String sql = "SELECT p.idPerson, p.firstName, p.prefix, p.surname, p.email, p.phoneNumber, " +
                     "d.licence, d.availabilityMonday, d.availabilityTuesday, d.availabilityWednesday, " +
                     "d.availabilityThursday, d.availabilityFriday FROM Driver d INNER JOIN Person p ON d.idPerson " +
-                    "= p.idPerson WHERE d.idPerson = ? LIMIT 1";
+                    "= p.idPerson WHERE d.idPerson = ?";
 
             return jdbcTemplate.queryForObject(sql, new Object[]{idPerson}, (resultSet, i) -> {
                 Driver driver = driverRowMapper.mapRow(resultSet, i);
@@ -119,7 +119,7 @@ public class JdbcDriverDAO implements DriverDAO {
         }
     }
 
-@Override
+    @Override
     public List<Driver> getDriversByAvailability(String availabilityColumn) {
         String sql = "SELECT d.*, p.* FROM Driver d INNER JOIN Person p ON d.idPerson = p.idPerson WHERE d." +
                 availabilityColumn + " = ?";
@@ -133,8 +133,8 @@ public class JdbcDriverDAO implements DriverDAO {
     }
 
     private final RowMapper<Driver> driverRowMapper = (rs, rowNum) -> {
-        int idPerson = rs.getInt("idPerson") - 1;
-        String userName = rs.getString("userName");
+        int idPerson = rs.getInt("idPerson");
+        System.out.println("IdPerson = " + idPerson);
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
@@ -147,8 +147,9 @@ public class JdbcDriverDAO implements DriverDAO {
         boolean availabilityThursday = rs.getBoolean("availabilityThursday");
         boolean availabilityFriday = rs.getBoolean("availabilityFriday");
 
-        return new Driver(idPerson, userName, firstName, prefix, surname,
+        return new Driver(idPerson, firstName, prefix, surname, "BLABLA",
                 email, phoneNumber, license, availabilityMonday, availabilityTuesday,
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };
 }
+
