@@ -37,18 +37,15 @@ public class BusController {
         }
     }
 
-
     @GetMapping("/{numberPlateBus}")
     public Bus getBusByNumberPlate(@PathVariable String numberPlateBus) {
         return busService.findBusById(numberPlateBus).orElse(null);
     }
 
-
     @GetMapping("/all")
     public List<Bus> getAllBuses() {
         return busService.findAllBuses();
     }
-
 
     @DeleteMapping("/delete/{numberPlateBus}")
     public void deleteBus(@PathVariable String numberPlateBus) {

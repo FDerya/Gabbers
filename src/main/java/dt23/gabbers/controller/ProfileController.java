@@ -5,16 +5,11 @@ import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ActivityService;
+import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.net.URI;
-import java.util.List;
-import java.util.Optional;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/profiel")
@@ -28,6 +23,7 @@ public class ProfileController {
         this.activityService = activityService;
     }
 
+/*  Volgens mij kan deze methode eruit: in je eigen profiel kun je geen nieuwe participant aanmaken.
     // Participant
     @PostMapping("/deelnemer/nieuw")
     ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
@@ -35,7 +31,7 @@ public class ProfileController {
         URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
         String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
         return ResponseEntity.created(uri).body(responseMessage);
-    }
+    }*/
 
     // Read
     @GetMapping("/deelnemer/{code}")
@@ -51,20 +47,24 @@ public class ProfileController {
     }
 
     // Update
-    @PutMapping("/deelnemer/{id}")
-    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
-        Optional<Participant> part = personService.findParticipantById(id);
-        if (part.isPresent()) {
-            participant.setIdPerson(id);
-            personService.updateParticipant(participant);
-            return ResponseEntity.ok().body(participant);
-
-        } else {
-            personService.addParticipant(participant);
-            URI uri = URI.create(String.format("http://localhost:8080/profiel/deelnemer/%d", participant.getIdPerson()));
-            return ResponseEntity.created(uri).body(participant);
-        }
-    }
+    // Zelfde geldt voor hier: het is goed om je eigen profiel te kunnen updaten, maar je moet geen nieuwe Participant
+    // kunnen maken vanuit je eigen profiel.
+//    @PutMapping("/update/{id}")
+//    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
+//        Optional<Participant> part = getParticipantById(id);
+//        if (part.isPresent()) {
+//            participant.setIdPerson(id);
+//            personService.updateParticipant(participant);
+//            return ResponseEntity.ok().body(participant);
+//
+//        } else {
+//            personService.addParticipant(participant);
+//            URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
+//                    id));
+//            return ResponseEntity.created(uri)
+//                    .body(participant);
+//        }
+//    }
     // Delete
     @DeleteMapping("/deelnemer/{code}")
     public @ResponseBody void deleteParticipant(@PathVariable int code) {
@@ -137,13 +137,13 @@ public class ProfileController {
 
 
     // Activity
-    // Read
+        // Read
 
-    // Update
+        // Update
 
-    // Delete
+        // Delete
 
-    // List
+        // List
 
     // Conversation
 

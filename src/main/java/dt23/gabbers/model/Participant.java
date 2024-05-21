@@ -11,8 +11,8 @@ public class Participant extends Person {
     private String ageCategory;
     public List<Activity> activityList = new ArrayList<>();
 
-    public Participant(int idPerson, String hash, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
-        super(idPerson, hash, firstName, prefix, surname, email, phoneNumber);
+    public Participant(int idPerson, String firstName, String prefix, String surname, String email, String phoneNumber, String zipCode, String houseNumber, String ageCategory, List<Activity> activityList) {
+        super(idPerson, firstName, prefix, surname, email, phoneNumber);
         this.zipCode = zipCode;
         this.houseNumber = houseNumber;
         this.ageCategory = ageCategory;

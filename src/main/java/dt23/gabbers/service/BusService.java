@@ -36,6 +36,7 @@ public class BusService {
         busRepository.updateBus(bus);
     }
 
+
     public void deleteBus(String numberPlateBus) {
         busRepository.deleteBus(numberPlateBus);
 

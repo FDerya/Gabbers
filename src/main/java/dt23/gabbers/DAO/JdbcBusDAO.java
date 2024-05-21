@@ -1,17 +1,13 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Bus;
-import dt23.gabbers.model.Driver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-
-import javax.sql.DataSource;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,25 +15,18 @@ import java.util.Optional;
 public class JdbcBusDAO implements BusDAO {
     private final JdbcTemplate jdbcTemplate;
 
-  //  private JdbcDriverDAO jdbcDriverDAO;
-    private final DataSource dataSource;
 
     @Autowired
-    public JdbcBusDAO(JdbcTemplate jdbcTemplate, DataSource dataSource) {
+    public JdbcBusDAO(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.dataSource = dataSource;
-     //   this.jdbcDriverDAO = jdbcDriverDAO;
+
     }
 
     @Override
     public void saveBus(Bus bus) {
-
             String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
-       
         jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getCapacity());
 
-
-           // jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getDriver().getIdPerson(), bus.getCapacity());
         }
 
         @Override
@@ -49,7 +38,6 @@ public class JdbcBusDAO implements BusDAO {
         }else{
             return Optional.of(resultList.get(0));
         }
-     //   return resultList.isEmpty() ? Optional.empty() : Optional.of(resultList.get(0));
     }
 
     public int getDriverId(String numberPlateBus) {
@@ -71,12 +59,7 @@ public class JdbcBusDAO implements BusDAO {
         } catch (DataAccessException e) {
             System.out.println("An error occurred while updating Bus: " + e.getMessage());
         }
-
-
           }
-
-
-
 
     @Override
     public void deleteBus(String numberPlateBus) {
@@ -84,10 +67,7 @@ public class JdbcBusDAO implements BusDAO {
         jdbcTemplate.update(sql, numberPlateBus);
     }
 
-
-
-
-    // RowMapper to convert JDBC query results to Java Bus objects, ignoring driver details
+    // RowMapper is used to read each row in the ResultSet and convert it into a Bus object.
     private class BusRowMapper implements RowMapper<Bus> {
         @Override
         public Bus mapRow(ResultSet rs, int rowNum) throws SQLException {
