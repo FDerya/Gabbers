@@ -1,10 +1,8 @@
 package dt23.gabbers.DAO;
 
 import dt23.gabbers.model.Person;
-import dt23.gabbers.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
@@ -32,11 +30,20 @@ public class JdbcPersonDAO implements PersonDAO {
                 .intValue();    }
 
     @Override
-    public Optional<Person> findPersonById(int idPerson) { return null; }
+    public Optional<Person> findPersonById(int idPerson) {
+        String sql = "SELECT * FROM Person WHERE idPerson = ?";
+        try {
+            return Optional.ofNullable(jdbcTemplate.queryForObject(sql, new Object[]{idPerson}, Person.class));
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
+    }
+
 
     @Override
-    public List<Person> findAllPersons() {
-        return null;
+    public List<Person> findAllPersons() { return null;
+        /*String sql = "SELECT * FROM Person";
+        return jdbcTemplate.query(sql, );*/
     }
 
     public void updatePerson(Person person) {
