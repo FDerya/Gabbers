@@ -8,8 +8,14 @@ import dt23.gabbers.service.ActivityService;
 import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/profiel")
@@ -35,7 +41,8 @@ public class ProfileController {
 
     // Read
     @GetMapping("/deelnemer/{code}")
-    @ResponseBody Participant getParticipantById(@PathVariable("code") int idParticipant) {
+    @ResponseBody
+    Participant getParticipantById(@PathVariable("code") int idParticipant) {
         Optional<Participant> result = personService.findParticipantById(idParticipant);
         if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Deelnemer bestaat niet");
