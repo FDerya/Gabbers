@@ -1,5 +1,9 @@
 package dt23.gabbers.controller;
 
+
+import dt23.gabbers.model.Activity;
+import dt23.gabbers.model.Driver;
+import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.ActivityService;
 import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
@@ -21,7 +25,7 @@ public class ProfileController {
 
 /*  Volgens mij kan deze methode eruit: in je eigen profiel kun je geen nieuwe participant aanmaken.
     // Participant
-    @PostMapping("/nieuw")
+    @PostMapping("/deelnemer/nieuw")
     ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
         personService.addParticipant(participant);
         URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
@@ -30,6 +34,18 @@ public class ProfileController {
     }*/
 
     // Read
+    @GetMapping("/deelnemer/{code}")
+    @ResponseBody Participant getParticipantById(@PathVariable("code") int idParticipant) {
+        Optional<Participant> result = personService.findParticipantById(idParticipant);
+        if (result.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Deelnemer bestaat niet");
+        } else {
+            Participant participant = result.get();
+            participant.setIdPerson(idParticipant);
+            return participant;
+        }
+    }
+
     // Update
     // Zelfde geldt voor hier: het is goed om je eigen profiel te kunnen updaten, maar je moet geen nieuwe Participant
     // kunnen maken vanuit je eigen profiel.
@@ -50,15 +66,75 @@ public class ProfileController {
 //        }
 //    }
     // Delete
+    @DeleteMapping("/deelnemer/{code}")
+    public @ResponseBody void deleteParticipant(@PathVariable int code) {
+        Participant participantToDelete = getParticipantById(code);
+        personService.deleteParticipant(participantToDelete);
+    }
+
+    // List
+    @GetMapping("/deelnemer")
+    public List<Participant> getAllParticipants() {
+        return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/{id}/activiteiten")
+    public List<Activity> getAllActivities(@PathVariable int id) {
+        Optional<Participant> result = personService.findParticipantById(id);
+        if (result.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Geen gebruiker gevonden");
+        } else {
+            return activityService.findActivityPerParticipant(result.get());
+        }
+    }
+    @GetMapping("/deelnemer/achternaam/{surname}")
+    public List<Participant> getParticipantsBySurname(@PathVariable String surname) {
+        return personService.findParticipantBySurname(surname);
+    }
 
     // Driver
-        // Read
+    //Create & Update
+    @PutMapping("/chauffeur/{id}")
+    ResponseEntity<?> updateDriver(@PathVariable("id") int id, @RequestBody Driver driver) {
+        Optional<Driver> optionalDriver = personService.getDriverById(id);
+        if (optionalDriver.isPresent()) {
+            personService.updateDriver(driver);
+            return ResponseEntity.ok().body(driver);
+        } else {
+            personService.addDriver(driver);
+            URI uri = URI.create(String.format("http://localhost:8080/profiel/chauffeur/%d", driver.getIdPerson()));
+            return ResponseEntity.created(uri).body(driver);
+        }
+    }
 
-        // Update
+    // Read
+    @GetMapping("/chauffeur/{code}")
+    @ResponseBody Driver getDriverById(@PathVariable("code") int idDriver) {
+        Optional<Driver> result = personService.getDriverById(idDriver);
+        if (result.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Chauffeur bestaat niet");
+        } else {
+            Driver driver = result.get();
+            driver.setIdPerson(idDriver);
+            return driver;
+        }
+    }
 
-        // Delete
+    // Delete
+    @DeleteMapping("/chauffeur/{code}")
+    public @ResponseBody void deleteDriver(@PathVariable int code) {
+        Driver driverToDelete = getDriverById(code);
+        personService.deleteDriver(driverToDelete);
+    }
 
-        // List
+    // List
+    @GetMapping("/chauffeur")
+    public List<Driver> getAllDrivers() {
+        return personService.getAllDrivers();
+    }
+
+
+
 
     // Activity
         // Read
