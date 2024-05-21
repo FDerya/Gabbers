@@ -19,14 +19,37 @@ public class ProfileController {
         this.activityService = activityService;
     }
 
+/*  Volgens mij kan deze methode eruit: in je eigen profiel kun je geen nieuwe participant aanmaken.
     // Participant
-        // Read
+    @PostMapping("/nieuw")
+    ResponseEntity<?> addParticipant(@RequestBody Participant participant) {
+        personService.addParticipant(participant);
+        URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d", participant.getIdPerson()));
+        String responseMessage = "Je hebt een nieuwe deelnemer aangemaakt: " + participant.getSurname();
+        return ResponseEntity.created(uri).body(responseMessage);
+    }*/
 
-        // Update
-
-        // Delete
-
-        // List
+    // Read
+    // Update
+    // Zelfde geldt voor hier: het is goed om je eigen profiel te kunnen updaten, maar je moet geen nieuwe Participant
+    // kunnen maken vanuit je eigen profiel.
+//    @PutMapping("/update/{id}")
+//    ResponseEntity<?> updateParticipant(@PathVariable("id") int id, @RequestBody Participant participant) {
+//        Optional<Participant> part = getParticipantById(id);
+//        if (part.isPresent()) {
+//            participant.setIdPerson(id);
+//            personService.updateParticipant(participant);
+//            return ResponseEntity.ok().body(participant);
+//
+//        } else {
+//            personService.addParticipant(participant);
+//            URI uri = URI.create(String.format("http://localhost:8080/deelnemer/%d",
+//                    id));
+//            return ResponseEntity.created(uri)
+//                    .body(participant);
+//        }
+//    }
+    // Delete
 
     // Driver
         // Read

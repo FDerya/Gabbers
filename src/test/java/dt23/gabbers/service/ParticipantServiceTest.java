@@ -18,10 +18,11 @@ class ParticipantServiceTest {
     private JdbcParticipantDAO participantDAO = Mockito.mock(JdbcParticipantDAO.class);
     private PersonRepository personRepository = Mockito.mock(PersonRepository.class);
     private WorkshopRepository workshopRepository = Mockito.mock(WorkshopRepository.class);
+    private HashService hashService = Mockito.mock(HashService.class);
     private ConversationRepository conversationRepository;
 
 
-    private PersonService personService = new PersonService(personRepository, workshopRepository, conversationRepository);
+    private PersonService personService = new PersonService(personRepository, workshopRepository, conversationRepository, hashService);
     @Test
     void addParticipant() {
         Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);

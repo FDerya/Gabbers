@@ -7,6 +7,7 @@ import dt23.gabbers.model.Person;
 import dt23.gabbers.repository.ConversationRepository;
 import dt23.gabbers.repository.PersonRepository;
 import dt23.gabbers.repository.WorkshopRepository;
+import dt23.gabbers.service.Utilities.SaltMaker;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,16 +19,18 @@ public class PersonService extends CheckService {
     private PersonRepository personRepository;
     private WorkshopRepository workshopRepository;
     private ConversationRepository conversationRepository;
+    private HashService hashService;
 
-    public PersonService(PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository) {
+    public PersonService(PersonRepository personRepository, WorkshopRepository workshopRepository, ConversationRepository conversationRepository, HashService hashService) {
         this.personRepository = personRepository;
         this.workshopRepository = workshopRepository;
         this.conversationRepository = conversationRepository;
+        this.hashService = hashService;
     }
 
-    public void addParticipant(Participant participant) {
+    public void addParticipant(Participant participant, String salt, String hashedPassword) {
         if (checkParticipant(participant)) {
-            personRepository.addParticipant(participant);
+            personRepository.addParticipant(participant, salt, hashedPassword);
         }
     }
 
@@ -73,11 +76,13 @@ public class PersonService extends CheckService {
 
 
 
-
+    // TODO Wat wordt het wachtwoord van een driver als de admin deze aanmaakt?
     // Driver
     @Transactional
     public void addDriver(Driver driver) {
-        personRepository.addDriver(driver);
+        String salt = new SaltMaker().generateSalt();
+        String hashedPassword = hashService.hash("test", salt);
+        personRepository.addDriver(driver, salt, hashedPassword);
     }
 
     public Optional<Driver> getDriverById(int idDriver) {
