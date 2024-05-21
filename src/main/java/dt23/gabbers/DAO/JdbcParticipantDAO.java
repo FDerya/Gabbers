@@ -84,7 +84,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
     private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
         int idPerson = rs.getInt("idPerson") - 1;
-        String password = rs.getString("hash");
         String firstName = rs.getString("firstName");
         String prefix = rs.getString("prefix");
         String surname = rs.getString("surname");
@@ -93,15 +92,22 @@ public class JdbcParticipantDAO implements ParticipantDAO {
         String zipCode = rs.getString("zipCode");
         String houseNumber = rs.getString("houseNumber");
         String ageCategory = rs.getString("ageCategory");
-        return new Participant(idPerson, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
+        return new Participant(idPerson, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
     };
 
+    // Checks if the given idPerson is in the database
+    public boolean isIdInDatabase(int idPerson) {
+        String sql = "SELECT idPerson FROM Participant WHERE idPerson = ?";
+        List<Integer> results = jdbcTemplate.query(sql, new Object[]{idPerson}, (rs, rowNum) -> rs.getInt("idPerson"));
+        return !results.isEmpty();
+    }
+
+    // Waarom zijn er twee rowmappers in deze klasse?
     private class ParticipantRowMapper implements RowMapper<Participant> {
         @Override
         public Participant mapRow(ResultSet resultSet, int rowNumber)
                 throws SQLException {
             return new Participant(resultSet.getInt("idPerson"),
-                    resultSet.getString("hash"),
                     resultSet.getString("firstName"),
                     resultSet.getString("prefix"),
                     resultSet.getString("surname"),
@@ -146,7 +152,6 @@ public class JdbcParticipantDAO implements ParticipantDAO {
 
         private final RowMapper<Participant> participantsRowMapper = (rs, rowNum) -> {
             int idPerson = rs.getInt("idPerson");
-            String password = rs.getString("password");
             String firstName = rs.getString("firstName");
             String prefix = rs.getString("prefix");
             String surname = rs.getString("surname");
@@ -155,7 +160,7 @@ public class JdbcParticipantDAO implements ParticipantDAO {
             String zipCode = rs.getString("zipCode");
             String houseNumber = rs.getString("houseNumber");
             String ageCategory = rs.getString("ageCategory");
-            return new Participant(idPerson, password, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
+            return new Participant(idPerson, firstName, prefix, surname, email, phoneNumber, zipCode, houseNumber, ageCategory, null);
         };
 
 

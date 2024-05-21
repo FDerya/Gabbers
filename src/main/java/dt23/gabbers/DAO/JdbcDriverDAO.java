@@ -30,7 +30,6 @@ public class JdbcDriverDAO implements DriverDAO {
     @Override
     public void addDriver(Driver driver) {
         try {
-            int idPerson = personDAO.addPerson(driver);
             String sql = "INSERT INTO Driver (licence, availabilityMonday, availabilityTuesday, " +
                     "availabilityWednesday, availabilityThursday, availabilityFriday, idPerson) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -39,7 +38,7 @@ public class JdbcDriverDAO implements DriverDAO {
                     "availabilityWednesday, availabilityThursday, availabilityFriday) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-            jdbcTemplate.update(driverSql, idPerson, driver.hasLicense(), driver.hasAvailabilityMonday(),
+            jdbcTemplate.update(driverSql, driver.getIdPerson(), driver.hasLicense(), driver.hasAvailabilityMonday(),
                     driver.hasAvailabilityTuesday(), driver.hasAvailabilityWednesday(),
                     driver.hasAvailabilityThursday(), driver.hasAvailabilityFriday());
         } catch (DataAccessException e) {
@@ -147,7 +146,7 @@ public class JdbcDriverDAO implements DriverDAO {
         boolean availabilityThursday = rs.getBoolean("availabilityThursday");
         boolean availabilityFriday = rs.getBoolean("availabilityFriday");
 
-        return new Driver(idPerson, firstName, prefix, surname, "BLABLA",
+        return new Driver(idPerson, firstName, prefix, surname,
                 email, phoneNumber, license, availabilityMonday, availabilityTuesday,
                 availabilityWednesday, availabilityThursday, availabilityFriday);
     };
