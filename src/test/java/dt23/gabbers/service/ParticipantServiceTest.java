@@ -25,29 +25,29 @@ class ParticipantServiceTest {
     private PersonService personService = new PersonService(personRepository, workshopRepository, conversationRepository, hashService);
     @Test
     void addParticipant() {
-       // Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);
+        Participant p2 = new Participant(32, "Tommie", "xxx", "Tom", null, "Horlepiep", "tom@gmail.com", "0612345679", "7328EB", "143", "senioren", null);
 
         String expected = "Deelnemer{persoonsinformatie: username = Tommie, voornaam = Tom, tussenvoegsel = null, achternaam = Horlepiep, email = tom@gmail.com, telefoonnummer = 0612345679, postcode = 7328EB, huisnummer = 143, leeftijdscategorie = senioren";
 
-       // String actual = p2.toString();
-   // assertEquals(expected, actual);
+        String actual = p2.toString();
+    assertEquals(expected, actual);
     }
 
     @Test
     void findParticipantById() {
         int id = 31;
-       // Participant p = new Participant(31, "Tom", "xxx", "Tom", "van", "Beek", "tom@beek.nl", "0612345678", "7241EA", "2", "senioren", null);
-       // Optional <Participant> expected2 = Optional.of(p);
-      //  Mockito.when(personService.findParticipantById(id)).thenReturn(Optional.of(p));
+        Participant p = new Participant(31, "Tom", "xxx", "Tom", "van", "Beek", "tom@beek.nl", "0612345678", "7241EA", "2", "senioren", null);
+        Optional <Participant> expected2 = Optional.of(p);
+        Mockito.when(personService.findParticipantById(id)).thenReturn(Optional.of(p));
         Optional<Participant> actual2 = personService.findParticipantById(id);
-       // assertEquals(expected2, actual2);
+        assertEquals(expected2, actual2);
     }
     @Test
     void findParticipantBySurname() {
         String surname = "Tub";
-       // Participant p3 = new Participant(34, "Tompie", "xxx", "Tom", null, "Tub", "tom@gmail", "0612345679", "7328EB", "143", "senioren", null);
+        Participant p3 = new Participant(34, "Tompie", "xxx", "Tom", null, "Tub", "tom@gmail", "0612345679", "7328EB", "143", "senioren", null);
         List<Participant> expected3 = new ArrayList<>();
-      //  expected3.add(p3);
+        expected3.add(p3);
         Mockito.when(personRepository.findParticipantBySurname(surname)).thenReturn(expected3);
 
         List<Participant> actual3 = personService.findParticipantBySurname(surname);

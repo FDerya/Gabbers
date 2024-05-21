@@ -1,9 +1,11 @@
 package dt23.gabbers.controller;
 
 import dt23.gabbers.model.Admin;
+import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
 import dt23.gabbers.service.AdminService;
+import dt23.gabbers.service.BusService;
 import dt23.gabbers.service.ConversationService;
 import dt23.gabbers.service.PersonService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,14 +26,16 @@ public class AdminController {
     private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
     private AdminService adminService;
     private PersonService personService;
+    private BusService busService;
     private ConversationService conversationService;
     private HttpServletRequest request;
 
     @Autowired
-    public AdminController(AdminService adminService, PersonService personService, HttpServletRequest request,
+    public AdminController(AdminService adminService, PersonService personService,BusService busService, HttpServletRequest request,
                            ConversationService conversationService) {
         this.adminService = adminService;
         this.personService = personService;
+        this.busService = busService;
         this.conversationService = conversationService;
         this.request = request;
 
@@ -52,7 +56,6 @@ public class AdminController {
                     .body(admin);
         }
     }
-// ja moet here Bus Controller
 
     @GetMapping("/{id}")
     public Optional<Admin> getAdminById(@PathVariable int id) {
@@ -203,6 +206,42 @@ public class AdminController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
-    }
-}
 
+    }
+
+        // Bus
+    @PutMapping("/bus/createUpdate/{numberPlateBus}")
+    ResponseEntity<?> updateCreateBus(@RequestBody Bus bus, @PathVariable("numberPlateBus") String numberPlateBus) {
+        Optional<Bus> optionalBus = busService.findBusById(numberPlateBus);
+        if (optionalBus.isPresent()) {
+            busService.updateBus(bus);
+            String msg = "De bus is bijgewerkt, nummerplaat: " + numberPlateBus;
+            return ResponseEntity.ok().body(msg);
+        } else {
+            busService.saveBus(bus);
+            URI uri = URI.create(String.format("http://localhost:8080/bus/%s", bus.getNumberPlateBus()));
+            return ResponseEntity.created(uri).body(bus);
+        }
+    }
+
+    @GetMapping("/bus/{numberPlateBus}")
+    public Bus getBusByNumberPlate(@PathVariable String numberPlateBus) {
+        return busService.findBusById(numberPlateBus).orElse(null);
+    }
+
+    @GetMapping("/bus/all")
+    public List<Bus> getAllBuses() {
+        return busService.findAllBuses();
+    }
+
+    @DeleteMapping("/bus/delete/{numberPlateBus}")
+    public ResponseEntity<?> deleteBus(@PathVariable String numberPlateBus) {
+        Optional<Bus> bus = busService.findBusById(numberPlateBus);
+        if (bus.isPresent()) {
+            busService.deleteBus(numberPlateBus);
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+}
+}
