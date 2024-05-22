@@ -11,12 +11,10 @@ import java.util.Optional;
 
 @Service
 public class BusService extends CheckService{
-    private JdbcBusDAO jdbcBusDAO;
     private BusRepository busRepository;
 
     @Autowired
     public BusService(BusRepository busRepository) {
-        this.jdbcBusDAO = jdbcBusDAO;
         this.busRepository = busRepository;
     }
 
