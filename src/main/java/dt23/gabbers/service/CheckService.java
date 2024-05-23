@@ -1,5 +1,6 @@
 package dt23.gabbers.service;
 
+import dt23.gabbers.model.Activity;
 import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Participant;
 
@@ -12,21 +13,19 @@ public class CheckService {
     }
 
     boolean checkParticipant(Participant participant) {
-        return (checkZipCode(participant) && checkHouseNumber(participant) && checkAgeCategory(participant));
+        return (checkZipCode(participant.getZipCode()) && checkHouseNumber(participant.getHouseNumber()) && checkAgeCategory(participant.getAgeCategory()));
     }
 
-    private boolean checkFirstName(String firstName) {
+    protected boolean checkFirstName(String firstName) {
         if (firstName.matches("[A-Z][a-zA-Z]*")) {
             return (firstName.length() <= MAX_LENGTH);
         }
         return false;
     }
 
-    public boolean checkPrefix(String prefix) {
-        if (prefix != null) {
-            if (prefix.length() <= MAX_PREFIXLENGTH) {
-                return (prefix.matches("[a-zA-Z]*"));
-            }
+    protected boolean checkPrefix(String prefix) {
+        if (prefix == null || prefix.length() <= MAX_PREFIXLENGTH) {
+            return (prefix == null || prefix.matches("[a-z ]*"));
         }
         return false;
     }
@@ -46,32 +45,45 @@ public class CheckService {
         return (phoneNumber.matches("[0]{1}([0-9]{3})?[1-9]{1}[0-9]{8}"));
     }
 
-    protected boolean checkZipCode(Participant participant) {
-        return participant.getZipCode().matches("[1-9]{1}[0-9]{3}[a-zA-Z]{2}");
+    protected boolean checkZipCode(String zipCode) {
+        return zipCode.matches("[1-9]{1}[0-9]{3} ?[a-zA-Z]{2}");
     }
 
-    protected boolean checkHouseNumber(Participant participant) {
-        return participant.getHouseNumber().matches("[1-9]\\d*(\\s*[-/]\\s*[1-9]\\d*)?(\\s?[a-zA-Z])?");
+    protected boolean checkHouseNumber(String houseNumber) {
+        return houseNumber.matches("[1-9]\\d*(\\s*[-/]\\s*[1-9]\\d*)?(\\s?[a-zA-Z])?");
     }
 
-    protected boolean checkAgeCategory(Participant participant) {
-        if (!participant.getAgeCategory().equals("onderbouw")) {
-            if (!participant.getAgeCategory().equals("bovenbouw")) {
-                return participant.getAgeCategory().equals("senioren");
+    protected boolean checkAgeCategory(String ageCategory) {
+        if (!ageCategory.equals("onderbouw")) {
+            if (!ageCategory.equals("bovenbouw")) {
+                return ageCategory.equals("senioren");
             }
         }
         return false;
     }
 
     protected boolean checkBus(Bus bus) {
-        return (checkNumberPlate(bus) && checkCapacity(bus));
+        return (checkNumberPlate(bus.getNumberPlateBus()) && checkCapacity(bus.getCapacity()));
     }
 
-    protected boolean checkNumberPlate(Bus bus) {
-        return (bus.getNumberPlateBus().matches("(?i)[A-Z0-9]{1,3}-[A-Z0-9]{2,3}-[A-Z0-9]{1,3}"));
+    protected boolean checkNumberPlate(String numberPlate) {
+        if (numberPlate.length() == 8) {
+            return (numberPlate.matches("(?i)[A-Z0-9]{1,3}-[A-Z0-9]{2,3}-[A-Z0-9]{1,3}"));
+        }return false;
     }
 
-    protected boolean checkCapacity(Bus bus) {
-        return bus.getCapacity() > 0 && bus.getCapacity() <= 8;
+    protected boolean checkCapacity(int capacity) {
+        return capacity > 0 && capacity <= 8;
     }
+
+    protected boolean checkActivity(Activity activity) {
+        return (checkZipCode(activity.getZipCode()) && checkHouseNumber(activity.getHouseNumber()) && checkAgeCategory(activity.getAgeCategory()));
+    }
+    protected boolean checkMinAmount(int amount){
+        return amount >= 4 ;
+    }
+    protected boolean checkMaxAmount(int amount){
+        return amount <= 25 ;
+    }
+
 }
