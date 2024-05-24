@@ -185,9 +185,15 @@ public class AdminController {
         return baseUri.resolve(String.valueOf(idPerson));
     }
 
+    // Participants
     @GetMapping("/deelnemer/all")
     public List<Participant> getAllParticipants() {
         return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/achternaam/{surname}")
+    public List<Participant> getParticipantsBySurname(@PathVariable String surname) {
+        return personService.findParticipantBySurname(surname);
     }
 
     @GetMapping("/deelnemer/verwijderen/{id}")
@@ -209,7 +215,7 @@ public class AdminController {
 
     }
 
-        // Bus
+    // Bus
     @PutMapping("/bus/createUpdate/{numberPlateBus}")
     ResponseEntity<?> updateCreateBus(@RequestBody Bus bus, @PathVariable("numberPlateBus") String numberPlateBus) {
         Optional<Bus> optionalBus = busService.findBusById(numberPlateBus);
