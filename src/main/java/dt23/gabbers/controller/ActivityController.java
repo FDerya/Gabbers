@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+//@CrossOrigin(origins = {"http://localhost:63342","http://localhost:8080"})
+@CrossOrigin
 @RequestMapping("/activiteit")
 public class ActivityController {
     private final ActivityService activityService;
