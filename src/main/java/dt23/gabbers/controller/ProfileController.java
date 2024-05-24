@@ -41,7 +41,8 @@ public class ProfileController {
 
     // Read
     @GetMapping("/deelnemer/{code}")
-    @ResponseBody Participant getParticipantById(@PathVariable("code") int idParticipant) {
+    @ResponseBody
+    Participant getParticipantById(@PathVariable("code") int idParticipant) {
         Optional<Participant> result = personService.findParticipantById(idParticipant);
         if (result.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Deelnemer bestaat niet");
