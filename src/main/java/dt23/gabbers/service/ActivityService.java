@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ActivityService {
+public class ActivityService extends CheckService{
     private ActivityRepository activityRepository;
     private WorkshopRepository workshopRepository;
 
@@ -26,7 +26,10 @@ public class ActivityService {
     }
 
     public void save(Activity activity) {
-        activityRepository.saveActivity(activity);
+
+        if (checkActivity(activity)){
+            activityRepository.saveActivity(activity);
+        }
     }
 
     public Optional<Activity> findActivityById(int idActivity) {
@@ -38,7 +41,9 @@ public class ActivityService {
     }
 
     public void update(Activity activity) {
+         if (checkActivity(activity)){
         activityRepository.updateActivity(activity);
+    }
     }
 
     public void delete(Activity activity) {
