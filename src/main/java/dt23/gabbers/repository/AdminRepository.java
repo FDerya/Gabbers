@@ -15,8 +15,8 @@ public class AdminRepository {
     }
 
     // CREATE
-    public void addAdmin(Admin admin){
-        jdbcAdminDAO.addAdmin(admin);
+    public void addAdmin(Admin admin, String hash, String salt){
+        jdbcAdminDAO.addAdmin(admin, hash, salt);
     }
 
     // READ
