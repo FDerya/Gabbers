@@ -31,7 +31,7 @@ class CheckServiceTest {
 
     @Test
     void checkFirstNameWrong() {
-        Boolean expectedFirstNameWrong = false;
+        Boolean expectedFirstNameWrong = true;
         System.out.println(p2.getFirstname());
         Boolean actual = checkService.checkFirstName(p2.getFirstname());
 
@@ -40,8 +40,8 @@ class CheckServiceTest {
     @Test
     void checkFirstNameCapital() {
         Boolean expectedFirstNameCapital = false;
-        System.out.println(p2.getFirstname());
-        Boolean actual = checkService.checkFirstName(p2.getFirstname());
+        System.out.println(p3.getFirstname());
+        Boolean actual = checkService.checkFirstName(p3.getFirstname());
 
         assertEquals(expectedFirstNameCapital, actual);
     }
