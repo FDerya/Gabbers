@@ -1,22 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabberweek activiteiten</title>
-    <script src="javascript/loadactivities.js" defer></script>
-</head>
-<body>
-<table>
-    <th>Naam activiteit</th>
-    <th>Minimum aantal deelnemers</th>
-    <th>Maximum aantal deelnemers</th>
-    <th>Adres</th>
-    <th>Prijs</th>
-    <th>Start activiteit</th>
-    <th>Eind activiteit</th>
-    <th>Leeftijdscategorie</th>
-    <th>Beschikbare plaatsen</th>
-</table>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gabberweek activiteiten</title>
+        <script src="javascript/loadactivities.js" defer></script>
+    </head>
+    <body>
+        <table>
+            <thead>
+                <tr>
+                    <th>Naam activiteit</th>
+                    <th>Aantal beschikbare plekken</th>
+                    <th>Adres</th>
+                    <th>Prijs</th>
+                    <th>Start activiteit</th>
+                    <th>Eind activiteit</th>
+                    <th>Leeftijdscategorie</th>
+                </tr>
+            </thead>
+            <tbody id="tablebody"></tbody>
+        </table>
+    <h2>Filter</h2>
+        <label for="availability">Beschikbaarheid</label>
+        <input type="checkbox" id="availability" name="availability" value="availability"><br>
+        <label for="start-date">Startdatum</label>
+        <input type="date" id="start-date" name="datum" value="datum"><br>
+        <label for="end-date">Einddatum</label>
+        <input type="date" id="end-date" name="datum" value="datum"><br>
+    <label for="age-category">Leeftijdscategorie</label>
+    <select id="age-category" name="age-category">
+        <option value="" disabled selected hidden>Leeftijdscategorie</option>
+        <option value="onderbouw">Onderbouw</option>
+        <option value="bovenbouw">Bovenbouw</option>
+        <option value="senioren">Senioren</option>
+    </select><br>
+    <button id="reset-button">Reset</button>
+    </body>
 </html>

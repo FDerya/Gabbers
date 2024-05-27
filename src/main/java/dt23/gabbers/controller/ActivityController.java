@@ -62,6 +62,11 @@ public class ActivityController {
         }
     }
 
+    @GetMapping("/{code}/deelnemers/aantal")
+    public int getAmountOfParticipants(@PathVariable("code") int id) {
+        return getParticipantsInActivity(id).size();
+    }
+
     // Delete
     @DeleteMapping("/{code}")
     public @ResponseBody void deleteActivity(@PathVariable int code) {
@@ -76,7 +81,6 @@ public class ActivityController {
     }
 
     @GetMapping("/search")
-
     public List<Activity> getAllByZipcode(@RequestParam("pc") String zipcode) {
         List<Activity> result = activityService.findActivityByZipcode(zipcode);
         if (result.isEmpty()) {
@@ -84,4 +88,5 @@ public class ActivityController {
         }
         return result;
     }
+
 }
