@@ -19,6 +19,7 @@ class CheckServiceTest {
     Bus b2 = new Bus("82-R-6666", 0, null);
     Bus b3 = new Bus("82-RLX-66", 9, null);
     Activity a1 = new Activity(1, "Kinderen koken", 4, 10, "7328EB", "143", 5.95, LocalDateTime.parse("2024-02-17T12:00:00"), LocalDateTime.parse("2024-02-17T15:00:00"), "onderbouw", null);
+    Activity a2 = new Activity(2, "Ouderen koken", 0, -1, "7328EB", "143", 5.95, LocalDateTime.parse("2024-02-17T12:00:00"), LocalDateTime.parse("2024-02-17T15:00:00"), "onderbouw", null);
 
     @Test
     void checkFirstName() {
@@ -31,7 +32,7 @@ class CheckServiceTest {
 
     @Test
     void checkFirstNameWrong() {
-        Boolean expectedFirstNameWrong = false;
+        Boolean expectedFirstNameWrong = true;
         System.out.println(p2.getFirstname());
         Boolean actual = checkService.checkFirstName(p2.getFirstname());
 
@@ -40,8 +41,8 @@ class CheckServiceTest {
     @Test
     void checkFirstNameCapital() {
         Boolean expectedFirstNameCapital = false;
-        System.out.println(p2.getFirstname());
-        Boolean actual = checkService.checkFirstName(p2.getFirstname());
+        System.out.println(p3.getFirstname());
+        Boolean actual = checkService.checkFirstName(p3.getFirstname());
 
         assertEquals(expectedFirstNameCapital, actual);
     }
@@ -210,14 +211,28 @@ class CheckServiceTest {
     void checkActivityMinAmount(){
         Boolean expectedActivityMinAmount = true;
         System.out.println(a1.getMinimumParticipants());
-        Boolean actualActivityAmount = checkService.checkMinAmount(a1.getMinimumParticipants());
+        Boolean actualActivityAmount = checkService.checkMinAmountParticipants(a1.getMinimumParticipants());
+        assertEquals(expectedActivityMinAmount, actualActivityAmount);
+    }
+    @Test
+    void checkActivityMinAmountLow(){
+        Boolean expectedActivityMinAmount = false;
+        System.out.println(a2.getMinimumParticipants());
+        Boolean actualActivityAmount = checkService.checkMinAmountParticipants(a2.getMinimumParticipants());
         assertEquals(expectedActivityMinAmount, actualActivityAmount);
     }
     @Test
     void checkActivityMaxAmount(){
         Boolean expectedActivityMaxAmount = true;
         System.out.println(a1.getMaximumParticipants());
-        Boolean actualActivityAmount = checkService.checkMaxAmount(a1.getMaximumParticipants());
+        Boolean actualActivityAmount = checkService.checkMaxAmountParticipants(a1.getMaximumParticipants(), a1.getMinimumParticipants());
+        assertEquals(expectedActivityMaxAmount, actualActivityAmount);
+    }
+    @Test
+    void checkActivityMaxAmountLow(){
+        Boolean expectedActivityMaxAmount = false;
+        System.out.println(a2.getMaximumParticipants());
+        Boolean actualActivityAmount = checkService.checkMaxAmountParticipants(a2.getMaximumParticipants(), a2.getMinimumParticipants());
         assertEquals(expectedActivityMaxAmount, actualActivityAmount);
     }
 }

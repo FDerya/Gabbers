@@ -17,24 +17,15 @@ public class CheckService {
     }
 
     protected boolean checkFirstName(String firstName) {
-        if (firstName.matches("[A-Z][a-zA-Z]*")) {
-            return (firstName.length() <= MAX_LENGTH);
-        }
-        return false;
+        return (Character.isUpperCase(firstName.charAt(0)) && firstName.length() <= MAX_LENGTH);
     }
 
     protected boolean checkPrefix(String prefix) {
-        if (prefix == null || prefix.length() <= MAX_PREFIXLENGTH) {
-            return (prefix == null || prefix.matches("[a-z ]*"));
-        }
-        return false;
+        return (prefix == null || prefix.length() <= MAX_PREFIXLENGTH);
     }
 
     protected boolean checkSurname(String surname) {
-        if (surname.matches("[A-Z][a-zA-Z]*")) {
-            return (surname.length() <= MAX_LENGTH);
-        }
-        return false;
+        return (Character.isUpperCase(surname.charAt(0)) &&surname.length() <= MAX_LENGTH);
     }
 
     protected boolean checkEmail(String email) {
@@ -69,7 +60,8 @@ public class CheckService {
     protected boolean checkNumberPlate(String numberPlate) {
         if (numberPlate.length() == 8) {
             return (numberPlate.matches("(?i)[A-Z0-9]{1,3}-[A-Z0-9]{2,3}-[A-Z0-9]{1,3}"));
-        }return false;
+        }
+        return false;
     }
 
     protected boolean checkCapacity(int capacity) {
@@ -77,13 +69,15 @@ public class CheckService {
     }
 
     protected boolean checkActivity(Activity activity) {
-        return (checkZipCode(activity.getZipCode()) && checkHouseNumber(activity.getHouseNumber()) && checkAgeCategory(activity.getAgeCategory()));
+        return (checkZipCode(activity.getZipCode()) && checkHouseNumber(activity.getHouseNumber()) && checkAgeCategory(activity.getAgeCategory()) && checkMinAmountParticipants(activity.getMinimumParticipants())&&checkMaxAmountParticipants(activity.getMaximumParticipants(), activity.getMinimumParticipants()));
     }
-    protected boolean checkMinAmount(int amount){
-        return amount >= 4 ;
+
+    protected boolean checkMinAmountParticipants(int amount) {
+        return amount >= 1;
     }
-    protected boolean checkMaxAmount(int amount){
-        return amount <= 25 ;
+
+    protected boolean checkMaxAmountParticipants(int maxAmount, int minAmount) {
+        return (maxAmount >= 1 && maxAmount >= minAmount);
     }
 
 }
