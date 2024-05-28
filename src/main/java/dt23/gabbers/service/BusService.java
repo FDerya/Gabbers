@@ -10,19 +10,19 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class BusService {
-    private JdbcBusDAO jdbcBusDAO;
+public class BusService extends CheckService{
     private BusRepository busRepository;
 
     @Autowired
     public BusService(BusRepository busRepository) {
-        this.jdbcBusDAO = jdbcBusDAO;
         this.busRepository = busRepository;
     }
 
     public void saveBus(Bus bus) {
-        busRepository.saveBus(bus);}
-
+        if (checkBus(bus)) {
+            busRepository.saveBus(bus);
+        }
+    }
 
     public Optional<Bus> findBusById(String numberPlateBus) {
         return busRepository.findBusById(numberPlateBus);
@@ -33,9 +33,10 @@ public class BusService {
     }
 
     public void updateBus(Bus bus) {
-        busRepository.updateBus(bus);
+        if (checkBus(bus)) {
+            busRepository.updateBus(bus);
+        }
     }
-
 
     public void deleteBus(String numberPlateBus) {
         busRepository.deleteBus(numberPlateBus);

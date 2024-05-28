@@ -29,10 +29,10 @@ public class JdbcAdminDAO implements AdminDAO {
 
     // CREATE
 
-    public void addAdmin(Admin admin) {
+    public void addAdmin(Admin admin, String hash, String salt) {
         SimpleJdbcInsert simpleJdbcInsert = new SimpleJdbcInsert(dataSource);
         simpleJdbcInsert.withTableName("Admin").usingGeneratedKeyColumns("idAdmin");
-        int newId = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(admin)).intValue();
+        int newId = simpleJdbcInsert.executeAndReturnKey(mapInsertParameters(admin, hash, salt)).intValue();
         admin.setIdAdmin(newId);
     }
 
@@ -62,24 +62,12 @@ public class JdbcAdminDAO implements AdminDAO {
 
     public String getSalt(String email) {
         String sql = "SELECT salt FROM Admin WHERE email = ?";
-        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
-            if (rs.next()) {
-                return rs.getString("salt").trim();
-            } else {
-                return null;
-            }
-        });
+        return jdbcTemplate.queryForObject(sql, String.class, email);
     }
 
     public String getHash(String email) {
         String sql = "SELECT hash FROM Admin WHERE email = ?";
-        return jdbcTemplate.query(sql, new Object[]{email}, rs -> {
-            if (rs.next()) {
-                return rs.getString("hash").trim();
-            } else {
-                return null;
-            }
-        });
+        return jdbcTemplate.queryForObject(sql, String.class, email);
     }
 
     // UPDATE
@@ -105,14 +93,14 @@ public class JdbcAdminDAO implements AdminDAO {
     }
 
 
-    private Map<String, Object> mapInsertParameters(Admin admin) {
+    private Map<String, Object> mapInsertParameters(Admin admin, String hash, String salt) {
         Map<String, Object> insertParameters = new HashMap<>();
         insertParameters.put("email", admin.getEmail());
         insertParameters.put("firstname", admin.getFirstname());
         insertParameters.put("prefix", admin.getPrefix());
         insertParameters.put("lastname", admin.getLastname());
-        insertParameters.put("hash", admin.getHash());
-        insertParameters.put("salt", admin.getSalt());
+        insertParameters.put("hash", hash);
+        insertParameters.put("salt", salt);
         return insertParameters;
     }
     private class AdminRowMapper implements RowMapper<Admin> {
@@ -123,9 +111,7 @@ public class JdbcAdminDAO implements AdminDAO {
                     resultSet.getString("email"),
                     resultSet.getString("firstname"),
                     resultSet.getString("prefix"),
-                    resultSet.getString("lastname"),
-                    resultSet.getString("hash"),
-                    resultSet.getString("salt")
+                    resultSet.getString("lastname")
             );
         }
     }
