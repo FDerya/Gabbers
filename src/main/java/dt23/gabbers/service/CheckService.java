@@ -69,15 +69,15 @@ public class CheckService {
     }
 
     protected boolean checkActivity(Activity activity) {
-        return (checkZipCode(activity.getZipCode()) && checkHouseNumber(activity.getHouseNumber()) && checkAgeCategory(activity.getAgeCategory()));
+        return (checkZipCode(activity.getZipCode()) && checkHouseNumber(activity.getHouseNumber()) && checkAgeCategory(activity.getAgeCategory()) && checkMinAmountParticipants(activity.getMinimumParticipants())&&checkMaxAmountParticipants(activity.getMaximumParticipants(), activity.getMinimumParticipants()));
     }
 
-    protected boolean checkMinAmount(int amount) {
-        return amount >= 4;
+    protected boolean checkMinAmountParticipants(int amount) {
+        return amount >= 1;
     }
 
-    protected boolean checkMaxAmount(int amount) {
-        return amount <= 25;
+    protected boolean checkMaxAmountParticipants(int maxAmount, int minAmount) {
+        return (maxAmount >= 1 && maxAmount >= minAmount);
     }
 
 }
