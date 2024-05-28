@@ -4,10 +4,7 @@ import dt23.gabbers.model.Admin;
 import dt23.gabbers.model.Bus;
 import dt23.gabbers.model.Driver;
 import dt23.gabbers.model.Participant;
-import dt23.gabbers.service.AdminService;
-import dt23.gabbers.service.BusService;
-import dt23.gabbers.service.ConversationService;
-import dt23.gabbers.service.PersonService;
+import dt23.gabbers.service.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -185,9 +182,15 @@ public class AdminController {
         return baseUri.resolve(String.valueOf(idPerson));
     }
 
+    // Participants
     @GetMapping("/deelnemer/all")
     public List<Participant> getAllParticipants() {
         return personService.findAllParticipants();
+    }
+
+    @GetMapping("/deelnemer/achternaam/{surname}")
+    public List<Participant> getParticipantsBySurname(@PathVariable String surname) {
+        return personService.findParticipantBySurname(surname);
     }
 
     @GetMapping("/deelnemer/verwijderen/{id}")
@@ -209,7 +212,7 @@ public class AdminController {
 
     }
 
-        // Bus
+    // Bus
     @PutMapping("/bus/createUpdate/{numberPlateBus}")
     ResponseEntity<?> updateCreateBus(@RequestBody Bus bus, @PathVariable("numberPlateBus") String numberPlateBus) {
         Optional<Bus> optionalBus = busService.findBusById(numberPlateBus);

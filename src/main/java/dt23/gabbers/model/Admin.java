@@ -9,30 +9,16 @@ public class Admin {
     // Attributes
     private int idAdmin;
     private String email;
-    private String hash;
     private String firstname;
     private String prefix;
     private String lastname;
-    private String salt;
 
-    public Admin(int idAdmin, String email, String password, String firstname, String prefix, String lastname) {
+    public Admin(int idAdmin, String email, String firstname, String prefix, String lastname) {
         this.idAdmin = idAdmin;
         this.email = email;
-        this.salt = new SaltMaker().generateSalt();
-        this.hash = HashHelper.hash(password, salt);
         this.firstname = firstname;
         this.prefix = prefix;
         this.lastname = lastname;
-    }
-
-    public Admin(int idAdmin, String email, String hash, String firstname, String prefix, String lastname, String salt) {
-        this.idAdmin = idAdmin;
-        this.email = email;
-        this.hash = hash;
-        this.firstname = firstname;
-        this.prefix = prefix;
-        this.lastname = lastname;
-        this.salt = salt;
     }
 
     public int getIdAdmin() {
@@ -49,14 +35,6 @@ public class Admin {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getHash() {
-        return hash;
-    }
-
-    public void setHash(String password) {
-        this.hash = HashHelper.hash(password, salt);
     }
 
     public String getFirstname() {
@@ -81,13 +59,5 @@ public class Admin {
 
     public void setLastname(String lastname) {
         this.lastname = lastname;
-    }
-
-    public String getSalt() {
-        return salt;
-    }
-
-    public void setSalt(String salt) {
-        this.salt = salt;
     }
 }
