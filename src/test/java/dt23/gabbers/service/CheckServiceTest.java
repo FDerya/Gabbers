@@ -18,6 +18,7 @@ class CheckServiceTest {
     Bus b1 = new Bus("82-RLX-6", 8, null);
     Bus b2 = new Bus("82-R-6666", 0, null);
     Bus b3 = new Bus("82-RLX-66", 9, null);
+    Bus b4 = new Bus("RLX", 9, null);
     Activity a1 = new Activity(1, "Kinderen koken", 4, 10, "7328EB", "143", 5.95, LocalDateTime.parse("2024-02-17T12:00:00"), LocalDateTime.parse("2024-02-17T15:00:00"), "onderbouw", null);
     Activity a2 = new Activity(2, "Ouderen koken", 0, -1, "7328EB", "143", 5.95, LocalDateTime.parse("2024-02-17T12:00:00"), LocalDateTime.parse("2024-02-17T15:00:00"), "onderbouw", null);
 
@@ -178,7 +179,15 @@ class CheckServiceTest {
 
         assertEquals(expectedNumberPlateWrong2, actualWrong2);
     }
+    @Test
+    void checkNumberPlateWrong3() {
 
+        Boolean expectedNumberPlateWrong = false;
+        System.out.println(b4.getNumberPlateBus());
+        Boolean actualWrong = checkService.checkNumberPlate(b4.getNumberPlateBus());
+
+        assertEquals(expectedNumberPlateWrong, actualWrong);
+    }
     @Test
     void checkCapacity() {
         Boolean expectedCapacity = true;
