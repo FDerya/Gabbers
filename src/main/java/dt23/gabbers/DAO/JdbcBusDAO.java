@@ -24,17 +24,17 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public void saveBus(Bus bus) {
-            String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO Bus (numberPlateBus, idPerson, capacity) VALUES (?, ?, ?)";
         jdbcTemplate.update(sql, bus.getNumberPlateBus(), bus.getCapacity());
 
-        }
+    }
 
-        @Override
+    @Override
     public Optional<Bus> findBusById(String numberPlateBus) {
         String sql = "SELECT * FROM Bus WHERE numberPlateBus = ?";
         List<Bus> resultList = jdbcTemplate.query(sql, new BusRowMapper(), numberPlateBus);
         if (resultList.isEmpty()) {
-             return Optional.empty();
+            return Optional.empty();
         }else{
             return Optional.of(resultList.get(0));
         }
@@ -47,7 +47,7 @@ public class JdbcBusDAO implements BusDAO {
 
     @Override
     public List<Bus> findAllBuses() {
-       String sql = "SELECT * FROM Bus";
+        String sql = "SELECT * FROM Bus";
         return jdbcTemplate.query(sql, new BusRowMapper());
     }
 
@@ -59,7 +59,7 @@ public class JdbcBusDAO implements BusDAO {
         } catch (DataAccessException e) {
             System.out.println("An error occurred while updating Bus: " + e.getMessage());
         }
-          }
+    }
 
     @Override
     public void deleteBus(String numberPlateBus) {
